@@ -1,5 +1,7 @@
 # reels-studio
 
+> 🎬 **Watch the reels:** [Google Drive folder](https://drive.google.com/drive/folders/1ZnXaaKhIEnjGm5rce9HlbNKm2Sm4JFvu) · each video with notes: [VIDEOS.md](VIDEOS.md)
+
 Topic in, vertical explainer reel out (1080×1920, about 45–65 s, voice, captions, sound effects).
 
 ```bash
