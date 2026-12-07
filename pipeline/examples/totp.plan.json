@@ -1,0 +1,23 @@
+{"title": "How 2FA codes work with no internet", "slug": "2fa-codes-offline",
+ "beats": [
+  {"say": "Your authenticator app makes a new six digit code every thirty seconds, even in airplane mode.", "keys": ["airplane"], "host": "split",
+   "scene": {"type": "hook", "kicker": "airplane mode on", "lines": ["New code", "every 30 s.", "No internet."], "accent": "internet."}},
+  {"say": "So who is sending it the codes? Nobody.", "keys": ["Nobody."], "host": "none",
+   "scene": {"type": "myth", "wrong": "A server texts each code", "right": "Nobody sends anything"}},
+  {"say": "Your phone and the website each work out the same code on their own.", "keys": ["same"], "host": "none",
+   "scene": {"type": "compare", "left": {"label": "Your phone", "points": ["has the secret", "reads the clock"]}, "right": {"label": "The website", "points": ["has the secret", "reads the clock"]}, "winner": "none"}},
+  {"say": "Think of two friends with the same recipe and the same kitchen clock.", "keys": ["recipe"], "host": "none",
+   "scene": {"type": "analogy", "object": "📖", "label": "same recipe", "becomes": "🔑", "becomes_label": "shared secret"}},
+  {"say": "When you scan the QR code at setup, you copy a secret key to your phone. That happens once.", "keys": ["once."], "host": "none",
+   "scene": {"type": "keyword", "term": "secret key", "def": "a long random string, shared only at setup"}},
+  {"say": "Every thirty seconds, the app mixes that secret with the current time and keeps six digits.", "keys": ["time"], "host": "none",
+   "scene": {"type": "flow", "title": "every 30 seconds", "steps": [{"text": "secret key", "on": "secret"}, {"text": "+ current time", "on": "time"}, {"text": "→ 6 digits", "on": "six"}]}},
+  {"say": "The website does the same math, so the two codes match.", "keys": ["match."], "host": "none",
+   "scene": {"type": "code", "title": "login check", "lines": ["$ verify 482 913", "phone code:  482913", "server code: 482913", "match ✓ signed in"]}},
+  {"say": "But here's the catch. Anyone who copies that secret gets your codes too.", "keys": ["secret"], "host": "full",
+   "scene": {"type": "hook", "lines": ["Copy the secret,", "copy the codes."], "accent": "secret,"}},
+  {"say": "So never share the setup QR code, and save your backup codes somewhere safe.", "keys": ["backup"], "host": "none",
+   "scene": {"type": "list", "title": "keep it safe", "items": [{"text": "never share the QR", "on": "never"}, {"text": "save backup codes", "on": "backup"}]}},
+  {"say": "Which app holds your codes right now?", "keys": ["app"], "host": "full",
+   "scene": {"type": "cta", "question": "Which app holds your codes?", "options": ["Google Auth", "Authy", "1Password"]}}
+ ]}

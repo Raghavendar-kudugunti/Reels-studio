@@ -1,0 +1,50 @@
+{
+ "topic": "How 2FA codes work with no internet",
+ "mode": "character",
+ "voice": "kokoro:af_heart",
+ "voice_chars": 0,
+ "video": "2fa-codes-offline/renders/2fa-codes-offline_v01.mp4",
+ "duration_s": 42.9,
+ "wall_time_s": 778,
+ "stage_s": {
+  "presenter": 610.7,
+  "voice": 33.6,
+  "plan": 0.6,
+  "check": 9.0,
+  "align": 0.3,
+  "sound": 5.7,
+  "page": 0.5,
+  "render": 106.5,
+  "transcribe": 6.9
+ },
+ "cost_usd": {
+  "script": 0.0,
+  "voice": 0,
+  "presenter": 0,
+  "render": 0,
+  "total": 0.0
+ },
+ "script_backend": "hand-written",
+ "align": {
+  "words": 131,
+  "matched": 128,
+  "end": 42.9,
+  "wpm": 187
+ },
+ "presenter": {
+  "segments": 3,
+  "seconds": 12.58,
+  "frames": 317
+ },
+ "sound": {
+  "cues": 24,
+  "lufs": -14.2,
+  "sfx_under_voice_median_db": 12.9,
+  "sfx_under_voice_min_db": 0.9
+ },
+ "check": {
+  "script_words": 131,
+  "heard_ratio": 0.998,
+  "missing": []
+ }
+}

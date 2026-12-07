@@ -1,0 +1,25 @@
+[  0.00-  2.56] Your AI can talk about your inbox all day.
+[  3.14-  5.62] It just can't open it, unless you hand it a key.
+[  6.32- 10.38] That key is a connector built on an open standard called MCP.
+[ 11.26- 12.72] Here's what actually changes.
+[ 13.50- 16.56] Without one, you copy an email in, ask for a reply,
+[ 17.10- 18.06] and paste it back out.
+[ 18.64- 20.68] With Gmail connected, you just type,
+[ 21.00- 23.90] find last week's invoice email, and draft a reply.
+[ 24.86- 27.08] Claude searches your inbox, reads the thread,
+[ 27.50- 29.04] and the draft appears in your Gmail.
+[ 29.88- 31.36] Same key, different doors.
+[ 32.02- 34.66] Drive for your files, calendar for your week.
+[ 35.20- 37.34] Even Blender, building a 3D scene.
+[ 38.04- 41.42] One key fits because every door speaks the same protocol.
+[ 42.22- 44.92] Build a connector once, and any AI app
+[ 44.92- 46.64] that speaks MCP can use it.
+[ 47.14- 47.84] But here's the catch.
+[ 48.56- 50.70] A key works for whoever is holding it.
+[ 51.06- 52.52] If an email hides an instruction,
+[ 53.22- 54.90] a careless setup might follow it.
+[ 55.30- 57.24] So you choose which tools it gets,
+[ 57.24- 60.86] and you approve anything that sends, deletes, or pays.
+[ 61.90- 62.38] Start with one.
+[ 63.16- 65.30] Connect your calendar and ask what your week looks like.
+[ 65.88- 67.84] Which app would you hand the key to first?

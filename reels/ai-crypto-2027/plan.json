@@ -1,0 +1,187 @@
+{
+ "title": "AI found cracks in internet encryption",
+ "slug": "ai-crypto-2027",
+ "mode": "character",
+ "beats": [
+  {
+   "say": "Open this page on your phone.",
+   "keys": [
+    "phone"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "phone"
+   }
+  },
+  {
+   "say": "It tells you one thing: is your connection post-quantum secure?",
+   "keys": [
+    "secure?"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "phonezoom"
+   }
+  },
+  {
+   "say": "Until this week, almost nobody cared. Then AI changed that.",
+   "keys": [
+    "AI"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "calendar"
+   }
+  },
+  {
+   "say": "Anthropic and OpenAI were testing AI models they haven't released yet.",
+   "keys": [
+    "unreleased"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "labs"
+   }
+  },
+  {
+   "say": "Separately, both found weaknesses in some of the math that protects the internet.",
+   "keys": [
+    "weaknesses"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "labsquote"
+   }
+  },
+  {
+   "say": "Not a bug in an app. A weakness in the math itself, and it had always been there.",
+   "keys": [
+    "math"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "labsmath"
+   }
+  },
+  {
+   "say": "They told the US government.",
+   "keys": [
+    "government."
+   ],
+   "host": "none",
+   "scene": {
+    "type": "cisa"
+   }
+  },
+  {
+   "say": "On December 2nd, the NSA and CISA said these discoveries impact the security of some cryptography currently in use.",
+   "keys": [
+    "impact"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "cisaquote"
+   }
+  },
+  {
+   "say": "That same day, nine companies, including Apple, Google, Amazon and Meta, backed a faster switch.",
+   "keys": [
+    "nine"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "nine"
+   }
+  },
+  {
+   "say": "Then Cloudflare's CEO posted this.",
+   "keys": [
+    "posted"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "xpost"
+   }
+  },
+  {
+   "say": "Their deadline was 2029. Now it's 2027.",
+   "keys": [
+    "2027."
+   ],
+   "host": "none",
+   "scene": {
+    "type": "deadline"
+   }
+  },
+  {
+   "say": "Why the rush? Someone can record your encrypted traffic today, and keep it until they can break it.",
+   "keys": [
+    "record"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "record"
+   }
+  },
+  {
+   "say": "The replies?",
+   "keys": [
+    "replies?"
+   ],
+   "host": "full",
+   "scene": {
+    "type": "presenter"
+   }
+  },
+  {
+   "say": "You're creating panic to sell your product.",
+   "keys": [
+    "panic"
+   ],
+   "host": "full",
+   "scene": {
+    "type": "replies"
+   }
+  },
+  {
+   "say": "But read the fine print. It's not an immediate threat, and the fix already exists.",
+   "keys": [
+    "fix"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "fineprint"
+   }
+  },
+  {
+   "say": "Seventy-three percent of human traffic to Cloudflare already uses it.",
+   "keys": [
+    "Seventy-three"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "waffle"
+   }
+  },
+  {
+   "say": "So open that page.",
+   "keys": [
+    "page."
+   ],
+   "host": "none",
+   "scene": {
+    "type": "phoneback"
+   }
+  },
+  {
+   "say": "Does yours say secure?",
+   "keys": [
+    "secure?"
+   ],
+   "host": "split",
+   "scene": {
+    "type": "close"
+   }
+  }
+ ]
+}

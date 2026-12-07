@@ -1,0 +1,38 @@
+# secrets
+.env
+.env.*
+.claude/settings.local.json
+
+# third-party code, models and environments (setup steps in README.md / docs/08)
+vendor/
+vendor_ext/
+tools/.venv/
+tools/models/
+node_modules/
+__pycache__/
+
+# other creators' reference videos, frames and transcripts: analysis lives in docs/, the media stays local
+research/
+
+# regenerable intermediates
+*.wav
+*.mp3
+reels/*/page/host/
+reels/*/page/talk/
+reels/*/host/talk/
+reels/*/qa/
+reels/*/stills/
+reels/*/audio/check/
+reels/*/heygen/footage/
+reels/*/heygen/check/
+
+# the sound kit the generator mixes from is source, not an intermediate
+!pipeline/kit/*.wav
+reels/*/heygen/page/overlay/
+reels/*/heygen/page/st/
+
+# videos deleted from the gallery page (move back into reels/<name>/renders/ to restore)
+trash/
+
+# rendered videos live in Google Drive (see VIDEOS.md), not in git
+reels/*/renders/*.mp4

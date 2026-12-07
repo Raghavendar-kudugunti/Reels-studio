@@ -1,0 +1,233 @@
+{
+ "title": "Amazon Ergo: 1.1T open weights",
+ "slug": "amazon-ergo-open-weights",
+ "theme": "terminal",
+ "captions": "label",
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "quote": "Today we are introducing Amazon Ergo, an agentic reasoning model built for real-world work.",
+   "date": "Dec 1, 2026",
+   "shot": "passage"
+  },
+  {
+   "id": "S2",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "quote": "Ergo performs strongly on common agentic benchmarks, such as DeepSWE, AutomationBench-AA, and Terminal-Bench Science 0.1.",
+   "date": "Dec 1, 2026",
+   "shot": "passage"
+  },
+  {
+   "id": "S3",
+   "url": "https://huggingface.co/Amazon-FMR/Ergo",
+   "quote": "Ergo is a 1.1 trillion parameter mixture-of-experts model with 55 billion active parameters and a 1M-token context window.",
+   "date": "Dec 1, 2026",
+   "shot": "passage"
+  },
+  {
+   "id": "S4",
+   "url": "https://huggingface.co/Amazon-FMR/Ergo",
+   "quote": "65.4% on FMR-Bench AI SWE, our internal benchmark of real engineering tasks.",
+   "date": "Dec 1, 2026",
+   "shot": "passage"
+  },
+  {
+   "id": "S5",
+   "url": "https://huggingface.co/Amazon-FMR/Ergo",
+   "quote": "Text only: Amazon Ergo cannot read images, screenshots, or diagrams in this release.",
+   "date": "Dec 1, 2026",
+   "shot": "passage"
+  }
+ ],
+ "beats": [
+  {
+   "say": "Amazon just released Ergo, an agentic reasoning model built for real-world work.",
+   "keys": [
+    "Ergo",
+    "agentic"
+   ],
+   "host": "split",
+   "scene": {
+    "type": "evidence",
+    "source": "S1",
+    "highlight": "an agentic reasoning model built for real-world work"
+   }
+  },
+  {
+   "say": "It has 1.1 trillion parameters, but only 55 billion are active per token.",
+   "keys": [],
+   "host": "none",
+   "scene": {
+    "type": "counter",
+    "value": "1.1",
+    "label": "trillion parameters"
+   }
+  },
+  {
+   "say": "The Hugging Face card also lists a 1M-token context window.",
+   "keys": [
+    "1M-token"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "evidence",
+    "source": "S3",
+    "highlight": "1M-token context window"
+   }
+  },
+  {
+   "say": "The weights are free to download, and commercial use is allowed.",
+   "keys": [
+    "free",
+    "commercial"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "stamp",
+    "text": "OPEN WEIGHTS",
+    "sub": "Free to run, fine-tune, redistribute"
+   }
+  },
+  {
+   "say": "Amazon says Ergo performs strongly on common agentic benchmarks, such as DeepSWE.",
+   "keys": [
+    "strongly",
+    "DeepSWE"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "evidence",
+    "source": "S2",
+    "highlight": "Ergo performs strongly on common agentic benchmarks"
+   }
+  },
+  {
+   "say": "On DeepSWE, it scores 74.2 percent.",
+   "keys": [
+    "74.2"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "counter",
+    "value": "74.2",
+    "label": "DeepSWE score, %"
+   }
+  },
+  {
+   "say": "But Kimi K3.1 Pro scores 77.9, so Ergo ranks second among open models.",
+   "keys": [
+    "77.9",
+    "second"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "label": "Ergo",
+     "points": [
+      "DeepSWE 74.2",
+      "Open weights"
+     ]
+    },
+    "right": {
+     "label": "Kimi K3.1 Pro",
+     "points": [
+      "DeepSWE 77.9",
+      "Open weights"
+     ]
+    },
+    "winner": "right"
+   }
+  },
+  {
+   "say": "Ergo does best on Amazon's own test: 65.4% on FMR-Bench AI SWE, an internal benchmark.",
+   "keys": [
+    "65.4%"
+   ],
+   "host": "split",
+   "scene": {
+    "type": "evidence",
+    "source": "S4",
+    "highlight": "65.4% on FMR-Bench AI SWE"
+   }
+  },
+  {
+   "say": "On Bedrock, input costs one dollar per million tokens, and output costs three.",
+   "keys": [
+    "three"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "counter",
+    "value": "$1",
+    "label": "per million input tokens"
+   }
+  },
+  {
+   "say": "It always reasons, so simple tasks burn extra output tokens.",
+   "keys": [
+    "extra"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "stamp",
+    "text": "ALWAYS THINKS",
+    "sub": "Extra output tokens on simple tasks"
+   }
+  },
+  {
+   "say": "It is text only, so it cannot read images, screenshots, or diagrams.",
+   "keys": [],
+   "host": "none",
+   "scene": {
+    "type": "evidence",
+    "source": "S5",
+    "highlight": "cannot read images, screenshots, or diagrams"
+   }
+  },
+  {
+   "say": "Use it for coding agents and self-hosting. Skip it if you need images or top accuracy.",
+   "keys": [
+    "Skip"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "label": "Use it",
+     "points": [
+      "Coding agents",
+      "Self-hosting"
+     ]
+    },
+    "right": {
+     "label": "Skip it",
+     "points": [
+      "Image tasks",
+      "Top accuracy"
+     ]
+    },
+    "winner": "none"
+   }
+  },
+  {
+   "say": "Would you self-host a trillion-parameter model, or just pay for an API?",
+   "keys": [
+    "self-host",
+    "API"
+   ],
+   "host": "full",
+   "scene": {
+    "type": "cta",
+    "question": "Self-host or pay for an API?",
+    "options": [
+     "Self-host",
+     "API",
+     "Neither"
+    ]
+   }
+  }
+ ],
+ "mode": "character"
+}

@@ -1,0 +1,132 @@
+[
+ {
+  "t": 0.12,
+  "sound": "pop_1",
+  "under_voice_db": 18.8
+ },
+ {
+  "t": 5.44,
+  "sound": "swish",
+  "under_voice_db": 18.5
+ },
+ {
+  "t": 7.13,
+  "sound": "bad",
+  "under_voice_db": 14.4
+ },
+ {
+  "t": 7.54,
+  "sound": "good",
+  "under_voice_db": 15.9
+ },
+ {
+  "t": 9.48,
+  "sound": "swish",
+  "under_voice_db": 19.7
+ },
+ {
+  "t": 9.63,
+  "sound": "type_short",
+  "under_voice_db": 22.7
+ },
+ {
+  "t": 14.9,
+  "sound": "pop_1",
+  "under_voice_db": 17.3
+ },
+ {
+  "t": 17.82,
+  "sound": "pop_2",
+  "under_voice_db": 18.0
+ },
+ {
+  "t": 18.95,
+  "sound": "pop_3",
+  "under_voice_db": 9.0
+ },
+ {
+  "t": 19.34,
+  "sound": "swish",
+  "under_voice_db": 20.2
+ },
+ {
+  "t": 20.8,
+  "sound": "slide",
+  "under_voice_db": 19.3
+ },
+ {
+  "t": 21.43,
+  "sound": "latch",
+  "under_voice_db": 17.3
+ },
+ {
+  "t": 23.52,
+  "sound": "swish",
+  "under_voice_db": 19.7
+ },
+ {
+  "t": 31.2,
+  "sound": "swish",
+  "under_voice_db": 20.5
+ },
+ {
+  "t": 31.45,
+  "sound": "pop_1",
+  "under_voice_db": 18.5
+ },
+ {
+  "t": 32.1,
+  "sound": "pop_2",
+  "under_voice_db": 18.0
+ },
+ {
+  "t": 33.9,
+  "sound": "pop_3",
+  "under_voice_db": 16.4
+ },
+ {
+  "t": 36.34,
+  "sound": "pop_1",
+  "under_voice_db": 17.9
+ },
+ {
+  "t": 37.56,
+  "sound": "swish",
+  "under_voice_db": 20.0
+ },
+ {
+  "t": 37.81,
+  "sound": "type_short",
+  "under_voice_db": 24.0
+ },
+ {
+  "t": 41.56,
+  "sound": "good",
+  "under_voice_db": 17.5
+ },
+ {
+  "t": 44.2,
+  "sound": "swish",
+  "under_voice_db": 19.1
+ },
+ {
+  "t": 49.7,
+  "sound": "swish",
+  "under_voice_db": 20.4
+ },
+ {
+  "t": 49.85,
+  "sound": "type_long",
+  "under_voice_db": 24.4
+ },
+ {
+  "t": 51.55,
+  "sound": "pop_2",
+  "under_voice_db": 19.3
+ },
+ {
+  "t": 53.28,
+  "sound": "swish",
+  "under_voice_db": 17.8
+ }
+]

@@ -1,0 +1,497 @@
+[
+ {
+  "t": 0.1,
+  "sound": "pop_1",
+  "start": 0.085,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "title words pop"
+ },
+ {
+  "t": 2.82,
+  "sound": "bad",
+  "start": 2.805,
+  "peak_db": -15,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 13.5,
+  "why": "red underline on 'no access'"
+ },
+ {
+  "t": 3.7600000000000002,
+  "sound": "swish",
+  "start": 3.454,
+  "peak_db": -19,
+  "voice_peak_db": -2.0,
+  "under_voice_db": 17.0,
+  "why": "hard cut to full-frame host"
+ },
+ {
+  "t": 5.01,
+  "sound": "tick_1",
+  "start": 4.995,
+  "peak_db": -17,
+  "voice_peak_db": -1.6,
+  "under_voice_db": 15.4,
+  "why": "glint on the card"
+ },
+ {
+  "t": 5.78,
+  "sound": "swish",
+  "start": 5.474,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "card flies out of her hand"
+ },
+ {
+  "t": 6.6000000000000005,
+  "sound": "latch",
+  "start": 6.585,
+  "peak_db": -13,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 11.5,
+  "why": "card flips to CONNECTOR"
+ },
+ {
+  "t": 7.02,
+  "sound": "slide",
+  "start": 6.782,
+  "peak_db": -18,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 16.5,
+  "why": "stripe draws"
+ },
+ {
+  "t": 8.96,
+  "sound": "press",
+  "start": 8.945,
+  "peak_db": -11,
+  "voice_peak_db": -1.9,
+  "under_voice_db": 9.1,
+  "why": "MCP notches light"
+ },
+ {
+  "t": 10.350000000000001,
+  "sound": "slide",
+  "start": 10.112,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "corridor rolls in"
+ },
+ {
+  "t": 12.5,
+  "sound": "pop_1",
+  "start": 12.485,
+  "peak_db": -16,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 14.5,
+  "why": "trip 1"
+ },
+ {
+  "t": 14.44,
+  "sound": "pop_2",
+  "start": 14.425,
+  "peak_db": -16,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 14.5,
+  "why": "trip 2"
+ },
+ {
+  "t": 15.67,
+  "sound": "pop_3",
+  "start": 15.655,
+  "peak_db": -16,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 14.5,
+  "why": "trip 3"
+ },
+ {
+  "t": 16.12,
+  "sound": "bad",
+  "start": 16.105,
+  "peak_db": -13,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 11.5,
+  "why": "3 TRIPS stamp"
+ },
+ {
+  "t": 17.87,
+  "sound": "good",
+  "start": 17.855,
+  "peak_db": -13,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 11.5,
+  "why": "Gmail connected"
+ },
+ {
+  "t": 18.91,
+  "sound": "type_long",
+  "start": 18.895,
+  "peak_db": -22,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 20.5,
+  "why": "prompt typing"
+ },
+ {
+  "t": 22.15,
+  "sound": "tick_1",
+  "start": 22.135,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "search step outlined"
+ },
+ {
+  "t": 23.63,
+  "sound": "tick_2",
+  "start": 23.615,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "read step outlined"
+ },
+ {
+  "t": 25.59,
+  "sound": "good",
+  "start": 25.575,
+  "peak_db": -11,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 9.5,
+  "why": "draft saved"
+ },
+ {
+  "t": 28.43,
+  "sound": "swish",
+  "start": 28.124,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "card to Drive door"
+ },
+ {
+  "t": 28.88,
+  "sound": "latch",
+  "start": 28.865,
+  "peak_db": -14,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 12.5,
+  "why": "Drive door unlocks"
+ },
+ {
+  "t": 29.93,
+  "sound": "swish",
+  "start": 29.624,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "card to Calendar door"
+ },
+ {
+  "t": 30.38,
+  "sound": "latch",
+  "start": 30.365,
+  "peak_db": -14,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 12.5,
+  "why": "Calendar door unlocks"
+ },
+ {
+  "t": 31.29,
+  "sound": "swish",
+  "start": 30.984,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "card to Blender door"
+ },
+ {
+  "t": 31.74,
+  "sound": "latch",
+  "start": 31.725,
+  "peak_db": -14,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 12.5,
+  "why": "Blender door unlocks"
+ },
+ {
+  "t": 34.07,
+  "sound": "tick_1",
+  "start": 34.055,
+  "peak_db": -21,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 19.5,
+  "why": "notches light, row 1"
+ },
+ {
+  "t": 34.43,
+  "sound": "tick_2",
+  "start": 34.415,
+  "peak_db": -21,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 19.5,
+  "why": "notches light, row 2"
+ },
+ {
+  "t": 34.79,
+  "sound": "tick_1",
+  "start": 34.775,
+  "peak_db": -21,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 19.5,
+  "why": "notches light, row 3"
+ },
+ {
+  "t": 36.85,
+  "sound": "hit",
+  "start": 36.758,
+  "peak_db": -10,
+  "voice_peak_db": -1.6,
+  "under_voice_db": 8.4,
+  "why": "HERO: every lock shows the same pattern"
+ },
+ {
+  "t": 37.92,
+  "sound": "pop_1",
+  "start": 37.905,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "block 1"
+ },
+ {
+  "t": 38.04,
+  "sound": "pop_2",
+  "start": 38.025,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "block 2"
+ },
+ {
+  "t": 38.160000000000004,
+  "sound": "pop_3",
+  "start": 38.145,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "block 3"
+ },
+ {
+  "t": 38.28,
+  "sound": "pop_1",
+  "start": 38.265,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "block 4"
+ },
+ {
+  "t": 38.4,
+  "sound": "pop_2",
+  "start": 38.385,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "block 5"
+ },
+ {
+  "t": 38.52,
+  "sound": "pop_3",
+  "start": 38.505,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "block 6"
+ },
+ {
+  "t": 39.97,
+  "sound": "good",
+  "start": 39.955,
+  "peak_db": -14,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 12.5,
+  "why": "chat app: green"
+ },
+ {
+  "t": 40.96,
+  "sound": "tick_1",
+  "start": 40.945,
+  "peak_db": -16,
+  "voice_peak_db": -2.1,
+  "under_voice_db": 13.9,
+  "why": "code editor: green"
+ },
+ {
+  "t": 41.08,
+  "sound": "tick_2",
+  "start": 41.065,
+  "peak_db": -16,
+  "voice_peak_db": -2.1,
+  "under_voice_db": 13.9,
+  "why": "agent: green"
+ },
+ {
+  "t": 42.82,
+  "sound": "swish",
+  "start": 42.514,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "hard cut to host close-up"
+ },
+ {
+  "t": 44.220000000000006,
+  "sound": "slide",
+  "start": 43.982,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "stranger drags the card"
+ },
+ {
+  "t": 44.92,
+  "sound": "bad",
+  "start": 44.905,
+  "peak_db": -15,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 13.5,
+  "why": "doors open for the stranger"
+ },
+ {
+  "t": 46.940000000000005,
+  "sound": "slide",
+  "start": 46.702,
+  "peak_db": -18,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 16.5,
+  "why": "highlighter sweep"
+ },
+ {
+  "t": 48.44,
+  "sound": "bad",
+  "start": 48.425,
+  "peak_db": -12,
+  "voice_peak_db": -1.9,
+  "under_voice_db": 10.1,
+  "why": "hidden line turns red"
+ },
+ {
+  "t": 50.980000000000004,
+  "sound": "tick_1",
+  "start": 50.965,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "Send toggled to ask first"
+ },
+ {
+  "t": 51.28,
+  "sound": "tick_2",
+  "start": 51.265,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "Delete toggled to ask first"
+ },
+ {
+  "t": 52.34,
+  "sound": "pop_2",
+  "start": 52.325,
+  "peak_db": -15,
+  "voice_peak_db": -4.4,
+  "under_voice_db": 10.6,
+  "why": "approval prompt"
+ },
+ {
+  "t": 54.24,
+  "sound": "latch",
+  "start": 54.225,
+  "peak_db": -15,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 13.5,
+  "why": "lock chip SENDS"
+ },
+ {
+  "t": 55,
+  "sound": "latch",
+  "start": 54.985,
+  "peak_db": -15,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 13.5,
+  "why": "lock chip DELETES"
+ },
+ {
+  "t": 55.7,
+  "sound": "latch",
+  "start": 55.685,
+  "peak_db": -15,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 13.5,
+  "why": "lock chip PAYS"
+ },
+ {
+  "t": 57.48,
+  "sound": "good",
+  "start": 57.465,
+  "peak_db": -13,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 11.5,
+  "why": "Calendar connected"
+ },
+ {
+  "t": 57.84,
+  "sound": "type_short",
+  "start": 57.825,
+  "peak_db": -22,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 20.5,
+  "why": "question typing"
+ },
+ {
+  "t": 59.85,
+  "sound": "swish",
+  "start": 59.544,
+  "peak_db": -18,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 16.5,
+  "why": "cut to host"
+ },
+ {
+  "t": 60.18,
+  "sound": "pop_1",
+  "start": 60.165,
+  "peak_db": -18,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 16.5,
+  "why": "poll glyph 1"
+ },
+ {
+  "t": 60.3,
+  "sound": "pop_2",
+  "start": 60.285,
+  "peak_db": -18,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 16.5,
+  "why": "poll glyph 2"
+ },
+ {
+  "t": 60.42,
+  "sound": "pop_3",
+  "start": 60.405,
+  "peak_db": -18,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 16.5,
+  "why": "poll glyph 3"
+ },
+ {
+  "t": 60.54,
+  "sound": "pop_1",
+  "start": 60.525,
+  "peak_db": -18,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 16.5,
+  "why": "poll glyph 4"
+ }
+]

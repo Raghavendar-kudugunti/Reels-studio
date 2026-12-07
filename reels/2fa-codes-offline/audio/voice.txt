@@ -1,0 +1,12 @@
+[  0.00-  3.64] Your authenticator app makes a new six-digit code every 30 seconds, even in airplane mode.
+[  4.24-  5.14] So who is sending it the codes?
+[  5.58-  9.34] Nobody. Your phone and the website each work out the same code on their own.
+[  9.92- 12.20] Think of two friends with the same recipe and the same kitchen clock.
+[ 12.84- 15.86] When you scan the QR code at setup, you copy a secret key to your phone.
+[ 16.30- 16.80] That happens once.
+[ 17.72- 21.22] Every 30 seconds, the app mixes that secret with the current time and keeps six digits.
+[ 22.00- 24.02] The website does the same math, so the two codes match.
+[ 24.66- 25.18] But here's the catch.
+[ 25.62- 27.50] Anyone who copies that secret gets your codes too.
+[ 27.94- 31.56] So never share the setup QR code and save your backup code somewhere safe.
+[ 32.18- 33.34] Which app holds your codes right now?

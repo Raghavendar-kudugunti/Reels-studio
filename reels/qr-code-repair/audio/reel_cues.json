@@ -1,0 +1,172 @@
+[
+ {
+  "t": 0.12,
+  "sound": "pop_1",
+  "under_voice_db": 17.5
+ },
+ {
+  "t": 3.46,
+  "sound": "swish",
+  "under_voice_db": 19.9
+ },
+ {
+  "t": 4.67,
+  "sound": "bad",
+  "under_voice_db": 13.5
+ },
+ {
+  "t": 4.91,
+  "sound": "good",
+  "under_voice_db": 15.2
+ },
+ {
+  "t": 6.24,
+  "sound": "swish",
+  "under_voice_db": 18.6
+ },
+ {
+  "t": 6.39,
+  "sound": "type_short",
+  "under_voice_db": 21.6
+ },
+ {
+  "t": 8.38,
+  "sound": "swish",
+  "under_voice_db": 18.4
+ },
+ {
+  "t": 8.53,
+  "sound": "type_short",
+  "under_voice_db": 23.4
+ },
+ {
+  "t": 9.53,
+  "sound": "hit",
+  "under_voice_db": 14.0
+ },
+ {
+  "t": 10.92,
+  "sound": "swish",
+  "under_voice_db": 19.6
+ },
+ {
+  "t": 12.18,
+  "sound": "slide",
+  "under_voice_db": 14.7
+ },
+ {
+  "t": 12.72,
+  "sound": "latch",
+  "under_voice_db": 12.2
+ },
+ {
+  "t": 14.52,
+  "sound": "swish",
+  "under_voice_db": 19.8
+ },
+ {
+  "t": 17.39,
+  "sound": "pop_3",
+  "under_voice_db": 14.3
+ },
+ {
+  "t": 17.42,
+  "sound": "pop_1",
+  "under_voice_db": 14.3
+ },
+ {
+  "t": 18.26,
+  "sound": "pop_2",
+  "under_voice_db": 17.5
+ },
+ {
+  "t": 19.22,
+  "sound": "swish",
+  "under_voice_db": 16.3
+ },
+ {
+  "t": 19.47,
+  "sound": "type_short",
+  "under_voice_db": 20.3
+ },
+ {
+  "t": 22.15,
+  "sound": "good",
+  "under_voice_db": 16.1
+ },
+ {
+  "t": 23.8,
+  "sound": "swish",
+  "under_voice_db": 18.2
+ },
+ {
+  "t": 25.92,
+  "sound": "pop_1",
+  "under_voice_db": 17.5
+ },
+ {
+  "t": 27.5,
+  "sound": "pop_2",
+  "under_voice_db": 14.3
+ },
+ {
+  "t": 28.42,
+  "sound": "pop_3",
+  "under_voice_db": 15.9
+ },
+ {
+  "t": 30.01,
+  "sound": "pop_1",
+  "under_voice_db": 14.4
+ },
+ {
+  "t": 30.4,
+  "sound": "swish",
+  "under_voice_db": 19.4
+ },
+ {
+  "t": 30.74,
+  "sound": "pop_1",
+  "under_voice_db": 17.4
+ },
+ {
+  "t": 31.88,
+  "sound": "pop_2",
+  "under_voice_db": 15.1
+ },
+ {
+  "t": 32.56,
+  "sound": "swish",
+  "under_voice_db": 16.7
+ },
+ {
+  "t": 32.66,
+  "sound": "pop_1",
+  "under_voice_db": 15.1
+ },
+ {
+  "t": 34.46,
+  "sound": "pop_2",
+  "under_voice_db": 15.1
+ },
+ {
+  "t": 37.56,
+  "sound": "swish",
+  "under_voice_db": 18.7
+ },
+ {
+  "t": 37.81,
+  "sound": "pop_1",
+  "under_voice_db": 16.7
+ },
+ {
+  "t": 39.01,
+  "sound": "pop_2",
+  "under_voice_db": 13.5
+ },
+ {
+  "t": 40.2,
+  "sound": "pop_3",
+  "under_voice_db": 10.9
+ }
+]

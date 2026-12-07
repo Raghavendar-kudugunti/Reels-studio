@@ -1,0 +1,17 @@
+{"sounds": [
+  {"name": "pop", "want": "a short low thump when a card appears", "sound": "thump/door", "n": 3},
+  {"name": "tick", "want": "a bright dry tick when a word is highlighted", "sound": "tick/key", "n": 3},
+  {"name": "typing", "want": "typing on a keyboard, 1.6 seconds", "sound": "type/mechanical", "dur": 1.6},
+  {"name": "whoosh", "want": "a soft whoosh for a camera move", "sound": "whoosh/sweep", "n": 2},
+  {"name": "whoosh_fast", "want": "a fast whoosh for a big camera move", "sound": "whoosh/fast"},
+  {"name": "stamp", "want": "a rubber stamp pressed onto paper on a desk", "sound": "stamp/press", "n": 2},
+  {"name": "drop", "want": "a single drop of water falling into still water", "sound": "water/drop"},
+  {"name": "roll", "want": "a soft ui tick counting up", "sound": "tick/key", "events": 10, "dur": 1.2},
+  {"name": "spin", "want": "a soft ui tick, a wheel spinning", "sound": "tick/soft", "events": 9, "dur": 1.4},
+  {"name": "ratchet", "want": "a socket wrench ratcheting, short", "sound": "ratchet/wrench", "dur": 0.45, "n": 2},
+  {"name": "click", "want": "a mouse click", "sound": "click/cursor"},
+  {"name": "glitch", "want": "a glitch transition", "sound": "glitch/short"},
+  {"name": "stop_hit", "want": "a heavy bag dropped, a hit after a stop", "sound": "hit/drop"},
+  {"name": "riser", "want": "a breath of air growing to the cut, 0.9 seconds", "sound": "rise/breath", "dur": 0.9},
+  {"name": "end_hit", "want": "a heavy bag dropped, low, for the end card", "sound": "logo/bag"}
+]}

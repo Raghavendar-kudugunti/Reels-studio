@@ -1,0 +1,8 @@
+[  0.00-  1.46] One word changed here.
+[  1.78-  3.46] Who stopped getting the Friday report?
+[  5.06-  7.88] Inactive users, all, became active.
+[  8.68- 11.84] Easy to miss when Git shows the whole sentence twice.
+[ 12.60- 15.96] Next time, run Git diff with the word diff flag.
+[ 16.46- 18.84] Watch those two lines collapse into one.
+[ 19.50- 20.90] Now you can read the sentence once
+[ 21.50- 24.04] and see exactly who gets the report.

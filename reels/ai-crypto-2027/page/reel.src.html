@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AI found cracks in internet encryption</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Source+Serif+4:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#000}#frame{width:1080px;height:1920px;overflow:hidden}#frame svg{width:100%;height:100%;display:block}</style></head>
+<body><div id="frame"><svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<script>
+{
+/*DATA*/
+// "Evidence" reel (docs/11): one stage, real screenshots as paper cards with highlighter sweeps on their real lines,
+// dot-matrix numbers, two-tier captions at the seam. Palette for this story: ink navy, paper, signal amber, alert red.
+const W = TL.words, B = TL.beats, END = TL.end, FPS = 30;
+const UI = "Inter Tight, Segoe UI, sans-serif", MONO = "JetBrains Mono, Consolas, monospace", SERIF = "Source Serif 4, Georgia, serif";
+const C = { ink: "#0E1626", ink2: "#16213A", line: "#26324D", paper: "#F3EFE6", paperEdge: "#E2DCCD", text: "#1B1F27", amber: "#FFB020", red: "#E5484D", green: "#2FBF71", white: "#F6F7F9", dim: "#8B95AB" };
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), eo = u => 1 - Math.pow(1 - cl(u), 3), eio = u => (u = cl(u), u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const back = u => { u = cl(u); const s = 1.7; return 1 + (s + 1) * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2); };
+const f2 = n => (+n).toFixed(2), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nrm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+const bt = name => B.find(b => b.scene.type === name);
+const at = (name, word, k = 0) => { const b = bt(name); const ws = W.slice(b.w0, b.w1 + 1).filter(w => nrm(w.w) === nrm(word)); return (ws[k] || ws[0] || W[b.w0]).s; };
+const T = (x, y, s, o = {}) => `<text x="${f2(x)}" y="${f2(y)}" ${o.a ? `text-anchor="${o.a}"` : ""} font-family="${o.f || UI}" font-weight="${o.w || 800}" font-size="${o.fs || 40}" fill="${o.c || C.white}" ${o.ls ? `letter-spacing="${o.ls}"` : ""} opacity="${f2(o.o ?? 1)}" ${o.x || ""}>${esc(s)}</text>`;
+const R = (x, y, w, h, o = {}) => `<rect x="${f2(x)}" y="${f2(y)}" width="${f2(Math.max(0, w))}" height="${f2(Math.max(0, h))}" rx="${o.rx ?? 0}" fill="${o.fill || "none"}" ${o.st ? `stroke="${o.st}" stroke-width="${o.sw || 3}"` : ""} opacity="${f2(o.o ?? 1)}" ${o.x || ""}/>`;
+const G = (inner, o = {}) => `<g transform="translate(${f2(o.tx || 0)} ${f2(o.ty || 0)}) rotate(${f2(o.r || 0)} ${f2(o.ox || 540)} ${f2(o.oy || 960)}) translate(${f2(o.ox || 540)} ${f2(o.oy || 960)}) scale(${f2(o.s ?? 1)}) translate(${f2(-(o.ox || 540))} ${f2(-(o.oy || 960))})" opacity="${f2(o.o ?? 1)}">${inner}</g>`;
+const MC = document.createElement("canvas").getContext("2d");
+const tw = (s, fs, wt = 800, fam = '"Inter Tight"') => { MC.font = `${wt} ${fs}px ${fam}`; return MC.measureText(s).width; };
+function wrap(s, fs, maxW, wt = 600, fam) { const out = []; let cur = ""; for (const w of s.split(" ")) { const n = cur ? cur + " " + w : w; if (tw(n, fs, wt, fam) > maxW && cur) { out.push(cur); cur = w; } else cur = n; } if (cur) out.push(cur); return out; }
+
+// ---------- dot-matrix numerals (5x7) ----------
+const DM = { "0": "01110100011001110101110011000101110", "1": "00100011000010000100001000010001110", "2": "01110100010000100010001000100011111", "3": "11111000100010000010000011000101110",
+  "4": "00010001100101010010111110001000010", "5": "11111100001111000001000011000101110", "6": "00110010001000011110100011000101110", "7": "11111000010001000100010000100001000",
+  "8": "01110100011000101110100011000101110", "9": "01110100011000101111000010001001100", "%": "11000110010001000100010000100110011", " ": "00000000000000000000000000000000000" };
+function dots(str, x, y, cell, col, prog = 1) {  // prog 0..1: dots light left to right
+  let o = "", n = str.length * 5;
+  [...str].forEach((ch, k) => { const m = DM[ch] || DM[" "]; for (let i = 0; i < 35; i++) { const cx = (k * 6 + (i % 5)), on = m[i] === "1", lit = (k * 5 + (i % 5)) / n <= prog;
+      o += `<circle cx="${f2(x + cx * cell)}" cy="${f2(y + Math.floor(i / 5) * cell)}" r="${f2(cell * .38)}" fill="${on && lit ? col : "#FFFFFF"}" opacity="${on && lit ? 1 : .07}"/>`; } });
+  return o;
+}
+const dmW = (str, cell) => (str.length * 6 - 1) * cell;
+
+// ---------- evidence card: a real screenshot on paper ----------
+const IMG = n => `../visuals/${n}.png`;
+// card(name, x, y, w, opts): highlights hl=[{l: line, a: 0..1, b: 0..1, t0, t1}], crop={l0, l1} shows only those lines
+function card(name, x, y, w, o = {}) {
+  const L = LINES[name], s = w / L.w, pad = o.pad ?? 26;
+  const y0 = o.crop ? L.lines[o.crop.l0][1] - 14 : 0, y1 = o.crop ? L.lines[o.crop.l1][3] + 14 : L.h, h = (y1 - y0) * s;
+  const id = "c" + name + Math.round(x) + Math.round(y);
+  let g = `<filter id="sh${id}" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".45"/></filter>` +
+    R(x - pad, y - pad, w + 2 * pad, h + 2 * pad + (o.src ? 52 : 0), { fill: C.paper, rx: 10, x: `filter="url(#sh${id})"` }) +
+    `<clipPath id="k${id}"><rect x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(h)}"/></clipPath>` +
+    `<g clip-path="url(#k${id})"><image href="${IMG(name)}" x="${f2(x)}" y="${f2(y - y0 * s)}" width="${f2(L.w * s)}" height="${f2(L.h * s)}" preserveAspectRatio="none"/>`;
+  for (const hl of o.hl || []) {
+    const ln = L.lines[hl.l], lx = ln[0] + (ln[2] - ln[0]) * hl.a, rx = ln[0] + (ln[2] - ln[0]) * hl.b, u = eio((tnow - hl.t0) / Math.max(.1, hl.t1 - hl.t0));
+    if (u > 0) g += R(x + lx * s - 3, y + (ln[1] - y0) * s - 4, (rx - lx) * s * u + 6, (ln[3] - ln[1]) * s + 8, { fill: o.hlc || C.amber, o: .5, x: `style="mix-blend-mode:multiply"` });
+  }
+  g += `</g>`;
+  if (o.src) g += T(x, y + h + pad + 30, o.src, { f: MONO, w: 500, fs: 22, c: "#6B6F78" });
+  return { svg: g, h };
+}
+let tnow = 0;
+
+// ---------- quote card (for sources that block screenshots: typeset text, clearly labelled as quoted) ----------
+function quote(x, y, w, o) {
+  const fs = o.fs || 40, lines = wrap(o.text, fs, w - 70, 600), h = 120 + lines.length * fs * 1.32 + (o.meta ? 50 : 0);
+  let g = `<filter id="qs${Math.round(y)}" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".4"/></filter>` +
+    R(x, y, w, h, { fill: o.bg || "#FFFFFF", rx: 18, st: "#DCD6C8", sw: 2, x: `filter="url(#qs${Math.round(y)})"` }) +
+    T(x + 35, y + 50, o.who, { fs: 30, c: C.text }) + T(x + w - 35, y + 50, o.label, { a: "end", f: MONO, w: 700, fs: 18, c: "#9A9384", ls: 1.5 });
+  let wordsSeen = 0;
+  lines.forEach((l, i) => {
+    let cx = x + 35; const ly = y + 110 + i * fs * 1.32;
+    for (const wd of l.split(" ")) { const hit = (o.lightAt || {})[nrm(wd)], lit = hit !== undefined && tnow >= hit, ww = tw(wd, fs, 600);
+      if (lit) g += R(cx - 4, ly - fs * .82, (ww + 8) * eo((tnow - hit) / .2), fs * 1.06, { fill: C.amber, rx: 4, o: .85 });
+      g += T(cx, ly, wd, { w: 600, fs, c: C.text }); cx += ww + tw(" ", fs, 600); wordsSeen++; }
+  });
+  if (o.meta) g += T(x + 35, y + h - 32, o.meta, { f: MONO, w: 500, fs: 21, c: "#8A8476" });
+  return { svg: g, h };
+}
+
+// ---------- the phone (opening, callback, close) ----------
+function phone(cx, cy, s, scroll, hlT0, hlT1) {
+  const w = 500, h = 1000, x = cx - w / 2, y = cy - h / 2, L = LINES.V7_pq_test, iw = w - 40, k = iw / L.w;
+  const ln = L.lines[8], u = eio((tnow - hlT0) / Math.max(.1, hlT1 - hlT0));
+  let g = R(x, y, w, h, { fill: "#05070C", rx: 64, st: "#3A4458", sw: 4 }) + `<clipPath id="ph"><rect x="${x + 20}" y="${y + 20}" width="${iw}" height="${h - 40}" rx="46"/></clipPath>` +
+    `<g clip-path="url(#ph)">` + R(x + 20, y + 20, iw, h - 40, { fill: "#FFFFFF" }) +
+    `<image href="${IMG("V7_pq_test")}" x="${x + 20}" y="${f2(y + 90 - scroll * k)}" width="${f2(L.w * k)}" height="${f2(L.h * k)}"/>`;
+  if (u > 0) g += R(x + 20 + ln[0] * k - 4, y + 90 + (ln[1] - scroll) * k - 4, (ln[2] - ln[0]) * k * u + 8, (ln[3] - ln[1]) * k + 8, { fill: C.amber, o: .55, x: `style="mix-blend-mode:multiply"` });
+  g += R(x + 20, y + 20, iw, 64, { fill: "#F2F2F4" }) + T(cx, y + 62, "pq.cloudflareresearch.com", { a: "middle", f: MONO, w: 500, fs: 19, c: "#555" }) + `</g>` +
+    R(cx - 60, y + 34, 120, 26, { fill: "#05070C", rx: 13 });
+  return G(g, { ox: cx, oy: cy + (ln[1] - scroll) * k * 0, s });
+}
+
+// ---------- drawn diagram: record today, break later ----------
+function recordDiagram(t, y0) {
+  const tR = at("record", "record"), tK = at("record", "keep"), tB = at("record", "break");
+  const drop = eo((t - tR) / .5), lockOpen = eo((t - tB) / .35), spin = cl((t - tK) / (tB - tK));
+  let g = R(140, y0, 800, 330, { fill: C.ink2, rx: 24, st: C.line, sw: 2 }) + T(170, y0 + 44, "DRAWN · HOW 'RECORD NOW, BREAK LATER' WORKS", { f: MONO, w: 700, fs: 18, c: C.dim, ls: 1 });
+  // vault
+  g += R(620, y0 + 90, 260, 200, { fill: "#0A101D", rx: 18, st: "#3A4458", sw: 4 }) + `<circle cx="750" cy="${y0 + 190}" r="46" fill="none" stroke="#3A4458" stroke-width="6"/>` +
+    T(750, y0 + 316, "stored", { a: "middle", f: MONO, w: 500, fs: 22, c: C.dim });
+  // envelope with lock, travelling into the vault
+  const ex = 200 + 420 * drop, ey = y0 + 140 + 30 * Math.sin(drop * Math.PI) * -1;
+  g += G(R(ex, ey, 150, 100, { fill: C.paper, rx: 8 }) + `<path d="M${ex} ${ey} L${ex + 75} ${ey + 55} L${ex + 150} ${ey}" fill="none" stroke="#B9B2A2" stroke-width="4"/>` +
+    R(ex + 55, ey + 52, 40, 32, { fill: lockOpen > .5 ? C.red : C.amber, rx: 5 }) +
+    `<path d="M${ex + 63} ${ey + 52} v-12 a12 12 0 0 1 24 0 v${-12 * lockOpen + 12}" fill="none" stroke="${lockOpen > .5 ? C.red : C.amber}" stroke-width="5" transform="rotate(${-40 * lockOpen} ${ex + 87} ${ey + 52})"/>`, { o: t >= tR - .1 ? 1 : 0 });
+  g += T(200, y0 + 316, "your encrypted traffic", { f: MONO, w: 500, fs: 22, c: C.dim });
+  // clock: years pass
+  if (t > tK) { const a = spin * 720; g += `<g transform="translate(520 ${y0 + 110})"><circle r="34" fill="none" stroke="${C.dim}" stroke-width="4"/><line x2="0" y2="-24" stroke="${C.white}" stroke-width="4" transform="rotate(${a})"/><line x2="0" y2="-16" stroke="${C.white}" stroke-width="5" transform="rotate(${a / 12})"/></g>` + T(520, y0 + 172, "years later", { a: "middle", f: MONO, w: 500, fs: 20, c: C.dim }); }
+  return g;
+}
+
+// ---------- captions: two tiers at the seam (small white lead-in, big amber payoff) ----------
+const PH = []; { let cur = []; W.forEach((w, i) => { cur.push(i); if (/[.,!?:;]$/.test(w.w) || cur.length >= 5 || (W[i + 1] && W[i + 1].b !== w.b)) { PH.push(cur); cur = []; } }); if (cur.length) PH.push(cur); }
+function captions(t, y) {
+  const k = PH.findIndex((p, j) => t >= W[p[0]].s - .05 && t < (PH[j + 1] ? W[PH[j + 1][0]].s - .05 : END)); if (k < 0) return "";
+  const p = PH[k], keyIdx = p.findIndex(i => W[i].k), split = keyIdx > 0 ? keyIdx : Math.ceil(p.length / 2);
+  const lead = p.slice(0, split), pay = p.slice(split);
+  const row = (ids, yy, fs, big) => { const txt = ids.map(i => W[i].w), sp = fs * .26; let size = fs; while (txt.reduce((a, s) => a + tw(s, size), 0) + sp * (txt.length - 1) > 980 && size > 30) size -= 2;
+    const wd = txt.map(s => tw(s, size)); let x = 540 - (wd.reduce((a, b) => a + b, 0) + sp * (txt.length - 1)) / 2, o = "";
+    ids.forEach((i, j) => { const w = W[i]; if (t >= w.s - .03) { const u = eo((t - w.s) / .14);
+        o += T(x, yy + (1 - u) * 10, txt[j], { fs: size, w: big ? 800 : 700, c: big ? (w.k ? C.amber : C.white) : "#D5DAE4", o: .25 + .75 * u, x: `paint-order="stroke" stroke="#05070C" stroke-opacity=".7" stroke-width="${big ? 12 : 8}" stroke-linejoin="round"` }); }
+      x += wd[j] + sp; }); return o; };
+  return (lead.length ? row(lead, y, 40, false) : "") + (pay.length ? row(pay, y + 86, 80, true) : "");
+}
+
+// ---------- presenter (SadTalker frames) ----------
+const imgCache = new Map();
+const loadImg = src => { if (!imgCache.has(src)) imgCache.set(src, new Promise(res => { const i = new Image(); i.onload = () => i.decode().then(() => res(i), () => res(i)); i.onerror = () => res(null); i.src = src; })); return imgCache.get(src); };
+function hostFrame(t) { const s = (HOST.segs || []).find(s => t >= s.t0 - .001 && t < s.t1 + .25); if (!s) return null; const k = Math.min(s.n, Math.max(1, Math.floor((t - s.a0) * 25) + 1)); return `host/${s.dir}/f_${String(k).padStart(4, "0")}.jpg`; }
+function presenter(t, layout, src) {
+  const br = Math.sin(t * 2 * Math.PI / 4.2), sway = Math.sin(t * 2 * Math.PI / 7.3), iw = HOST.w * 1.5, ih = HOST.h * 1.5;
+  if (layout === "full") { const s = 1.06 + .006 * br; return `<image href="${src}" x="${f2(540 - iw * s / 2 + sway * 6)}" y="${f2(960 - ih * s / 2 - 8 * br + 40)}" width="${f2(iw * s)}" height="${f2(ih * s)}" preserveAspectRatio="none"/>` + `<rect y="1320" width="1080" height="600" fill="url(#shade)"/>`; }
+  return `<g clip-path="url(#bottom)"><image href="${src}" x="${f2(540 - iw / 2 + sway * 5)}" y="${f2(920 - 6 * br)}" width="${f2(iw)}" height="${f2(ih)}" preserveAspectRatio="none"/><rect y="1500" width="1080" height="420" fill="url(#shade)"/></g>` + `<rect y="956" width="1080" height="8" fill="#05070C"/>`;
+}
+
+const DEFS = `<defs><clipPath id="bottom"><rect y="960" width="1080" height="960"/></clipPath>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070C" stop-opacity="0"/><stop offset="1" stop-color="#05070C" stop-opacity=".85"/></linearGradient>
+<pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#1A2540" stroke-width="1.5"/></pattern>
+<linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070C" stop-opacity="0"/><stop offset=".35" stop-color="#05070C" stop-opacity=".78"/><stop offset=".75" stop-color="#05070C" stop-opacity=".78"/><stop offset="1" stop-color="#05070C" stop-opacity="0"/></linearGradient>
+<radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient></defs>`;
+
+// ---------- the reel ----------
+function draw(t, hostSrc) {
+  tnow = t;
+  let bi = B.findIndex(b => t >= b.t0 && t < b.t1); if (bi < 0) bi = B.length - 1;
+  const b = B[bi], ty = b.scene.type, paperAct = ["xpost", "deadline"].includes(ty);
+  let o = DEFS + R(0, 0, 1080, 1920, { fill: paperAct ? "#ECE7DB" : C.ink });
+  if (!paperAct) o += R(-60 + (t * 6) % 60, -60, 1200, 2040, { fill: "url(#grid)" });
+  const capY = b.host === "full" ? 1560 : b.host === "split" ? 1700 : 1500;
+  let s = "";
+
+  // ACT 1 · the phone (0 – 9.3)
+  if (["phone", "phonezoom", "calendar"].includes(ty)) {
+    const tZ = at("phonezoom", "tells"), tOut = at("calendar", "until") + .3;
+    const settle = 1.08 - .08 * eo(t / .8), zoom = 1 + .9 * eio((t - tZ) / 1.1), out = eio((t - tOut) / .6);
+    const lnY = 760 - 500 + 90 + (LINES.V7_pq_test.lines[8][1] + 20) * (460 / LINES.V7_pq_test.w);  // the line's y on screen
+    const zy = 760 + (lnY - 760) * eio((t - tZ) / 1.1);
+    s += G(phone(540, 760, 1, 0, at("phonezoom", "post-quantum"), at("phonezoom", "secure?") + .35), { s: settle * zoom * (1 - .55 * out), ox: 540, oy: zy, ty: (760 - zy) * (1 - out) + 420 * out, tx: -260 * out, o: 1 - .4 * out });
+    if (ty === "calendar") { const u = back((t - tOut - .2) / .45);
+      s += G(R(330, 380, 420, 380, { fill: C.paper, rx: 26 }) + R(330, 380, 420, 110, { fill: C.red, rx: 26 }) + R(330, 450, 420, 40, { fill: C.red }) +
+        T(540, 458, "DECEMBER", { a: "middle", f: MONO, w: 700, fs: 40, c: "#FFF", ls: 4 }) + dots("2026", 540 - dmW("2026", 16) / 2, 560, 16, C.text), { s: u, ox: 540, oy: 570, o: cl(u * 2) });
+      const tA = at("calendar", "ai"), v = (t - tA) / .22;
+      if (v > 0) { const sh = v < 1.2 ? Math.sin(v * 40) * 6 * (1.2 - v) : 0;
+        s += G(R(430, 800, 220, 120, { fill: "#0E1626", st: C.red, sw: 10, rx: 12 }) + T(540, 890, "AI", { a: "middle", fs: 96, c: C.red }), { r: -12, ox: 540, oy: 860, s: 1.8 - .8 * eo(v), tx: sh, o: cl(v * 3) }); }
+    }
+  }
+
+  // ACT 2 · the labs' statement (9.3 – 22.5)
+  if (["labs", "labsquote", "labsmath", "cisa", "cisaquote"].includes(ty)) {
+    const t3 = bt("labs").t0, dim = ["cisa", "cisaquote"].includes(ty) ? .35 : 1;
+    const c1 = card("V5_labs_title", 120, 250, 840, { src: "anthropic.com/news/joint-statement-cryptography · Dec 5, 2026" });
+    const u1 = back((t - at("labs", "anthropic") + .1) / .45);
+    let act2 = G(c1.svg, { r: -1.6, ox: 540, oy: 400, s: .9 + .1 * u1, ty: (1 - eo((t - t3) / .45)) * -120, o: cl((t - t3) / .25) });
+    if (t >= bt("labsquote").t0) {
+      const t4 = bt("labsquote").t0, tq0 = at("labsquote", "separately"), tq1 = at("labsquote", "internet.") + .4;
+      const z = ty === "labsmath" ? eio((t - at("labsmath", "math")) / .7) : 0;
+      const c2 = card("V5b_labs_found", 110, 600, 860, { hl: [{ l: 1, a: .265, b: 1, t0: tq0, t1: tq0 + (tq1 - tq0) * .55 }, { l: 2, a: 0, b: .655, t0: tq0 + (tq1 - tq0) * .55, t1: tq1 },
+        { l: 3, a: 0, b: .69, t0: at("labsmath", "always") - .1, t1: at("labsmath", "there.") + .2 }], src: "anthropic.com/news/joint-statement-cryptography" });
+      act2 += G(c2.svg, { r: 1.2, ox: 540, oy: 600 + 252 * .66 + 60 * z, s: (.92 + .08 * back((t - t4) / .45)) * (1 + .2 * z), ty: (1 - eo((t - t4) / .4)) * 80 + 60 * z, o: cl((t - t4) / .2) });
+      if (ty === "labsmath") { const tb = at("labsmath", "bug"), u = back((t - bt("labsmath").t0) / .35), x = eo((t - tb - .15) / .25), fade = 1 - eo((t - at("labsmath", "math")) / .3);
+        act2 += G(R(330, 1040, 420, 120, { fill: C.ink2, rx: 60, st: C.line, sw: 3 }) + R(372, 1068, 64, 64, { fill: "#4C8DFF", rx: 16 }) + T(470, 1115, "a bug in an app", { fs: 40 }) +
+          `<line x1="340" y1="1100" x2="${f2(340 + 400 * x)}" y2="1100" stroke="${C.red}" stroke-width="12" stroke-linecap="round"/>`, { s: u, ox: 540, oy: 1100, o: cl(u) * fade }); }
+    }
+    s += G(act2, { o: dim, s: ["cisa", "cisaquote"].includes(ty) ? .94 : 1, ty: ["cisa", "cisaquote"].includes(ty) ? -60 : 0 });
+    if (["cisa", "cisaquote"].includes(ty)) {
+      const t6 = bt("cisa").t0, sl = eo((t - t6) / .4);
+      const cT = card("V4_cisa_title", 140, 200, 800, { src: "cisa.gov · ONCD · NSA · CISA · Dec 2, 2026" });
+      s += G(cT.svg, { tx: 700 * (1 - sl), r: 1.4, ox: 540, oy: 330 });
+      if (ty === "cisaquote") { const t7 = bt("cisaquote").t0, q0 = at("cisaquote", "impact"), q1 = at("cisaquote", "use.") + .3;
+        const cQ = card("V4b_cisa_disclosed", 110, 640, 860, { crop: { l0: 1, l1: 6 }, hl: [{ l: 2, a: .775, b: 1, t0: q0 - .25, t1: q0 + .15 }, { l: 3, a: 0, b: 1, t0: q0 + .15, t1: q1 }], src: "cisa.gov/news-events/news/joint-statement-recent-advances-…" });
+        s += G(cQ.svg, { r: -1, ox: 540, oy: 820, s: .92 + .08 * back((t - t7) / .45), ty: (1 - eo((t - t7) / .4)) * 100, o: cl((t - t7) / .2) });
+        const tD = at("cisaquote", "december"), v = (t - tD) / .25;
+        if (v > 0) s += G(R(90, 1180, 260, 250, { fill: C.paper, rx: 18, st: C.red, sw: 6 }) + R(90, 1180, 260, 70, { fill: C.red, rx: 18 }) + R(90, 1220, 260, 30, { fill: C.red }) + T(220, 1232, "DEC", { a: "middle", f: MONO, w: 700, fs: 36, c: "#FFF", ls: 4 }) + dots("2", 220 - dmW("2", 20) / 2, 1280, 20, C.text), { r: -8, ox: 220, oy: 1305, s: 1.6 - .6 * eo(v), o: cl(v * 3) });
+      }
+    }
+  }
+
+  // nine companies (quote card: openai.com blocks automated capture)
+  if (ty === "nine") {
+    const t8 = b.t0, names = { apple: at("nine", "apple,"), google: at("nine", "google,"), amazon: at("nine", "amazon"), meta: at("nine", "meta,") };
+    const q = quote(90, 330, 900, { who: "Joint statement · Dec 2, 2026", label: "QUOTED", fs: 42,
+      text: "A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle. We strongly support the guidance issued by the U.S. government urging organizations to … accelerate the migration as soon as possible.",
+      lightAt: { amazon: names.amazon, apple: names.apple, google: names.google, meta: names.meta }, meta: "openai.com/index/joint-statement-post-quantum-cryptography" });
+    s += G(q.svg, { r: -1.2, ox: 540, oy: 600, s: .92 + .08 * back((t - t8) / .45), ty: (1 - eo((t - t8) / .4)) * 100, o: cl((t - t8) / .2) });
+    const tn = at("nine", "nine"), n = Math.min(9, Math.max(0, Math.floor(1 + 8 * cl((t - tn) / 1.0))));
+    if (t > tn) s += G(R(390, 1040, 300, 260, { fill: C.ink2, rx: 24, st: C.line, sw: 3 }) + dots(String(n), 540 - dmW("9", 22) / 2, 1080, 22, C.amber) + T(540, 1270, "companies", { a: "middle", f: MONO, w: 700, fs: 26, c: C.dim }), { s: back((t - tn) / .35), ox: 540, oy: 1170 });
+  }
+
+  // ACT 3 · the post (hard cut to paper)
+  if (paperAct) {
+    const t9 = bt("xpost").t0, u = eo((t - at("xpost", "posted") + .2) / .3);
+    const tStrike = at("deadline", "2029."), tNew = at("deadline", "2027."), strike = eo((t - tStrike) / .3);
+    const q = quote(70, 300, 940, { who: "Matthew Prince · @eastdakota", label: "POST ON X · QUOTED", fs: 44, bg: "#FFFFFF",
+      text: "Cloudflare invested early to move to post quantum encryption, but we still have work to do. Our previous deadline for getting it done was 2029. Based on new information, we're moving that up to 2027 with the goal of most critical systems by the end of Q1.",
+      lightAt: { "2029": tStrike, "2027": tNew }, meta: "x.com/eastdakota/status/2128489246545867062 · Dec 3, 2026 · 739.1K views" });
+    s += G(q.svg, { s: .94 + .06 * u, ox: 540, oy: 620, o: t >= t9 + .05 ? 1 : 0 });
+    if (ty === "deadline") {
+      if (t > tStrike) s += G(R(160, 1100, 340, 160, { fill: "#FFFFFF", rx: 18 }) + dots("2029", 330 - dmW("2029", 13) / 2, 1140, 13, C.text) +
+        `<line x1="180" y1="${1180}" x2="${f2(180 + 300 * strike)}" y2="1180" stroke="${C.red}" stroke-width="12" stroke-linecap="round"/>`, { s: back((t - tStrike) / .35), ox: 330, oy: 1180 });
+      const v = (t - tNew) / .25;
+      if (v > 0) { const sh = v < 1.3 ? Math.sin(v * 40) * 8 * (1.3 - v) : 0;
+        s += G(R(540, 1060, 400, 240, { fill: C.ink, rx: 22 }) + dots("2027", 740 - dmW("2027", 20) / 2, 1110, 20, C.amber), { r: -4, ox: 740, oy: 1180, s: 1.6 - .6 * eo(v), tx: sh, o: cl(v * 3) }); }
+    }
+  }
+
+  // why the rush: Cloudflare's own sentence + the drawn diagram
+  if (ty === "record") {
+    const t11 = b.t0, h0 = at("record", "someone"), h1 = at("record", "it.", 1) + .2;
+    const c = card("V3c_cloudflare_record", 110, 230, 860, { crop: { l0: 2, l1: 3 }, hl: [{ l: 2, a: 0, b: 1, t0: h0, t1: h0 + (h1 - h0) * .7 }, { l: 3, a: 0, b: .14, t0: h0 + (h1 - h0) * .7, t1: h1 }], src: "blog.cloudflare.com/project-quantum-leap · Dec 3, 2026" });
+    s += G(c.svg, { r: -1, ox: 540, oy: 300, s: .92 + .08 * back((t - t11) / .45), o: cl((t - t11) / .2) });
+    s += G(recordDiagram(t, 620), { o: cl((t - at("record", "record") + .3) / .3) });
+  }
+
+  // the fine print: two real strips, then "the fix exists"
+  if (ty === "fineprint") {
+    const t14 = b.t0, tN = at("fineprint", "not"), tT = at("fineprint", "threat,") + .3, tF = at("fineprint", "fix");
+    const a = card("V4b_cisa_disclosed", 110, 300, 860, { crop: { l0: 5, l1: 6 }, hl: [{ l: 5, a: .33, b: 1, t0: tN - .1, t1: tT - .15 }, { l: 6, a: 0, b: .1, t0: tT - .15, t1: tT }], src: "cisa.gov · Dec 2, 2026" });
+    const c = card("V5b_labs_found", 110, 620, 860, { crop: { l0: 4, l1: 5 }, hl: [{ l: 4, a: .8, b: 1, t0: tN - .1, t1: tN + .3 }, { l: 5, a: 0, b: .53, t0: tN + .3, t1: tT }], src: "anthropic.com · Dec 5, 2026" });
+    s += G(a.svg, { r: -1.2, ox: 540, oy: 380, s: .92 + .08 * back((t - t14) / .4), o: cl((t - t14) / .2) });
+    s += G(c.svg, { r: 1, ox: 540, oy: 700, s: .92 + .08 * back((t - t14 - .25) / .4), o: cl((t - t14 - .25) / .2) });
+    if (t > tF) s += G(R(300, 1010, 480, 130, { fill: "#0F2E1F", rx: 65, st: C.green, sw: 5 }) + `<circle cx="372" cy="1075" r="34" fill="${C.green}"/><path d="M356 1075 l12 12 l22 -26" stroke="#0E1626" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+      T(420, 1092, "the fix exists", { fs: 50 }), { s: back((t - tF) / .35), ox: 540, oy: 1075 });
+  }
+
+  // 73%: waffle grid + the real sentence
+  if (ty === "waffle") {
+    const t15 = b.t0, f = cl((t - t15) / 1.4), filled = Math.round(73 * eio(f)), cell = 58, gx = 540 - cell * 5, gy = 230;
+    for (let i = 0; i < 100; i++) { const r = 9 - Math.floor(i / 10), c = i % 10;
+      s += R(gx + c * cell + 4, gy + r * cell + 4, cell - 8, cell - 8, { fill: i < filled ? C.amber : C.ink2, rx: 6, st: i < filled ? "none" : C.line, sw: 2 }); }
+    s += G(R(380, 840, 320, 150, { fill: C.ink, rx: 20 }) + dots(String(filled).padStart(2, " ") + "%", 540 - dmW("73%", 12) / 2, 870, 12, C.amber), { s: back((t - t15) / .4), ox: 540, oy: 915 });
+    const h0 = at("waffle", "human") - .1, h1 = at("waffle", "it.") ;
+    const c = card("V3e_cloudflare_73", 110, 1060, 860, { crop: { l0: 4, l1: 5 }, hl: [{ l: 4, a: .26, b: 1, t0: h0, t1: h0 + (h1 - h0) * .6 }, { l: 5, a: 0, b: .33, t0: h0 + (h1 - h0) * .6, t1: h1 }], src: "blog.cloudflare.com/project-quantum-leap" });
+    s += G(c.svg, { r: -1, ox: 540, oy: 1130, s: .92 + .08 * back((t - t15 - .4) / .4), o: cl((t - t15 - .4) / .2) });
+  }
+
+  // callback: the phone comes back
+  if (ty === "phoneback" || ty === "close") {
+    const t16 = bt("phoneback").t0, u = eio((t - t16) / .6), cls = ty === "close" ? eio((t - bt("close").t0) / .4) : 0;
+    s += G(phone(540, 760, 1, 0, -1, 0), { s: (0.45 + .45 * u) * (1 - .38 * cls), ox: 540, oy: 760, tx: -260 * (1 - u), ty: 420 * (1 - u) - 300 * cls, o: .6 + .4 * u });
+  }
+
+  o += s;
+  if (b.host !== "none" && hostSrc) o += presenter(t, b.host, hostSrc);
+  if (ty === "replies") { /* replies sit over the presenter */
+    const r1 = at("replies", "panic") - .1, r2 = at("replies", "sell");
+    const q1 = quote(70, 700, 940, { who: "@bernard_parah · reply", label: "QUOTED · 1.6K LIKES", fs: 40, text: "Creating panic in order to sell your product?", meta: "x.com/bernard_parah/status/2128491032459546949" });
+    const q2 = quote(110, 980, 900, { who: "@RN72686 · reply", label: "QUOTED · 943 LIKES", fs: 40, text: "Are you creating panic as a marketing strategy?", meta: "reply to x.com/eastdakota/status/2128489246545867062" });
+    if (t > r1) o += G(q1.svg, { r: -2, ox: 540, oy: 800, s: back((t - r1) / .4), o: cl((t - r1) * 5) });
+    if (t > r2) o += G(q2.svg, { r: 1.5, ox: 560, oy: 1080, s: back((t - r2) / .4), o: cl((t - r2) * 5) });
+  }
+  o += R(0, 0, 1080, 1920, { fill: "url(#vig)" });
+  if (["phonezoom", "xpost", "deadline"].includes(ty)) o += R(0, capY - 110, 1080, 260, { fill: "url(#band)" });  // captions over a bright page
+  return o + captions(t, capY);
+}
+
+const sv = document.getElementById("sv");
+const ALL = ["V7_pq_test", "V5_labs_title", "V5b_labs_found", "V4_cisa_title", "V4b_cisa_disclosed", "V3c_cloudflare_record", "V3e_cloudflare_73"].map(IMG);
+async function seek(t) { t = Math.max(0, Math.min(END - 1e-3, t)); const src = HOST.segs ? hostFrame(t) : null; if (src) await loadImg(src); sv.innerHTML = draw(t, src); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }
+window.DUR = END; window.FPS = FPS; window.seek = seek;
+window.READY = Promise.all([document.fonts.ready, ...ALL.map(loadImg)]).then(() => seek(0));
+}
+</script></body></html>

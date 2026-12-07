@@ -1,0 +1,110 @@
+{
+ "title": "AI Found Cracks in Internet Encryption",
+ "slug": "ai-encryption-cracks",
+ "mode": "motion",
+ "theme": "classic",
+ "captions": "seam",
+ "beats": [
+  {
+   "say": "AI just found real weaknesses in the math that protects much of the internet.",
+   "keys": [
+    "weaknesses"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "hook"
+   }
+  },
+  {
+   "say": "Researchers at OpenAI and Anthropic were testing their unreleased models.",
+   "keys": [
+    "unreleased"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "apps"
+   }
+  },
+  {
+   "say": "Separately, both teams discovered the same thing: long-standing mathematical flaws in some classical cryptography",
+   "keys": [
+    "classical"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "statement"
+   }
+  },
+  {
+   "say": "we still use every day for banking, messaging, and websites.",
+   "keys": [
+    "every"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "everyday"
+   }
+  },
+  {
+   "say": "Important: These are not new hacks. The weaknesses have always existed in the underlying math.",
+   "keys": [
+    "always"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "always"
+   }
+  },
+  {
+   "say": "They do not affect the newer post-quantum standards from NIST, and the companies say there is no immediate threat to the public.",
+   "keys": [
+    "post-quantum",
+    "immediate"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "checks"
+   }
+  },
+  {
+   "say": "They reported the findings privately to the U.S. government.",
+   "keys": [
+    "privately"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "gov"
+   }
+  },
+  {
+   "say": "Now both labs are speeding up their own switch to post-quantum cryptography, targeting the first half of 2027.",
+   "keys": [
+    "2027."
+   ],
+   "host": "none",
+   "scene": {
+    "type": "migration"
+   }
+  },
+  {
+   "say": "The internet's locks are still holding.",
+   "keys": [
+    "holding."
+   ],
+   "host": "none",
+   "scene": {
+    "type": "lock"
+   }
+  },
+  {
+   "say": "But AI is starting to stress-test the math behind them faster than humans alone ever could.",
+   "keys": [
+    "stress-test"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "stress"
+   }
+  }
+ ]
+}

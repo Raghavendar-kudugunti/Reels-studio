@@ -1,0 +1,28 @@
+[  0.00-  1.34] It works on my machine.
+[  1.76-  3.28] Every developer has said it.
+[  3.56-  5.66] Docker is how you stop saying it.
+[  5.90-  7.48] Your app never runs alone.
+[  7.86- 10.32] It needs a language version, libraries, and settings.
+[ 10.76- 12.02] Your laptop has one set.
+[ 12.28- 14.52] The server has another, so it breaks.
+[ 15.22- 16.32] Docker packs them together.
+[ 16.76- 19.06] First, you write a recipe called a Docker file.
+[ 19.40- 19.92] Start from Python.
+[ 20.60- 23.76] Copy in my code, install what it needs, then run it.
+[ 24.38- 26.92] Docker build bakes that recipe into an image,
+[ 26.92- 29.92] a sealed, read-only snapshot of your app
+[ 29.92- 31.02] and everything it needs.
+[ 31.46- 33.80] Docker run starts that image as a container.
+[ 34.34- 36.46] Start 10 and all 10 are identical.
+[ 36.96- 38.30] But here's the part people miss.
+[ 38.78- 40.62] A container is not a tiny computer.
+[ 41.14- 43.76] A virtual machine carries a whole operating system.
+[ 44.10- 45.74] Containers share the host's kernel
+[ 45.74- 47.68] and bring only the app and its stuff.
+[ 48.08- 49.42] That's why they start in seconds
+[ 49.42- 51.14] and one machine can run many.
+[ 51.64- 53.74] Same image on your laptop, on the server,
+[ 54.12- 55.00] on your teammates machine.
+[ 55.42- 55.80] Same result.
+[ 55.80- 57.88] So next time it works on your machine,
+[ 58.30- 58.90] ship the image.

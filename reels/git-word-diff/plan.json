@@ -1,0 +1,51 @@
+{
+ "title": "One word changed. Who lost the report?",
+ "slug": "git-word-diff",
+ "mode": "clean",
+ "theme": "studio",
+ "captions": "pill",
+ "beats": [
+  {
+   "say": "One word changed here. Who stopped getting the Friday report?",
+   "keys": [
+    "Friday"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "title"
+   }
+  },
+  {
+   "say": "Inactive users. 'All' became 'active.' Easy to miss when Git shows the whole sentence twice.",
+   "keys": [
+    "Inactive",
+    "'active.'"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "title"
+   }
+  },
+  {
+   "say": "Next time, run git diff with the word-diff flag. Watch those two lines collapse into one.",
+   "keys": [
+    "word-diff",
+    "collapse"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "title"
+   }
+  },
+  {
+   "say": "Now you can read the sentence once and see exactly who gets the report.",
+   "keys": [
+    "once"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "title"
+   }
+  }
+ ]
+}

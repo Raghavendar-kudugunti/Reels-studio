@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>reel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#000}#frame{width:1080px;height:1920px;position:relative;overflow:hidden}#frame svg{width:100%;height:100%;display:block}</style></head>
+<body><div id="frame"><svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"></svg></div>
+<script>
+{
+/*DATA*/
+// Generic reel page (video-director seek contract). Pure function of time: draw(t) reads only TL (timeline) and HOST (presenter frames).
+// Scenes are drawn in a local 1080x1200 box; layout puts that box full-size (no presenter) or scaled into the top half (split).
+const W = TL.words, B = TL.beats, END = TL.end, FPS = TL.fps || 30;
+const UI = "Inter Tight, Segoe UI, sans-serif", MONO = "JetBrains Mono, Consolas, monospace", EMO = "Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif";
+// Per-reel look (plan.theme): dark stage, paper for evidence cards, one accent, one alert colour (docs/11)
+const THEMES = {
+  classic:  { bg: "#0B0C0F", panel: "#14161B", panel2: "#1B1E25", line: "#2C313B", accent: "#3DDC84", alert: "#FF5A5F", paper: "#F3EFE6", grid: "#1C2028" },
+  advisory: { bg: "#0E1626", panel: "#16213A", panel2: "#1C2946", line: "#26324D", accent: "#FFB020", alert: "#E5484D", paper: "#F3EFE6", grid: "#1A2540" },
+  terminal: { bg: "#141414", panel: "#1E1E1E", panel2: "#262626", line: "#353535", accent: "#FF6B1A", alert: "#E5484D", paper: "#FFF6EA", grid: "#222" },
+  lab:      { bg: "#0B1A14", panel: "#12261D", panel2: "#183226", line: "#24443A", accent: "#3DDC84", alert: "#FF5A5F", paper: "#EEF5EF", grid: "#14281F" },
+  ink:      { bg: "#15121F", panel: "#1F1B2E", panel2: "#28233B", line: "#37304F", accent: "#9B8CFF", alert: "#FF5A7A", paper: "#F4F1FA", grid: "#211C31" },
+  studio:   { bg: "#F1F1EE", panel: "#FFFFFF", panel2: "#F6F6F3", line: "#E2E2DD", accent: "#E8613C", alert: "#D9352B", paper: "#FFFFFF", grid: "#E2E2DE", ink: "#141518", soft: "#7D7F85", act: "#FFF1EC", stroke: "none", light: true },
+  warm:     { bg: "#1C1510", panel: "#271E17", panel2: "#30251C", line: "#45372A", accent: "#F2C14E", alert: "#E5604D", paper: "#F6EEDF", grid: "#271E16" } };
+const TH = THEMES[TL.theme] || THEMES.classic, CAPSTYLE = TL.captions || "token";
+const C = { accent: TH.accent, bg: TH.bg, panel: TH.panel, panel2: TH.panel2, line: TH.line, ink: TH.ink || "#F4F5F7", soft: TH.soft || "#C9CDD4", act: TH.act || "#12261B", stroke: TH.stroke || "#05070C", dim: "#8A8F99", green: TH.accent, amber: TH.accent, blue: "#4C8DFF", red: TH.alert, paper: TH.paper, grid: TH.grid };
+const VISD = typeof VIS === "undefined" ? {} : VIS;
+const nrmw = s => String(s).toLowerCase().replace(/[^a-z0-9%]/g, "");
+// when are these words spoken in this beat? (first..last word of `phrase`), else the middle of the beat
+function spoken(b, phrase) {
+  const ws = W.slice(b.w0, b.w1 + 1), p = String(phrase || "").split(/\s+/).map(nrmw).filter(Boolean);
+  const i0 = ws.findIndex(w => nrmw(w.w) === p[0]), i1 = ws.map(w => nrmw(w.w)).lastIndexOf(p[p.length - 1]);
+  return [i0 >= 0 ? ws[i0].s - .05 : b.t0 + .35, i1 >= i0 && i1 >= 0 ? ws[i1].e + .1 : b.t1 - .4];
+}
+// dot-matrix glyphs (5x7)
+const DM = { "0": "01110100011001110101110011000101110", "1": "00100011000010000100001000010001110", "2": "01110100010000100010001000100011111", "3": "11111000100010000010000011000101110",
+  "4": "00010001100101010010111110001000010", "5": "11111100001111000001000011000101110", "6": "00110010001000011110100011000101110", "7": "11111000010001000100010000100001000",
+  "8": "01110100011000101110100011000101110", "9": "01110100011000101111000010001001100", "%": "11000110010001000100010000100110011", ",": "00000000000000000000000110001000100",
+  ".": "00000000000000000000000000110001100", "$": "00100011111010001110001011111000100", " ": "00000000000000000000000000000000000", "-": "00000000000000011111000000000000000" };
+const dmW = (str, cell) => (String(str).length * 6 - 1) * cell;
+function dots(str, x, y, cell, col) { let o = ""; [...String(str)].forEach((ch, k) => { const m = DM[ch] || DM[" "]; for (let i = 0; i < 35; i++) { const on = m[i] === "1";
+  o += `<circle cx="${(x + (k * 6 + i % 5) * cell).toFixed(1)}" cy="${(y + Math.floor(i / 5) * cell).toFixed(1)}" r="${(cell * .38).toFixed(1)}" fill="${on ? col : "#FFFFFF"}" opacity="${on ? 1 : .06}"/>`; } }); return o; }
+// a real screenshot on paper; highlight boxes (from capture) sweep in reading order between t0 and t1
+function shotCard(v, x, y, maxW, maxH, t, t0, t1, src, phrase) {
+  const s = Math.min(maxW / v.w, maxH / v.h), w = v.w * s, h = v.h * s, pad = 22, id = "e" + v.id;
+  let g = `<filter id="sh${id}" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="${TH.light ? .14 : .45}"/></filter>` +
+    R(x - pad, y - pad, w + 2 * pad, h + 2 * pad + 46, { fill: C.paper, rx: 10 }).replace("/>", ` filter="url(#sh${id})"/>`) +
+    `<image href="visuals/${v.file}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none"/>`;
+  const rs = (v.hl && v.hl[phrase]) || v.rects || [], tot = rs.reduce((a, r) => a + (r[2] - r[0]), 0) || 1; let done = 0; const p = cl((t - t0) / Math.max(.2, t1 - t0)) * tot;
+  for (const r of rs) { const len = r[2] - r[0], u = cl((p - done) / len); done += len;
+    if (u > 0) g += `<rect x="${(x + r[0] * s - 3).toFixed(1)}" y="${(y + r[1] * s - 3).toFixed(1)}" width="${(len * s * u + 6).toFixed(1)}" height="${((r[3] - r[1]) * s + 6).toFixed(1)}" fill="${C.amber}" opacity=".5" style="mix-blend-mode:multiply"/>`; }
+  g += T(x, y + h + pad + 30, src, { f: MONO, w: 500, fs: 21, c: "#6B6F78" });
+  return { svg: g, w, h };
+}
+const GLOW = TL.theme && TL.theme !== "classic" ? [TH.accent, TH.accent, TH.alert] : [C.green, C.blue, "#FFB547"];
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), eo = u => 1 - Math.pow(1 - cl(u), 3), f2 = n => (+n).toFixed(2);
+const eio = u => (u = cl(u), u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const back = u => { u = cl(u); const s = 1.6; return 1 + (s + 1) * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2); };
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const MC = document.createElement("canvas").getContext("2d");
+const tw = (s, fs, wt = 800, fam = '"Inter Tight", sans-serif') => { MC.font = `${wt} ${fs}px ${fam}`; return MC.measureText(s).width; };
+const fit = (s, fs, maxW, wt, fam) => { while (fs > 22 && tw(s, fs, wt, fam) > maxW) fs -= 2; return fs; };
+function wrap(s, fs, maxW, wt = 600, fam) { const out = []; let cur = ""; for (const w of String(s).split(/\s+/)) { const n = cur ? cur + " " + w : w; if (tw(n, fs, wt, fam) > maxW && cur) { out.push(cur); cur = w; } else cur = n; } if (cur) out.push(cur); return out; }
+const T = (x, y, s, o = {}) => `<text x="${f2(x)}" y="${f2(y)}" ${o.a ? `text-anchor="${o.a}"` : ""} font-family="${o.f || UI}" font-weight="${o.w || 800}" font-size="${o.fs || 48}" fill="${o.c || C.ink}" opacity="${f2(o.o ?? 1)}" ${o.extra || ""}>${esc(s)}</text>`;
+const R = (x, y, w, h, o = {}) => `<rect x="${f2(x)}" y="${f2(y)}" width="${f2(Math.max(0, w))}" height="${f2(Math.max(0, h))}" rx="${o.rx ?? 22}" fill="${o.fill || C.panel}" ${o.stroke ? `stroke="${o.stroke}" stroke-width="${o.sw || 3}"` : ""} opacity="${f2(o.o ?? 1)}"/>`;
+const G = (inner, tx = 0, ty = 0, s = 1, op = 1, ox = 540, oy = 600) => `<g transform="translate(${f2(tx + ox)} ${f2(ty + oy)}) scale(${f2(s)}) translate(${-ox} ${-oy})" opacity="${f2(op)}">${inner}</g>`;
+const popIn = (t, t0, inner, ox = 540, oy = 600, dy = 30) => { const u = (t - t0) / .28; if (u <= 0) return ""; return G(inner, 0, (1 - eo(u)) * dy, .9 + .1 * back(u), cl(u * 2), ox, oy); };
+const typed = (s, t, t0, cps = 38) => String(s).slice(0, Math.max(0, Math.floor((t - t0) * cps)));
+const caret = (x, y, h, t, col = C.green) => Math.floor(t * 2.2) % 2 === 0 ? R(x, y - h + 6, h * .32, h, { rx: 3, fill: col }) : "";
+const lastOn = (b, j) => b.on[j] ?? b.t0;
+const num = v => { const m = String(v).match(/^([^\d]*)([\d][\d.,]*)(.*)$/); return m ? { pre: m[1], n: parseFloat(m[2].replace(/,/g, "")), dec: (m[2].split(".")[1] || "").length, comma: m[2].includes(","), post: m[3] } : null; };
+
+// ---------- scenes (local 1080 x 1200) ----------
+const S = {
+  hook(sc, t, b) {
+    let o = sc.kicker ? popIn(t, b.t0, R(540 - (tw(sc.kicker, 34, 700, MONO) + 60) / 2, 150, tw(sc.kicker, 34, 700, MONO) + 60, 64, { rx: 32, fill: "#3A2A0E" }) + T(540, 194, sc.kicker.toUpperCase(), { a: "middle", f: MONO, w: 700, fs: 34, c: C.amber }), 540, 180) : "";
+    const lines = sc.lines || [], fs = Math.min(...lines.map(l => fit(l, 124, 960))), y0 = 600 - (lines.length - 1) * fs * .62;
+    let k = 0;
+    lines.forEach((l, i) => {
+      const ws = l.split(" "), tot = tw(l, fs); let x = 540 - tot / 2;
+      ws.forEach(w => { const t0 = b.t0 + .1 + k++ * .09, u = (t - t0) / .22, acc = sc.accent && w.toLowerCase().replace(/[^a-z0-9%]/g, "") === sc.accent.toLowerCase().replace(/[^a-z0-9%]/g, ""), wd = tw(w, fs);
+        if (u > 0) { o += T(x, y0 + i * fs * 1.24 + (1 - eo(u)) * 26, w, { fs, c: acc ? C.green : C.ink, o: cl(u * 1.6) });
+          if (acc) o += R(x, y0 + i * fs * 1.24 + 24, wd * eo((t - t0 - .25) / .35), 12, { rx: 6, fill: C.green }); }
+        x += wd + fs * .26; });
+    });
+    return o;
+  },
+  myth(sc, t, b) {
+    const d = b.t1 - b.t0, ts = b.t0 + d * .38, tr = b.t0 + d * .52, fs1 = fit(sc.wrong, 64, 860), fs2 = fit(sc.right, 68, 860);
+    let o = popIn(t, b.t0, R(90, 300, 900, 220, { fill: C.panel, stroke: C.line }) + T(540, 425, sc.wrong, { a: "middle", fs: fs1, c: t > ts ? C.dim : C.ink }) + T(130, 360, "WHAT PEOPLE THINK", { f: MONO, w: 700, fs: 26, c: C.dim }), 540, 410);
+    if (t > ts) { const w = tw(sc.wrong, fs1), u = eo((t - ts) / .3); o += R(540 - w / 2 - 10, 410, (w + 20) * u, 10, { rx: 5, fill: C.red });
+      const v = (t - ts - .15) / .25; if (v > 0) o += G(T(930, 330, "✗", { a: "middle", fs: 120, c: C.red, f: UI }), 0, 0, 1.6 - .6 * eo(v), cl(v * 2), 930, 290); }
+    if (t > tr) o += popIn(t, tr, R(90, 640, 900, 240, { fill: C.act, stroke: C.green, sw: 4 }) + T(130, 700, "WHAT'S TRUE", { f: MONO, w: 700, fs: 26, c: C.green }) + T(540, 790, sc.right, { a: "middle", fs: fs2, c: C.ink }), 540, 760);
+    return o;
+  },
+  stat(sc, t, b) {
+    const p = num(sc.value), u = eo((t - b.t0 - .15) / 1.0);
+    let v = sc.value;
+    if (p) { let n = p.n * u; n = p.dec ? n.toFixed(p.dec) : Math.round(n).toString(); if (p.comma) n = Number(n).toLocaleString("en-US"); v = p.pre + n + p.post; }
+    const fs = fit(sc.value, 230, 980);
+    return popIn(t, b.t0, T(540, 560, v, { a: "middle", fs, c: C.green }), 540, 500) +
+      R(240, 640, 600, 14, { rx: 7, fill: C.line }) + R(240, 640, 600 * u, 14, { rx: 7, fill: C.green }) +
+      popIn(t, b.t0 + .45, wrap(sc.label, 58, 900, 800).map((l, i) => T(540, 780 + i * 72, l, { a: "middle", fs: 58 })).join(""), 540, 780);
+  },
+  list(sc, t, b) {
+    const items = sc.items || [], h = 150, gap = 36, y0 = 600 - (items.length * (h + gap) - gap) / 2 + 60;
+    let o = sc.title ? popIn(t, b.t0, T(540, y0 - 70, sc.title, { a: "middle", fs: fit(sc.title, 66, 960) }), 540, y0 - 90) : "";
+    const cur = items.reduce((k, _, j) => t >= lastOn(b, j) ? j : k, -1);
+    items.forEach((it, j) => { const ton = lastOn(b, j), u = (t - ton) / .3; if (u <= 0) return; const y = y0 + j * (h + gap), act = j === cur, tx = it.text ?? it;
+      o += G(R(90, y, 900, h, { fill: act ? C.act : C.panel, stroke: act ? C.green : C.line, sw: act ? 4 : 3 }) +
+        `<circle cx="170" cy="${y + h / 2}" r="40" fill="${act ? C.green : C.panel2}"/>` + T(170, y + h / 2 + 18, String(j + 1), { a: "middle", fs: 50, c: act ? "#0B0C0F" : C.dim }) +
+        T(250, y + h / 2 + 20, tx, { fs: fit(tx, 58, 700), c: act || j > cur ? C.ink : C.soft }), (1 - eo(u)) * 120, 0, 1, cl(u * 2)); });
+    return o;
+  },
+  flow(sc, t, b) {
+    const st = sc.steps || [], h = 136, gap = 92, y0 = 600 - (st.length * (h + gap) - gap) / 2 + 50;
+    let o = sc.title ? popIn(t, b.t0, T(540, y0 - 60, sc.title, { a: "middle", fs: fit(sc.title, 62, 960) }), 540, y0 - 80) : "";
+    st.forEach((s, j) => { const ton = lastOn(b, j), y = y0 + j * (h + gap), on = t >= ton, tx = s.text ?? s;
+      if (j > 0) { const ua = eo((t - ton + .25) / .25), ya = y - gap; o += R(536, ya + 8, 8, (gap - 16) * ua, { rx: 4, fill: on ? C.green : C.line });
+        if (ua > .95) o += `<path d="M516 ${y - 24} L540 ${y - 4} L564 ${y - 24}" stroke="${on ? C.green : C.line}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; }
+      const u = (t - ton) / .3;
+      o += G(R(160, y, 760, h, { fill: on ? C.act : C.panel, stroke: on ? C.green : C.line, sw: on ? 4 : 3 }) + T(540, y + h / 2 + 20, tx, { a: "middle", fs: fit(tx, 56, 680), c: on ? C.ink : C.dim }), 0, 0, on ? .94 + .06 * back(u) : 1, j === 0 || t > ton - .3 ? 1 : .35, 540, y + h / 2); });
+    return o;
+  },
+  compare(sc, t, b) {
+    const d = b.t1 - b.t0, tl = b.t0 + .1, tr = b.t0 + d * .38, tv = b.t0 + d * .7;
+    const card = (x, side, t0, win) => { const s = sc[side] || { label: "", points: [] }; let o = R(x, 220, 450, 760, { fill: C.panel, stroke: t > tv && sc.winner === side ? C.green : (t > tv && sc.winner && sc.winner !== "none" ? C.red : C.line), sw: 4 }) +
+        T(x + 225, 320, s.label, { a: "middle", fs: fit(s.label, 56, 400) });
+      (s.points || []).forEach((p, i) => wrap(p, 40, 380, 600).forEach((l, k) => { o += T(x + 40, 440 + i * 170 + k * 50, l, { w: 600, fs: 40, c: C.soft, o: cl((t - t0 - .3 - i * .35) / .2) }); }));
+      if (t > tv && sc.winner && sc.winner !== "none") o += popIn(t, tv, `<circle cx="${x + 225}" cy="900" r="52" fill="${win ? C.green : C.red}"/>` + T(x + 225, 925, win ? "✓" : "✗", { a: "middle", fs: 70, c: "#0B0C0F", f: UI }), x + 225, 900, 0);
+      return popIn(t, t0, o, x + 225, 600); };
+    return card(60, "left", tl, sc.winner === "left") + card(570, "right", tr, sc.winner === "right") +
+      (t > tr ? T(540, 620, "vs", { a: "middle", f: MONO, w: 700, fs: 40, c: C.dim }) : "");
+  },
+  chat(sc, t, b) {
+    const d = b.t1 - b.t0, tp = b.t0 + .15, cps = Math.max(30, sc.prompt.length / (d * .35)), tdone = tp + sc.prompt.length / cps, trep = tdone + .45;
+    let o = R(70, 140, 940, 960, { fill: C.panel, stroke: C.line }) + R(70, 140, 940, 76, { fill: C.panel2 }) + R(70, 190, 940, 26, { fill: C.panel2, rx: 0 }) +
+      [0, 1, 2].map(i => `<circle cx="${112 + i * 32}" cy="178" r="10" fill="#3A3F4A"/>`).join("") + T(540, 190, "chat", { a: "middle", f: MONO, w: 500, fs: 28, c: C.dim });
+    const pl = wrap(typed(sc.prompt, t, tp, cps), 40, 640, 600), ph = Math.max(1, pl.length) * 54 + 50;
+    if (t > tp) { o += R(1010 - 60 - 700, 270, 700, ph, { fill: "#1F3B66", rx: 28 }) + pl.map((l, i) => T(1010 - 60 - 670, 330 + i * 54, l, { w: 600, fs: 40 })).join(""); }
+    if (t > tdone && t < trep) o += [0, 1, 2].map(i => `<circle cx="${150 + i * 34}" cy="${330 + ph + 50}" r="11" fill="${C.dim}" opacity="${f2(.3 + .7 * Math.abs(Math.sin((t - tdone) * 7 + i)))}"/>`).join("");
+    if (t >= trep) { const rl = wrap(typed(sc.reply, t, trep, Math.max(34, sc.reply.length / Math.max(.6, b.t1 - trep - .5))), 40, 700, 600), y = 300 + ph + 20;
+      o += R(110, y, 780, rl.length * 54 + 50, { fill: C.panel2, rx: 28, stroke: C.green, sw: 2 }) + rl.map((l, i) => T(140, y + 60 + i * 54, l, { w: 600, fs: 40 })).join(""); }
+    return popIn(t, b.t0, o, 540, 600, 20);
+  },
+  code(sc, t, b) {
+    const L = sc.lines || [];
+    let o = R(60, 200, 960, 820, { fill: "#07080A", stroke: C.line }) + R(60, 200, 960, 72, { fill: C.panel2 }) + R(60, 246, 960, 26, { fill: C.panel2, rx: 0 }) +
+      [0, 1, 2].map(i => `<circle cx="${102 + i * 32}" cy="236" r="10" fill="#3A3F4A"/>`).join("") + T(540, 248, sc.title || "terminal", { a: "middle", f: MONO, w: 500, fs: 28, c: C.dim });
+    let lastY = 340, lastX = 110;
+    L.forEach((l, j) => { const ton = lastOn(b, j); if (t < ton) return; const cmd = l.startsWith("$"), s = cmd ? typed(l, t, ton, 30) : l, y = 360 + j * 90, fs = fit(l, 40, 880, 500, MONO);
+      o += T(110, y, s, { f: MONO, w: 500, fs, c: cmd ? C.ink : (j === L.length - 1 ? C.green : C.dim), o: cmd ? 1 : cl((t - ton) / .15) }); lastY = y; lastX = 110 + tw(s, fs, 500, MONO) + 6; });
+    return popIn(t, b.t0, o + caret(lastX, lastY + 4, 44, t), 540, 600, 20);
+  },
+  keyword(sc, t, b) {
+    const fs = fit(sc.term, 110, 880, 700, MONO), s = typed(sc.term, t, b.t0 + .15, 22), w = tw(sc.term, fs, 700, MONO);
+    let o = R(540 - w / 2 - 50, 400, w + 100, fs + 90, { fill: C.act, stroke: C.green, sw: 4, rx: 26 }) + T(540 - w / 2, 445 + fs * .82, s, { f: MONO, w: 700, fs, c: C.green }) +
+      caret(540 - w / 2 + tw(s, fs, 700, MONO) + 6, 445 + fs * .86, fs * .9, t);
+    const td = b.t0 + .2 + sc.term.length / 22 + .2;
+    if (t > td) o += wrap(sc.def, 54, 900, 800).map((l, i) => popIn(t, td + i * .12, T(540, 720 + i * 70, l, { a: "middle", fs: 54, c: C.soft }), 540, 720 + i * 70)).join("");
+    return popIn(t, b.t0, o, 540, 520);
+  },
+  icons(sc, t, b) {
+    const it = sc.items || [], n = it.length, cols = n <= 3 ? n : 2, rows = Math.ceil(n / cols), tw_ = cols === 3 ? 300 : 430, th = rows === 1 ? 420 : 360, gx = 30, x0 = 540 - (cols * tw_ + (cols - 1) * gx) / 2, y0 = 640 - (rows * th + (rows - 1) * gx) / 2 + 40;
+    let o = sc.title ? popIn(t, b.t0, T(540, y0 - 60, sc.title, { a: "middle", fs: fit(sc.title, 62, 960) }), 540, y0 - 80) : "";
+    const cur = it.reduce((k, _, j) => t >= lastOn(b, j) ? j : k, -1);
+    it.forEach((x, j) => { const ton = lastOn(b, j); if (t < ton) return; const cx = x0 + (j % cols) * (tw_ + gx), cy = y0 + Math.floor(j / cols) * (th + gx), act = j === cur;
+      o += popIn(t, ton, R(cx, cy, tw_, th, { fill: act ? C.act : C.panel, stroke: act ? C.green : C.line, sw: act ? 4 : 3 }) + T(cx + tw_ / 2, cy + th * .55, x.glyph || "•", { a: "middle", fs: 140, f: EMO, w: 400 }) +
+        T(cx + tw_ / 2, cy + th - 40, x.label || "", { a: "middle", fs: fit(x.label || "", 44, tw_ - 40) }), cx + tw_ / 2, cy + th / 2); });
+    return o;
+  },
+  analogy(sc, t, b) {
+    const d = b.t1 - b.t0, ta = b.t0 + d * .35, tb = b.t0 + d * .5, u = eo((t - ta) / .4);
+    let o = popIn(t, b.t0, `<circle cx="${290 - 40 * u}" cy="520" r="${190 - 40 * u}" fill="${C.panel}" stroke="${C.line}" stroke-width="4"/>` + T(290 - 40 * u, 520 + 60 - 15 * u, sc.object || "", { a: "middle", fs: 170 - 40 * u, f: EMO, w: 400 }) +
+      T(290 - 40 * u, 810, sc.label || "", { a: "middle", fs: fit(sc.label || "", 48, 420) }), 290, 520);
+    if (t > ta) o += R(450, 512, 200 * u, 16, { rx: 8, fill: C.green }) + (u > .9 ? `<path d="M630 484 L670 520 L630 556" stroke="${C.green}" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : "");
+    if (t > tb) o += popIn(t, tb, `<circle cx="830" cy="520" r="170" fill="${C.act}" stroke="${C.green}" stroke-width="5"/>` + T(830, 575, sc.becomes || "", { a: "middle", fs: 150, f: EMO, w: 400 }) +
+      T(830, 810, sc.becomes_label || "", { a: "middle", fs: fit(sc.becomes_label || "", 48, 420), c: C.green }), 830, 520);
+    return o;
+  },
+  // ---- clean studio scenes ----
+  title(sc, t, b) {  // light lead-in, heavy all-caps payoff rising letter by letter, optional black pill line
+    let o = sc.lead ? popIn(t, b.t0, T(540, 440, sc.lead, { a: "middle", w: 500, fs: fit(sc.lead, 66, 960, 500), c: C.soft }), 540, 420, 24) : "";
+    const main = String(sc.main || "").toUpperCase(), fs = fit(main, 150, 980), tot = tw(main, fs);
+    let x = 540 - tot / 2;
+    [...main].forEach((ch, k) => { const u = (t - b.t0 - .12 - k * .028) / .3, wch = tw(ch, fs);
+      if (u > 0) o += T(x, 600 + (1 - eo(u)) * 60, ch, { fs, c: C.ink, o: cl(u * 1.8), w: 800 }); x += wch; });
+    if (sc.pill) { const pf = fit(sc.pill, 52, 860, 700), pw = tw(sc.pill, pf, 700) + 64, u = (t - b.t0 - .5) / .35;
+      if (u > 0) o += G(R(540 - pw / 2, 650, pw, pf + 40, { fill: "#111214", rx: (pf + 40) / 2 }) + T(540, 650 + pf * .98, sc.pill, { a: "middle", w: 700, fs: pf, c: "#FFFFFF" }), 0, (1 - eo(u)) * 30, .9 + .1 * back(u), cl(u * 2), 540, 680); }
+    return o;
+  },
+  wheel(sc, t, b) {  // vertical word wheel: the spoken item turns into the centre, bold; the others fade away
+    const it = sc.items || [], n = it.length; if (!n) return "";
+    let k = 0; it.forEach((_, j) => { if (t >= lastOn(b, j)) k = j; });
+    const pos = k - 1 + eio((t - lastOn(b, k)) / .38) * (k > 0 ? 1 : 0) + (k === 0 ? 1 : 0);
+    let o = sc.title ? popIn(t, b.t0, T(540, 250, sc.title, { a: "middle", w: 600, fs: fit(sc.title, 54, 960, 600), c: C.soft }), 540, 250) : "";
+    it.forEach((x, j) => { const d = Math.abs(j - pos), txt = x.text ?? x, fs = fit(txt, 116 - 36 * Math.min(d, 1.4), 980, d < .5 ? 800 : 600);
+      if (d > 2.6) return; const y = 640 + (j - pos) * 150;
+      o += T(540, y, txt, { a: "middle", w: d < .5 ? 800 : 600, fs, c: d < .5 ? C.ink : C.soft, o: cl(1 - .5 * d) * cl((t - b.t0) / .3) }); });
+    return o + `<path d="M120 ${640 - 40} l26 -18 v36 z" fill="${C.accent || C.green}" opacity="${f2(cl((t - b.t0) / .3))}"/>`;
+  },
+  // ---- evidence scenes (docs/11) ----
+  evidence(sc, t, b) {  // a real screenshot of the cited passage; the highlight follows the spoken words
+    const v = VISD[sc.source]; if (!v || !v.ok) return S.keyword({ term: "source missing", def: sc.source || "" }, t, b);
+    const [h0, h1] = spoken(b, sc.highlight);
+    const probe = shotCard(v, 0, 0, 990, 860, t, h0, h1, "", sc.highlight), x = 540 - probe.w / 2, y = 560 - probe.h / 2 - 20;
+    const card = shotCard(v, x, y, 990, 860, t, h0, h1, `${v.host}${v.date ? " · " + v.date : ""}`, sc.highlight);
+    const u = (t - b.t0) / .4, tilt = TH.light ? 0 : (b.w0 % 2 ? 1.2 : -1.2);
+    return `<g transform="rotate(${tilt} 540 560)">${G(card.svg, 0, (1 - eo(u)) * 70, .93 + .07 * back(u), cl(u * 2.5), 540, 560)}</g>`;
+  },
+  phone(sc, t, b) {  // the source page as a visitor sees it, in a phone, slowly pushed in
+    const v = VISD[sc.source]; if (!v || !v.ok) return S.keyword({ term: "source missing", def: sc.source || "" }, t, b);
+    const w = 470, h = 900, x = 540 - w / 2, y = 120, iw = w - 36, k = iw / v.w, push = 1 + .07 * eio((t - b.t0) / Math.max(1, b.t1 - b.t0));
+    const g = R(x, y, w, h, { fill: "#05070C", rx: 60, stroke: "#3A4458", sw: 4 }) + `<clipPath id="ph${b.w0}"><rect x="${x + 18}" y="${y + 18}" width="${iw}" height="${h - 36}" rx="44"/></clipPath>` +
+      `<g clip-path="url(#ph${b.w0})">${R(x + 18, y + 18, iw, h - 36, { fill: "#FFF", rx: 0 })}<image href="visuals/${v.file}" x="${x + 18}" y="${y + 74}" width="${(v.w * k).toFixed(1)}" height="${(v.h * k).toFixed(1)}"/>` +
+      R(x + 18, y + 18, iw, 56, { fill: "#F2F2F4", rx: 0 }) + T(540, y + 54, v.host, { a: "middle", f: MONO, w: 500, fs: 19, c: "#555" }) + `</g>` + R(480, y + 30, 120, 24, { fill: "#05070C", rx: 12 });
+    return popIn(t, b.t0, G(g, 0, 0, push, 1, 540, 560), 540, 560, 60);
+  },
+  counter(sc, t, b) {  // dot-matrix number counting up to its value on the spoken number
+    const val = String(sc.value), p = num(val), [n0] = spoken(b, val.replace(/[^0-9]/g, "") ? sc.value : sc.label);
+    let shown = val;
+    if (p) { const u = eio((t - Math.min(n0, b.t0 + .3)) / 1.1); let n = p.n * u; n = p.dec ? n.toFixed(p.dec) : Math.round(n).toString(); if (p.comma) n = Number(n).toLocaleString("en-US"); shown = (p.pre + n + p.post).padStart(val.length, " "); }
+    const cell = Math.min(30, 980 / (val.length * 6)), x = 540 - dmW(val, cell) / 2;
+    return popIn(t, b.t0, R(40, 300, 1000, cell * 7 + 120, { fill: C.panel, rx: 28, stroke: C.line, sw: 3 }) + dots(shown, x, 360, cell, C.amber), 540, 420) +
+      popIn(t, b.t0 + .35, wrap(sc.label || "", 56, 900, 800).map((l, i) => T(540, 430 + cell * 7 + 110 + i * 68, l, { a: "middle", fs: 56 })).join(""), 540, 700);
+  },
+  strike(sc, t, b) {  // old value struck out, new value stamped in, each on its spoken word
+    const [o0] = spoken(b, sc.old), [n0] = spoken(b, sc.new), so = o0 < n0 ? o0 : b.t0 + .3, sn = n0 > so ? n0 : b.t0 + (b.t1 - b.t0) * .55;
+    const cellO = Math.min(18, 420 / (String(sc.old).length * 6)), cellN = Math.min(28, 760 / (String(sc.new).length * 6));
+    let g = popIn(t, b.t0, R(120, 230, 840, 200, { fill: C.paper, rx: 22 }) + dots(sc.old, 540 - dmW(sc.old, cellO) / 2, 285, cellO, "#1B1F27"), 540, 330);
+    const st = eo((t - so) / .3); if (t > so) g += `<line x1="160" y1="330" x2="${(160 + 760 * st).toFixed(1)}" y2="330" stroke="${C.red}" stroke-width="16" stroke-linecap="round"/>`;
+    const v = (t - sn) / .25;
+    if (v > 0) { const sh = v < 1.3 ? Math.sin(v * 40) * 9 * (1.3 - v) : 0;
+      g += `<g transform="rotate(-4 540 620)">${G(R(110, 490, 860, cellN * 7 + 110, { fill: C.panel, rx: 26, stroke: C.amber, sw: 5 }) + dots(sc.new, 540 - dmW(sc.new, cellN) / 2, 545, cellN, C.amber), sh, 0, 1.5 - .5 * eo(v), cl(v * 3), 540, 620)}</g>`; }
+    if (sc.label) g += popIn(t, sn + .3, T(540, 900, sc.label, { a: "middle", fs: fit(sc.label, 54, 960) }), 540, 880);
+    return g;
+  },
+  waffle(sc, t, b) {  // 100 squares, `value` of them fill on the spoken number
+    const val = Math.max(0, Math.min(100, Math.round(+sc.value || 0))), [n0] = spoken(b, String(val)), f = eio((t - Math.min(n0, b.t0 + .4)) / 1.3), filled = Math.round(val * f), cell = 64, gx = 540 - cell * 5, gy = 120;
+    let g = "";
+    for (let i = 0; i < 100; i++) { const r = 9 - Math.floor(i / 10), c = i % 10; g += R(gx + c * cell + 4, gy + r * cell + 4, cell - 8, cell - 8, { fill: i < filled ? C.amber : C.panel2, rx: 6 }); }
+    g += popIn(t, b.t0 + .2, R(370, 800, 340, 150, { fill: C.bg, rx: 20, stroke: C.line, sw: 3 }) + dots((String(filled) + "%").padStart(4, " "), 540 - dmW("100%", 12) / 2, 832, 12, C.amber), 540, 875);
+    if (sc.label) g += popIn(t, b.t0 + .5, wrap(sc.label, 50, 940, 800).map((l, i) => T(540, 1030 + i * 62, l, { a: "middle", fs: 50 })).join(""), 540, 1030);
+    return g;
+  },
+  stamp(sc, t, b) {  // a rotated rubber stamp, with a short shake when it lands
+    const [s0] = spoken(b, sc.text), land = Math.max(b.t0 + .15, Math.min(s0, b.t1 - .6)), v = (t - land) / .22;
+    const fs = fit(sc.text, 150, 860), w = tw(sc.text, fs) + 120;
+    let g = sc.sub ? popIn(t, b.t0, wrap(sc.sub, 54, 940, 800).map((l, i) => T(540, 300 + i * 66, l, { a: "middle", fs: 54, c: C.soft })).join(""), 540, 300) : "";
+    if (v > 0) { const sh = v < 1.3 ? Math.sin(v * 44) * 10 * (1.3 - v) : 0;
+      g += `<g transform="rotate(-9 540 620)">${G(R(540 - w / 2, 520, w, fs + 80, { fill: "none", stroke: C.red, sw: 14, rx: 18 }) + T(540, 560 + fs * .86, sc.text, { a: "middle", fs, c: C.red }), sh, 0, 1.9 - .9 * eo(v), cl(v * 3), 540, 620)}</g>`; }
+    return g;
+  },
+  cta(sc, t, b) {
+    const q = wrap(sc.question, 76, 940, 800), op = sc.options || [];
+    let o = q.map((l, i) => popIn(t, b.t0 + i * .1, T(540, 300 + i * 92, l, { a: "middle", fs: 76 }), 540, 300 + i * 92)).join("");
+    op.forEach((x, j) => { const ton = lastOn(b, j), y = 300 + q.length * 92 + 90 + j * 170; if (t < ton) return;
+      o += popIn(t, ton, R(170, y, 740, 130, { fill: C.panel, stroke: C.line, rx: 65 }) + T(540, y + 86, x, { a: "middle", fs: fit(x, 54, 640) }), 540, y + 65, 60); });
+    return o;
+  },
+};
+
+// ---------- presenter (SadTalker frames, 25 fps) ----------
+const imgCache = new Map();
+const loadImg = src => { if (!imgCache.has(src)) imgCache.set(src, new Promise(res => { const i = new Image(); i.onload = () => i.decode().then(() => res(i), () => res(i)); i.onerror = () => res(null); i.src = src; })); return imgCache.get(src); };
+function hostFrame(t) {
+  const s = (HOST.segs || []).find(s => t >= s.t0 - .001 && t < s.t1 + .001); if (!s) return null;
+  const k = Math.min(s.n, Math.max(1, Math.floor((t - s.a0) * 25) + 1));
+  return `host/${s.dir}/f_${String(k).padStart(4, "0")}.jpg`;
+}
+function presenter(t, layout, src) {
+  const br = Math.sin(t * 2 * Math.PI / 4.2), sway = Math.sin(t * 2 * Math.PI / 7.3), iw = HOST.w * 1.5, ih = HOST.h * 1.5;
+  if (layout === "full") { const s = 1.06 + .006 * br, x = 540 - iw * s / 2 + sway * 6, y = 960 - ih * s / 2 - 8 * br + 40;
+    return `<image href="${src}" x="${f2(x)}" y="${f2(y)}" width="${f2(iw * s)}" height="${f2(ih * s)}" preserveAspectRatio="none"/>` +
+      `<rect y="1440" width="1080" height="480" fill="url(#shade)"/>`; }
+  const s = 1.0 + .005 * br, x = 540 - iw * s / 2 + sway * 5, y = 960 - 40 - 6 * br;
+  return `<g clip-path="url(#bottom)"><image href="${src}" x="${f2(x)}" y="${f2(y)}" width="${f2(iw * s)}" height="${f2(ih * s)}" preserveAspectRatio="none"/><rect y="1560" width="1080" height="360" fill="url(#shade)"/></g>` +
+    `<rect y="956" width="1080" height="8" fill="#000"/>`;
+}
+
+// ---------- captions: token style (picked word green, drawing underline, typing caret) ----------
+const PH = []; { let cur = []; W.forEach((w, i) => { cur.push(i); const end = /[.,!?;:]$/.test(w.w) || cur.length >= 4 || (W[i + 1] && W[i + 1].b !== w.b);
+  if (end) { PH.push(cur); cur = []; } }); if (cur.length) PH.push(cur); }
+function capToken(t, y) {
+  const ph = PH.find((p, k) => t >= W[p[0]].s - .05 && t < (PH[k + 1] ? W[PH[k + 1][0]].s - .05 : END)); if (!ph) return "";
+  const txt = ph.map(i => W[i].w), sp = 18; let fs = 66;
+  while (fs > 40 && txt.reduce((a, s) => a + tw(s, fs), 0) + sp * (txt.length - 1) > 980) fs -= 2;
+  const wd = txt.map(s => tw(s, fs)); let x = 540 - (wd.reduce((a, b) => a + b, 0) + sp * (txt.length - 1)) / 2, o = "", cx = 0;
+  ph.forEach((i, j) => { const w = W[i]; if (t >= w.s - .03) { const u = cl((t - w.s) / .12);
+      o += T(x, y + (1 - eo(u)) * 8, txt[j], { fs, c: w.k ? C.green : C.ink, o: .3 + .7 * eo(u), extra: `paint-order="stroke" stroke="#000" stroke-opacity=".6" stroke-width="10"` });
+      if (w.k) o += R(x, y + 16, wd[j] * eo((t - w.s) / .25), 8, { rx: 4, fill: C.green }); cx = x + wd[j] + 8; }
+    x += wd[j] + sp; });
+  return o + (cx && Math.floor(t * 2.2) % 2 === 0 ? R(cx, y - fs * .78, 18, fs * .86, { rx: 2, fill: C.green }) : "");
+}
+
+// "seam": a small lead-in line over a big payoff line in the accent colour (key words)
+function capSeam(t, y) {
+  const k = PH.findIndex((p, j) => t >= W[p[0]].s - .05 && t < (PH[j + 1] ? W[PH[j + 1][0]].s - .05 : END)); if (k < 0) return "";
+  const p = PH[k], ki = p.findIndex(i => W[i].k), split = ki > 0 ? ki : Math.ceil(p.length / 2), lead = p.slice(0, split), pay = p.slice(split);
+  const row = (ids, yy, fs, big) => { const txt = ids.map(i => W[i].w), sp = fs * .26; let size = fs; while (txt.reduce((a, q) => a + tw(q, size), 0) + sp * (txt.length - 1) > 980 && size > 30) size -= 2;
+    const wd = txt.map(q => tw(q, size)); let x = 540 - (wd.reduce((a, c) => a + c, 0) + sp * (txt.length - 1)) / 2, o = "";
+    ids.forEach((i, j) => { const w = W[i]; if (t >= w.s - .03) { const u = eo((t - w.s) / .14);
+      o += T(x, yy + (1 - u) * 10, txt[j], { fs: size, w: big ? 800 : 700, c: big ? (w.k ? C.amber : C.ink) : C.soft, o: .25 + .75 * u, extra: `paint-order="stroke" stroke="${C.stroke}" stroke-opacity=".7" stroke-width="${big ? 12 : 8}" stroke-linejoin="round"` }); }
+      x += wd[j] + sp; }); return o; };
+  return (lead.length ? row(lead, y - 60, 40, false) : "") + (pay.length ? row(pay, y + 26, 80, true) : "");
+}
+// "label": one line; the key word sits inside a solid accent label with dark text
+function capLabel(t, y) {
+  const k = PH.findIndex((p, j) => t >= W[p[0]].s - .05 && t < (PH[j + 1] ? W[PH[j + 1][0]].s - .05 : END)); if (k < 0) return "";
+  const p = PH[k], txt = p.map(i => W[i].w), sp = 18; let fs = 64;
+  while (txt.reduce((a, q) => a + tw(q, fs), 0) + sp * (txt.length - 1) > 960 && fs > 40) fs -= 2;
+  const wd = txt.map(q => tw(q, fs)); let x = 540 - (wd.reduce((a, c) => a + c, 0) + sp * (txt.length - 1)) / 2, o = "";
+  p.forEach((i, j) => { const w = W[i]; if (t >= w.s - .03) { const u = eo((t - w.s) / .14);
+      if (w.k) o += `<g transform="rotate(-2 ${(x + wd[j] / 2).toFixed(1)} ${y})">` + R(x - 12, y - fs * .86, wd[j] + 24, fs * 1.12, { fill: C.amber, rx: 8, o: u }) + T(x, y, txt[j], { fs, c: C.bg }) + `</g>`;
+      else o += T(x, y + (1 - u) * 8, txt[j], { fs, c: C.ink, o: .3 + .7 * u, extra: `paint-order="stroke" stroke="${C.stroke}" stroke-opacity=".65" stroke-width="10" stroke-linejoin="round"` }); }
+    x += wd[j] + sp; });
+  return o;
+}
+function capPill(t, y) {
+  const k = PH.findIndex((p, j) => t >= W[p[0]].s - .05 && t < (PH[j + 1] ? W[PH[j + 1][0]].s - .05 : END)); if (k < 0) return "";
+  const p = PH[k], txt = p.map(i => W[i].w), sp = 18; let fs = 66;
+  while (txt.reduce((a, q) => a + tw(q, fs), 0) + sp * (txt.length - 1) + 60 > 960 && fs > 40) fs -= 2;
+  const pad = j => W[p[j]].k ? 22 : 0;  // a pill needs room on both sides
+  const wd = txt.map(q => tw(q, fs)); let x = 540 - (wd.reduce((a, c, j) => a + c + 2 * pad(j), 0) + sp * (txt.length - 1)) / 2, o = "";
+  p.forEach((i, j) => { const w = W[i]; x += pad(j); if (t >= w.s - .03) { const u = eo((t - w.s) / .16);
+      if (w.k) o += R(x - 18, y - fs * .84, wd[j] + 36, fs * 1.16, { fill: "#111214", rx: fs * .58, o: u }) + T(x, y + (1 - u) * 6, txt[j], { fs, c: "#FFFFFF", o: u });
+      else o += T(x, y + (1 - u) * 8, txt[j], { fs, c: C.ink, o: .3 + .7 * u }); }
+    x += wd[j] + pad(j) + sp; });
+  return o;
+}
+const captions = (t, y) => CAPSTYLE === "pill" ? capPill(t, y) : CAPSTYLE === "seam" ? capSeam(t, y) : CAPSTYLE === "label" ? capLabel(t, y) : capToken(t, y);
+
+const DEFS = `<defs><clipPath id="bottom"><rect y="960" width="1080" height="960"/></clipPath>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="var(--g)" stop-opacity=".16"/><stop offset="1" stop-color="var(--g)" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="54" height="54" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="${C.grid}"/></pattern>
+<pattern id="lines" width="96" height="96" patternUnits="userSpaceOnUse"><path d="M96 0H0V96" fill="none" stroke="${C.grid}" stroke-width="2"/></pattern>
+<radialGradient id="lit" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset=".6" stop-color="#FFFFFF" stop-opacity=".25"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<radialGradient id="burst" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FF9A72"/><stop offset=".55" stop-color="${C.accent}"/><stop offset="1" stop-color="#B8401F"/></radialGradient>
+<linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#B9BBC0"/><stop offset=".7" stop-color="#E9EAEC"/><stop offset="1" stop-color="#8E9096"/></linearGradient>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="lift" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000" flood-opacity=".16"/></filter></defs>`;
+function burst(cx, cy, r, rot) { let d = ""; for (let i = 0; i < 10; i++) { const a = rot + i * 36; d += `<rect x="${f2(cx - r * .13)}" y="${f2(cy - r)}" width="${f2(r * .26)}" height="${f2(r)}" rx="${f2(r * .13)}" transform="rotate(${f2(a)} ${f2(cx)} ${f2(cy)})"/>`; }
+  return `<g fill="url(#burst)" filter="url(#lift)">${d}</g>`; }
+function studioBackdrop(t) {
+  return `<rect width="1080" height="1920" fill="url(#lines)"/><rect width="1080" height="1920" fill="url(#lit)"/>` +
+    burst(930, 190, 92, t * 9) +
+    `<g filter="url(#soft)" opacity=".85"><circle cx="${f2(70 + Math.sin(t / 3) * 12)}" cy="1860" r="190" fill="none" stroke="url(#chrome)" stroke-width="56"/></g>`;
+}
+
+function draw(t, hostSrc) {
+  let bi = B.findIndex(b => t >= b.t0 && t < b.t1); if (bi < 0) bi = B.length - 1; const b = B[bi];
+  const g = GLOW[bi % 3];
+  let o = DEFS + `<rect width="1080" height="1920" fill="${C.bg}"/>` + (TH.light ? studioBackdrop(t) : `<g style="--g:${g}"><rect width="1080" height="1920" fill="url(#glow)"/></g>` +
+    `<rect x="${f2(-54 + (t * 9) % 54)}" y="${f2(-54 + (t * 5) % 54)}" width="1200" height="2040" fill="url(#dots)"/>`);
+  const layout = hostSrc ? b.host : "none";
+  const fn = S[b.scene.type] || S.hook, punch = 1 + .045 * (1 - eo((t - b.t0) / .22)), drift = 1 + .012 * cl((t - b.t0) / Math.max(1, b.t1 - b.t0));
+  if (layout !== "full") {
+    const sc = fn(b.scene, t, b);
+    o += layout === "split" ? `<g transform="translate(${f2(540 - 540 * .78)} 14) scale(.78)">${G(sc, 0, 0, punch * drift)}</g>` : `<g transform="translate(0 250)">${G(sc, 0, 0, punch * drift)}</g>`;
+  }
+  if (layout !== "none") o += presenter(t, layout, hostSrc);
+  // progress ticks: one per beat, the reel's "chapters"
+  o += B.map((x, i) => R(60 + i * (960 / B.length), 70, 960 / B.length - 10, 8, { rx: 4, fill: i < bi ? (TH.light ? "#C9C9C4" : "#3A3F4A") : i === bi ? g : (TH.light ? "#E2E2DD" : "#1C2028") })).join("");
+  return o + captions(t, layout === "split" ? 1790 : layout === "full" ? 1700 : 1650);
+}
+
+const sv = document.getElementById("sv");
+async function seek(t) {
+  t = Math.max(0, Math.min(END - 1e-3, t));
+  const src = HOST.segs ? hostFrame(t) : null;
+  if (src) await loadImg(src);
+  sv.innerHTML = draw(t, src);
+}
+window.DUR = END; window.FPS = FPS; window.seek = seek;
+window.READY = document.fonts.ready.then(() => seek(0));
+}
+</script></body></html>

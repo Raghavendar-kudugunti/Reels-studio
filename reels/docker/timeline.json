@@ -1,0 +1,1085 @@
+{
+ "meta": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30,
+  "dur": 59.6,
+  "clock": "voice",
+  "register": "handmade",
+  "loop": false,
+  "grid": "none",
+  "hookWaiver": null,
+  "vo": {
+   "status": "RENDERED",
+   "file": "audio/vo_final.wav",
+   "rateWps": 2.9
+  }
+ },
+ "objects": [
+  {
+   "id": "trace",
+   "role": "constant",
+   "what": "Trace, Look B presenter, screen-left behind the counter"
+  },
+  {
+   "id": "lunchbox",
+   "role": "hero",
+   "what": "the image as a sealed blue lunchbox"
+  }
+ ],
+ "vo": [
+  {
+   "id": "L1",
+   "text": "\"It works on my machine.\" Every developer has said it. Docker is how you stop saying it.\nYour app never runs alone. It needs a language version, libraries and settings. Your laptop has one set. The server has another. So it breaks.\nDocker packs them together. First you write a recipe, called a Dockerfile. Start from Python. Copy in my code. Install what it needs. Then run it.\ndocker build bakes that recipe into an image: a sealed, read-only snapshot of your app and everything it needs.\ndocker run starts that image as a container. Start ten, and all ten are identical.\nBut here's the part people miss. A container is not a tiny computer. A virtual machine carries a whole operating system. Containers share the host's kernel and bring only the app and its stuff. That's why they start in seconds, and one machine can run many.\nSame image on your laptop, on the server, on your teammate's machine. Same result.\nSo next time it works on your machine, ship the image.",
+   "from": 0.0,
+   "to": 58.9,
+   "words": [
+    {
+     "w": "\"It",
+     "t": 0.0
+    },
+    {
+     "w": "works",
+     "t": 0.26
+    },
+    {
+     "w": "on",
+     "t": 0.5
+    },
+    {
+     "w": "my",
+     "t": 0.78
+    },
+    {
+     "w": "machine.\"",
+     "t": 0.96
+    },
+    {
+     "w": "Every",
+     "t": 1.76
+    },
+    {
+     "w": "developer",
+     "t": 1.96
+    },
+    {
+     "w": "has",
+     "t": 2.4
+    },
+    {
+     "w": "said",
+     "t": 2.86
+    },
+    {
+     "w": "it.",
+     "t": 3.12
+    },
+    {
+     "w": "Docker",
+     "t": 3.56
+    },
+    {
+     "w": "is",
+     "t": 3.82
+    },
+    {
+     "w": "how",
+     "t": 4.3
+    },
+    {
+     "w": "you",
+     "t": 4.46
+    },
+    {
+     "w": "stop",
+     "t": 4.64
+    },
+    {
+     "w": "saying",
+     "t": 4.92
+    },
+    {
+     "w": "it.",
+     "t": 5.38
+    },
+    {
+     "w": "Your",
+     "t": 5.96
+    },
+    {
+     "w": "app",
+     "t": 6.12
+    },
+    {
+     "w": "never",
+     "t": 6.4
+    },
+    {
+     "w": "runs",
+     "t": 6.76
+    },
+    {
+     "w": "alone.",
+     "t": 7.16
+    },
+    {
+     "w": "It",
+     "t": 7.84
+    },
+    {
+     "w": "needs",
+     "t": 7.92
+    },
+    {
+     "w": "a",
+     "t": 8.04
+    },
+    {
+     "w": "language",
+     "t": 8.2
+    },
+    {
+     "w": "version,",
+     "t": 8.42
+    },
+    {
+     "w": "libraries",
+     "t": 9.18
+    },
+    {
+     "w": "and",
+     "t": 10.02
+    },
+    {
+     "w": "settings.",
+     "t": 10.04
+    },
+    {
+     "w": "Your",
+     "t": 10.74
+    },
+    {
+     "w": "laptop",
+     "t": 10.82
+    },
+    {
+     "w": "has",
+     "t": 11.04
+    },
+    {
+     "w": "one",
+     "t": 11.5
+    },
+    {
+     "w": "set.",
+     "t": 11.7
+    },
+    {
+     "w": "The",
+     "t": 12.28
+    },
+    {
+     "w": "server",
+     "t": 12.32
+    },
+    {
+     "w": "has",
+     "t": 12.56
+    },
+    {
+     "w": "another.",
+     "t": 12.98
+    },
+    {
+     "w": "So",
+     "t": 13.76
+    },
+    {
+     "w": "it",
+     "t": 13.88
+    },
+    {
+     "w": "breaks.",
+     "t": 14.3
+    },
+    {
+     "w": "Docker",
+     "t": 15.02
+    },
+    {
+     "w": "packs",
+     "t": 15.18
+    },
+    {
+     "w": "them",
+     "t": 15.7
+    },
+    {
+     "w": "together.",
+     "t": 16.0
+    },
+    {
+     "w": "First",
+     "t": 16.76
+    },
+    {
+     "w": "you",
+     "t": 16.9
+    },
+    {
+     "w": "write",
+     "t": 17.08
+    },
+    {
+     "w": "a",
+     "t": 17.24
+    },
+    {
+     "w": "recipe,",
+     "t": 17.34
+    },
+    {
+     "w": "called",
+     "t": 17.7
+    },
+    {
+     "w": "a",
+     "t": 18.24
+    },
+    {
+     "w": "Dockerfile.",
+     "t": 18.48
+    },
+    {
+     "w": "Start",
+     "t": 19.38
+    },
+    {
+     "w": "from",
+     "t": 19.46
+    },
+    {
+     "w": "Python.",
+     "t": 19.72
+    },
+    {
+     "w": "Copy",
+     "t": 20.6
+    },
+    {
+     "w": "in",
+     "t": 20.74
+    },
+    {
+     "w": "my",
+     "t": 20.98
+    },
+    {
+     "w": "code.",
+     "t": 21.1
+    },
+    {
+     "w": "Install",
+     "t": 21.72
+    },
+    {
+     "w": "what",
+     "t": 21.94
+    },
+    {
+     "w": "it",
+     "t": 22.26
+    },
+    {
+     "w": "needs.",
+     "t": 22.36
+    },
+    {
+     "w": "Then",
+     "t": 23.02
+    },
+    {
+     "w": "run",
+     "t": 23.1
+    },
+    {
+     "w": "it.",
+     "t": 23.56
+    },
+    {
+     "w": "docker",
+     "t": 24.34
+    },
+    {
+     "w": "build",
+     "t": 24.6
+    },
+    {
+     "w": "bakes",
+     "t": 24.94
+    },
+    {
+     "w": "that",
+     "t": 25.5
+    },
+    {
+     "w": "recipe",
+     "t": 25.68
+    },
+    {
+     "w": "into",
+     "t": 26.04
+    },
+    {
+     "w": "an",
+     "t": 26.46
+    },
+    {
+     "w": "image:",
+     "t": 26.62
+    },
+    {
+     "w": "a",
+     "t": 27.2
+    },
+    {
+     "w": "sealed,",
+     "t": 27.5
+    },
+    {
+     "w": "read-only",
+     "t": 27.98
+    },
+    {
+     "w": "snapshot",
+     "t": 28.6
+    },
+    {
+     "w": "of",
+     "t": 29.0
+    },
+    {
+     "w": "your",
+     "t": 29.4
+    },
+    {
+     "w": "app",
+     "t": 29.58
+    },
+    {
+     "w": "and",
+     "t": 29.9
+    },
+    {
+     "w": "everything",
+     "t": 30.14
+    },
+    {
+     "w": "it",
+     "t": 30.58
+    },
+    {
+     "w": "needs.",
+     "t": 30.84
+    },
+    {
+     "w": "docker",
+     "t": 31.48
+    },
+    {
+     "w": "run",
+     "t": 31.68
+    },
+    {
+     "w": "starts",
+     "t": 32.08
+    },
+    {
+     "w": "that",
+     "t": 32.52
+    },
+    {
+     "w": "image",
+     "t": 32.88
+    },
+    {
+     "w": "as",
+     "t": 33.14
+    },
+    {
+     "w": "a",
+     "t": 33.44
+    },
+    {
+     "w": "container.",
+     "t": 33.48
+    },
+    {
+     "w": "Start",
+     "t": 34.36
+    },
+    {
+     "w": "ten,",
+     "t": 34.52
+    },
+    {
+     "w": "and",
+     "t": 34.88
+    },
+    {
+     "w": "all",
+     "t": 35.24
+    },
+    {
+     "w": "ten",
+     "t": 35.52
+    },
+    {
+     "w": "are",
+     "t": 35.86
+    },
+    {
+     "w": "identical.",
+     "t": 36.12
+    },
+    {
+     "w": "But",
+     "t": 36.96
+    },
+    {
+     "w": "here's",
+     "t": 37.02
+    },
+    {
+     "w": "the",
+     "t": 37.38
+    },
+    {
+     "w": "part",
+     "t": 37.48
+    },
+    {
+     "w": "people",
+     "t": 37.66
+    },
+    {
+     "w": "miss.",
+     "t": 37.9
+    },
+    {
+     "w": "A",
+     "t": 38.76
+    },
+    {
+     "w": "container",
+     "t": 38.78
+    },
+    {
+     "w": "is",
+     "t": 39.08
+    },
+    {
+     "w": "not",
+     "t": 39.48
+    },
+    {
+     "w": "a",
+     "t": 39.8
+    },
+    {
+     "w": "tiny",
+     "t": 40.06
+    },
+    {
+     "w": "computer.",
+     "t": 40.24
+    },
+    {
+     "w": "A",
+     "t": 41.12
+    },
+    {
+     "w": "virtual",
+     "t": 41.14
+    },
+    {
+     "w": "machine",
+     "t": 41.4
+    },
+    {
+     "w": "carries",
+     "t": 41.9
+    },
+    {
+     "w": "a",
+     "t": 42.32
+    },
+    {
+     "w": "whole",
+     "t": 42.54
+    },
+    {
+     "w": "operating",
+     "t": 42.78
+    },
+    {
+     "w": "system.",
+     "t": 43.16
+    },
+    {
+     "w": "Containers",
+     "t": 44.08
+    },
+    {
+     "w": "share",
+     "t": 44.52
+    },
+    {
+     "w": "the",
+     "t": 44.88
+    },
+    {
+     "w": "host's",
+     "t": 45.14
+    },
+    {
+     "w": "kernel",
+     "t": 45.54
+    },
+    {
+     "w": "and",
+     "t": 45.72
+    },
+    {
+     "w": "bring",
+     "t": 46.08
+    },
+    {
+     "w": "only",
+     "t": 46.26
+    },
+    {
+     "w": "the",
+     "t": 46.58
+    },
+    {
+     "w": "app",
+     "t": 46.82
+    },
+    {
+     "w": "and",
+     "t": 47.1
+    },
+    {
+     "w": "its",
+     "t": 47.28
+    },
+    {
+     "w": "stuff.",
+     "t": 47.4
+    },
+    {
+     "w": "That's",
+     "t": 48.06
+    },
+    {
+     "w": "why",
+     "t": 48.3
+    },
+    {
+     "w": "they",
+     "t": 48.4
+    },
+    {
+     "w": "start",
+     "t": 48.54
+    },
+    {
+     "w": "in",
+     "t": 48.78
+    },
+    {
+     "w": "seconds,",
+     "t": 49.02
+    },
+    {
+     "w": "and",
+     "t": 49.4
+    },
+    {
+     "w": "one",
+     "t": 49.88
+    },
+    {
+     "w": "machine",
+     "t": 50.08
+    },
+    {
+     "w": "can",
+     "t": 50.4
+    },
+    {
+     "w": "run",
+     "t": 50.72
+    },
+    {
+     "w": "many.",
+     "t": 50.92
+    },
+    {
+     "w": "Same",
+     "t": 51.72
+    },
+    {
+     "w": "image",
+     "t": 51.98
+    },
+    {
+     "w": "on",
+     "t": 52.28
+    },
+    {
+     "w": "your",
+     "t": 52.48
+    },
+    {
+     "w": "laptop,",
+     "t": 52.6
+    },
+    {
+     "w": "on",
+     "t": 53.28
+    },
+    {
+     "w": "the",
+     "t": 53.38
+    },
+    {
+     "w": "server,",
+     "t": 53.5
+    },
+    {
+     "w": "on",
+     "t": 54.12
+    },
+    {
+     "w": "your",
+     "t": 54.24
+    },
+    {
+     "w": "teammate's",
+     "t": 54.36
+    },
+    {
+     "w": "machine.",
+     "t": 54.54
+    },
+    {
+     "w": "Same",
+     "t": 55.44
+    },
+    {
+     "w": "result.",
+     "t": 55.6
+    },
+    {
+     "w": "So",
+     "t": 55.78
+    },
+    {
+     "w": "next",
+     "t": 56.34
+    },
+    {
+     "w": "time",
+     "t": 56.52
+    },
+    {
+     "w": "it",
+     "t": 56.82
+    },
+    {
+     "w": "works",
+     "t": 56.96
+    },
+    {
+     "w": "on",
+     "t": 57.12
+    },
+    {
+     "w": "your",
+     "t": 57.36
+    },
+    {
+     "w": "machine,",
+     "t": 57.52
+    },
+    {
+     "w": "ship",
+     "t": 58.28
+    },
+    {
+     "w": "the",
+     "t": 58.48
+    },
+    {
+     "w": "image.",
+     "t": 58.68
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "main",
+   "start": 0.0,
+   "end": 56.58,
+   "beats": {
+    "said": 1.76,
+    "docker": 3.56,
+    "app": 5.96,
+    "version": 8.2,
+    "libs": 9.18,
+    "settings": 10.04,
+    "laptop": 10.74,
+    "server": 12.28,
+    "breaks": 13.76,
+    "packs": 15.02,
+    "recipe": 16.9,
+    "dockerfile": 18.48,
+    "l1": 19.38,
+    "l2": 20.6,
+    "l3": 21.72,
+    "l4": 23.02,
+    "build": 24.34,
+    "image": 26.04,
+    "sealed": 27.2,
+    "readonly": 27.98,
+    "run": 31.48,
+    "container": 33.14,
+    "ten": 34.36,
+    "identical": 35.86,
+    "miss": 36.96,
+    "notcomp": 38.76,
+    "vm": 41.12,
+    "os": 42.78,
+    "share": 44.08,
+    "kernel": 45.54,
+    "only": 46.08,
+    "seconds": 48.06,
+    "many": 50.72,
+    "same": 51.72,
+    "onlaptop": 52.48,
+    "onserver": 53.38,
+    "team": 54.36,
+    "result": 55.44,
+    "next": 55.78
+   },
+   "cueRef": {
+    "said": "vo:said",
+    "docker": "vo:docker",
+    "app": "vo:app",
+    "version": "vo:version",
+    "libs": "vo:libs",
+    "settings": "vo:settings",
+    "laptop": "vo:laptop",
+    "server": "vo:server",
+    "breaks": "vo:breaks",
+    "packs": "vo:packs",
+    "recipe": "vo:recipe",
+    "dockerfile": "vo:dockerfile",
+    "l1": "vo:l1",
+    "l2": "vo:l2",
+    "l3": "vo:l3",
+    "l4": "vo:l4",
+    "build": "vo:build",
+    "image": "vo:image",
+    "sealed": "vo:sealed",
+    "readonly": "vo:readonly",
+    "run": "vo:run",
+    "container": "vo:container",
+    "ten": "vo:ten",
+    "identical": "vo:identical",
+    "miss": "vo:miss",
+    "notcomp": "vo:notcomp",
+    "vm": "vo:vm",
+    "os": "vo:os",
+    "share": "vo:share",
+    "kernel": "vo:kernel",
+    "only": "vo:only",
+    "seconds": "vo:seconds",
+    "many": "vo:many",
+    "same": "vo:same",
+    "onlaptop": "vo:onlaptop",
+    "onserver": "vo:onserver",
+    "team": "vo:team",
+    "result": "vo:result",
+    "next": "vo:next",
+    "ship": "vo:ship"
+   },
+   "transitionOut": {
+    "type": "hard cut",
+    "dur": 0,
+    "why": "bookend: the opening shot, now both machines green",
+    "bridge": "lunchbox"
+   }
+  },
+  {
+   "id": "bookend",
+   "start": 56.58,
+   "end": 59.6,
+   "beats": {
+    "ship": 58.28
+   }
+  }
+ ],
+ "cuts": [
+  56.58
+ ],
+ "hero": {
+  "t": 45.94,
+  "what": "three OS slabs merge into one host kernel"
+ },
+ "silences": [],
+ "texts": [
+  {
+   "id": "hook",
+   "text": "\u201cIt works on my machine.\u201d",
+   "from": 0.0,
+   "to": 3.56,
+   "role": "hook",
+   "px": 96,
+   "box": [
+    238,
+    215,
+    604,
+    205
+   ]
+  }
+ ],
+ "terms": [
+  "Docker",
+  "Dockerfile",
+  "image",
+  "container",
+  "kernel"
+ ],
+ "captions": [
+  {
+   "from": 3.56,
+   "to": 5.93,
+   "text": "Docker is how you stop saying it.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 5.96,
+   "to": 7.73,
+   "text": "Your app never runs alone.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 7.84,
+   "to": 9.07,
+   "text": "It needs a language version,",
+   "src": "vo:L1"
+  },
+  {
+   "from": 9.18,
+   "to": 10.57,
+   "text": "libraries and settings.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 10.74,
+   "to": 12.27,
+   "text": "Your laptop has one set.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 12.28,
+   "to": 13.53,
+   "text": "The server has another.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 13.76,
+   "to": 14.77,
+   "text": "So it breaks.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 15.02,
+   "to": 16.57,
+   "text": "Docker packs them together.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 16.76,
+   "to": 17.95,
+   "text": "First you write a recipe,",
+   "src": "vo:L1"
+  },
+  {
+   "from": 17.7,
+   "to": 19.31,
+   "text": "called a Dockerfile.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 19.38,
+   "to": 20.15,
+   "text": "Start from Python.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 20.6,
+   "to": 21.67,
+   "text": "Copy in my code.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 21.72,
+   "to": 22.79,
+   "text": "Install what it needs.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 23.02,
+   "to": 24.01,
+   "text": "Then run it.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 24.34,
+   "to": 25.93,
+   "text": "docker build bakes that",
+   "src": "vo:L1"
+  },
+  {
+   "from": 25.68,
+   "to": 27.15,
+   "text": "recipe into an image:",
+   "src": "vo:L1"
+  },
+  {
+   "from": 27.2,
+   "to": 29.83,
+   "text": "a sealed, read-only snapshot of your",
+   "src": "vo:L1"
+  },
+  {
+   "from": 29.58,
+   "to": 31.27,
+   "text": "app and everything it needs.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 31.48,
+   "to": 33.13,
+   "text": "docker run starts that",
+   "src": "vo:L1"
+  },
+  {
+   "from": 32.88,
+   "to": 34.05,
+   "text": "image as a container.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 34.36,
+   "to": 36.71,
+   "text": "Start ten, and all ten are identical.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 36.96,
+   "to": 38.53,
+   "text": "But here's the part people miss.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 38.76,
+   "to": 40.87,
+   "text": "A container is not a tiny computer.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 41.12,
+   "to": 42.57,
+   "text": "A virtual machine carries",
+   "src": "vo:L1"
+  },
+  {
+   "from": 42.32,
+   "to": 43.99,
+   "text": "a whole operating system.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 44.08,
+   "to": 46.51,
+   "text": "Containers share the host's kernel and bring",
+   "src": "vo:L1"
+  },
+  {
+   "from": 46.26,
+   "to": 47.95,
+   "text": "only the app and its stuff.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 48.06,
+   "to": 49.65,
+   "text": "That's why they start in seconds,",
+   "src": "vo:L1"
+  },
+  {
+   "from": 49.4,
+   "to": 51.39,
+   "text": "and one machine can run many.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 51.72,
+   "to": 53.09,
+   "text": "Same image on your laptop,",
+   "src": "vo:L1"
+  },
+  {
+   "from": 53.28,
+   "to": 53.99,
+   "text": "on the server,",
+   "src": "vo:L1"
+  },
+  {
+   "from": 54.12,
+   "to": 55.29,
+   "text": "on your teammate's machine.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 55.44,
+   "to": 56.03,
+   "text": "Same result.",
+   "src": "vo:L1"
+  },
+  {
+   "from": 55.78,
+   "to": 57.21,
+   "text": "So next time it",
+   "src": "vo:L1"
+  },
+  {
+   "from": 56.96,
+   "to": 58.13,
+   "text": "works on your machine,",
+   "src": "vo:L1"
+  },
+  {
+   "from": 58.28,
+   "to": 59.15,
+   "text": "ship the image.",
+   "src": "vo:L1"
+  }
+ ]
+}

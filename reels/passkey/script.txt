@@ -1,0 +1,13 @@
+Every site you log into keeps a scrambled copy of your password. One breach, and hackers start unscrambling.
+Passkeys fix that. And your phone already has them.
+When you make a passkey, your phone builds two keys. A private key that never leaves your devices. And a public key it hands to the website.
+The site only stores the public key. So if hackers break in, they steal a lock. Not a key.
+Say you log in. The site sends your phone a challenge: a random number, used once.
+Your phone asks for your face or fingerprint. Your face never leaves the phone.
+Then the private key signs the challenge, and sends back only the signature.
+The site checks it with the public key. Match. You're in. No secret crossed the internet.
+But the bigger win is phishing.
+Every passkey is tied to one website's address. A fake site with a look-alike name asks for it. Your phone has nothing to give. No key exists for that address.
+A password works anywhere you type it. A passkey only works where it was made.
+Passwords aren't going away tomorrow. But wherever you see "use a passkey", take it.
+And if someone you know still uses one password everywhere, send them this.

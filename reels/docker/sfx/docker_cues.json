@@ -1,0 +1,434 @@
+[
+ {
+  "t": 0.35,
+  "sound": "tick_1",
+  "start": 0.335,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "hook: laptop tick badge"
+ },
+ {
+  "t": 0.8,
+  "sound": "bad",
+  "start": 0.785,
+  "peak_db": -15,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 13.5,
+  "why": "hook: server X badge"
+ },
+ {
+  "t": 1.5,
+  "sound": "pop_1",
+  "start": 1.485,
+  "peak_db": -15,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 13.5,
+  "why": "Docker plate pops on the wall"
+ },
+ {
+  "t": 5.91,
+  "sound": "pop_2",
+  "start": 5.895,
+  "peak_db": -15,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 13.5,
+  "why": "app.py box appears"
+ },
+ {
+  "t": 8.2,
+  "sound": "pop_1",
+  "start": 8.185,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "tag Python 3.12"
+ },
+ {
+  "t": 9.18,
+  "sound": "pop_3",
+  "start": 9.165,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "tag libraries"
+ },
+ {
+  "t": 10.04,
+  "sound": "pop_2",
+  "start": 10.025,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "tag settings"
+ },
+ {
+  "t": 10.94,
+  "sound": "swish",
+  "start": 10.634,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "laptop + server slide back in"
+ },
+ {
+  "t": 13.76,
+  "sound": "bad",
+  "start": 13.745,
+  "peak_db": -13,
+  "voice_peak_db": -2.6,
+  "under_voice_db": 10.4,
+  "why": "app cracks on the server"
+ },
+ {
+  "t": 15.219999999999999,
+  "sound": "slide",
+  "start": 14.982,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "tags fly into the app box"
+ },
+ {
+  "t": 17.099999999999998,
+  "sound": "slide",
+  "start": 16.862,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "Dockerfile card slides in"
+ },
+ {
+  "t": 19.38,
+  "sound": "type_short",
+  "start": 19.365,
+  "peak_db": -21,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 19.5,
+  "why": "types FROM line"
+ },
+ {
+  "t": 20.6,
+  "sound": "type_short",
+  "start": 20.585,
+  "peak_db": -21,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 19.5,
+  "why": "types COPY line"
+ },
+ {
+  "t": 21.72,
+  "sound": "type_long",
+  "start": 21.705,
+  "peak_db": -21,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 19.5,
+  "why": "types RUN line"
+ },
+ {
+  "t": 23.02,
+  "sound": "type_short",
+  "start": 23.005,
+  "peak_db": -21,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 19.5,
+  "why": "types CMD line"
+ },
+ {
+  "t": 24.34,
+  "sound": "tick_2",
+  "start": 24.325,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "terminal: docker build"
+ },
+ {
+  "t": 26.04,
+  "sound": "press",
+  "start": 26.025,
+  "peak_db": -11,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 9.5,
+  "why": "the sealed box drops out of the press"
+ },
+ {
+  "t": 27.98,
+  "sound": "tick_1",
+  "start": 27.965,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "read-only tab"
+ },
+ {
+  "t": 31.48,
+  "sound": "tick_2",
+  "start": 31.465,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "terminal: docker run"
+ },
+ {
+  "t": 33.14,
+  "sound": "latch",
+  "start": 33.125,
+  "peak_db": -13,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 11.5,
+  "why": "lid clicks open"
+ },
+ {
+  "t": 34.36,
+  "sound": "pop_1",
+  "start": 34.345,
+  "peak_db": -16,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 14.5,
+  "why": "copy 1 of 10"
+ },
+ {
+  "t": 34.68,
+  "sound": "pop_2",
+  "start": 34.665,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "copy 2 of 10"
+ },
+ {
+  "t": 34.92,
+  "sound": "pop_3",
+  "start": 34.905,
+  "peak_db": -16,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 14.5,
+  "why": "copy 3 of 10"
+ },
+ {
+  "t": 35.1,
+  "sound": "pop_1",
+  "start": 35.085,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "copy 4 of 10"
+ },
+ {
+  "t": 35.24,
+  "sound": "pop_2",
+  "start": 35.225,
+  "peak_db": -16,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 14.5,
+  "why": "copy 5 of 10"
+ },
+ {
+  "t": 35.35,
+  "sound": "pop_3",
+  "start": 35.335,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "copy 6 of 10"
+ },
+ {
+  "t": 35.46,
+  "sound": "pop_1",
+  "start": 35.445,
+  "peak_db": -16,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 14.5,
+  "why": "copy 7 of 10"
+ },
+ {
+  "t": 35.57,
+  "sound": "pop_2",
+  "start": 35.555,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "copy 8 of 10"
+ },
+ {
+  "t": 35.68,
+  "sound": "pop_3",
+  "start": 35.665,
+  "peak_db": -16,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 14.5,
+  "why": "copy 9 of 10"
+ },
+ {
+  "t": 35.79,
+  "sound": "pop_1",
+  "start": 35.775,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "copy 10 of 10"
+ },
+ {
+  "t": 39.21,
+  "sound": "bad",
+  "start": 39.195,
+  "peak_db": -13,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 11.5,
+  "why": "red X on the tiny PC"
+ },
+ {
+  "t": 41.419999999999995,
+  "sound": "swish",
+  "start": 41.114,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "VM towers rise"
+ },
+ {
+  "t": 45.94,
+  "sound": "hit",
+  "start": 45.848,
+  "peak_db": -9,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 7.5,
+  "why": "HERO: three OS slabs merge into one host kernel"
+ },
+ {
+  "t": 46.08,
+  "sound": "pop_1",
+  "start": 46.065,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "containers land on the kernel"
+ },
+ {
+  "t": 46.199999999999996,
+  "sound": "pop_2",
+  "start": 46.185,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "containers land on the kernel"
+ },
+ {
+  "t": 46.32,
+  "sound": "pop_3",
+  "start": 46.305,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "containers land on the kernel"
+ },
+ {
+  "t": 50.72,
+  "sound": "pop_1",
+  "start": 50.705,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "more containers"
+ },
+ {
+  "t": 50.839999999999996,
+  "sound": "pop_2",
+  "start": 50.825,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "more containers"
+ },
+ {
+  "t": 50.96,
+  "sound": "pop_3",
+  "start": 50.945,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "more containers"
+ },
+ {
+  "t": 51.08,
+  "sound": "pop_1",
+  "start": 51.065,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "more containers"
+ },
+ {
+  "t": 51.199999999999996,
+  "sound": "pop_2",
+  "start": 51.185,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "more containers"
+ },
+ {
+  "t": 51.32,
+  "sound": "pop_3",
+  "start": 51.305,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "more containers"
+ },
+ {
+  "t": 51.62,
+  "sound": "pop_1",
+  "start": 51.605,
+  "peak_db": -15,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 13.5,
+  "why": "image box appears"
+ },
+ {
+  "t": 52.879999999999995,
+  "sound": "tick_1",
+  "start": 52.865,
+  "peak_db": -18,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 16.5,
+  "why": "copy lands on laptop"
+ },
+ {
+  "t": 53.78,
+  "sound": "tick_2",
+  "start": 53.765,
+  "peak_db": -18,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 16.5,
+  "why": "copy lands on server"
+ },
+ {
+  "t": 54.76,
+  "sound": "tick_1",
+  "start": 54.745,
+  "peak_db": -18,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 16.5,
+  "why": "copy lands on teammate"
+ },
+ {
+  "t": 55.44,
+  "sound": "good",
+  "start": 55.425,
+  "peak_db": -11,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 9.5,
+  "why": "three ticks"
+ },
+ {
+  "t": 59.08,
+  "sound": "good",
+  "start": 59.065,
+  "peak_db": -10,
+  "voice_peak_db": -2.8,
+  "under_voice_db": 7.2,
+  "why": "bookend: the server turns green"
+ }
+]

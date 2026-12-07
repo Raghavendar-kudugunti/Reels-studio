@@ -1,0 +1,335 @@
+[
+ {
+  "t": 2.04,
+  "sound": "pop_1",
+  "start": 2.025,
+  "peak_db": -16,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 14.5,
+  "why": "S02 whole answer drops in"
+ },
+ {
+  "t": 4.11,
+  "sound": "stamp_1",
+  "start": 4.095,
+  "peak_db": -12,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 10.5,
+  "why": "S03 red X stamps"
+ },
+ {
+  "t": 8.97,
+  "sound": "tick_1",
+  "start": 8.955,
+  "peak_db": -20,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 18.5,
+  "why": "S06 'The' drops in"
+ },
+ {
+  "t": 9.71,
+  "sound": "typing",
+  "start": 9.695,
+  "peak_db": -22,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 20.5,
+  "why": "S07 words append"
+ },
+ {
+  "t": 11.95,
+  "sound": "whoosh_1",
+  "start": 11.644,
+  "peak_db": -18,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 16.5,
+  "why": "S08 camera glides to keyboard"
+ },
+ {
+  "t": 12.59,
+  "sound": "typing",
+  "start": 12.575,
+  "peak_db": -22,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 20.5,
+  "why": "S09 typing I'm running"
+ },
+ {
+  "t": 14.62,
+  "sound": "pop_1",
+  "start": 14.605,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "S10 chip 'late'"
+ },
+ {
+  "t": 15.63,
+  "sound": "pop_2",
+  "start": 15.615,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "S10 chip 'out'"
+ },
+ {
+  "t": 16.09,
+  "sound": "pop_3",
+  "start": 16.075,
+  "peak_db": -17,
+  "voice_peak_db": -1.6,
+  "under_voice_db": 15.4,
+  "why": "S10 chip 'to'"
+ },
+ {
+  "t": 18.97,
+  "sound": "whoosh_2",
+  "start": 18.656,
+  "peak_db": -15,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 13.5,
+  "why": "S11 crane down onto the field"
+ },
+ {
+  "t": 21.33,
+  "sound": "roll",
+  "start": 21.315,
+  "peak_db": -24,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 22.5,
+  "why": "S13 score wave + odometer"
+ },
+ {
+  "t": 25.43,
+  "sound": "pop_1",
+  "start": 25.415,
+  "peak_db": -15,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 13.5,
+  "why": "S14 'late' column rises"
+ },
+ {
+  "t": 27.22,
+  "sound": "pop_2",
+  "start": 27.205,
+  "peak_db": -15,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 13.5,
+  "why": "S15 'out' column rises"
+ },
+ {
+  "t": 28.9,
+  "sound": "drop",
+  "start": 28.885,
+  "peak_db": -16,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 14.5,
+  "why": "S16 banana twitches"
+ },
+ {
+  "t": 31.18,
+  "sound": "spin",
+  "start": 31.165,
+  "peak_db": -24,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 22.5,
+  "why": "S17 selector ring sweeps"
+ },
+ {
+  "t": 32.56,
+  "sound": "tick_2",
+  "start": 32.545,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "S18 ring stops, column flashes"
+ },
+ {
+  "t": 33.3,
+  "sound": "click",
+  "start": 33.285,
+  "peak_db": -20,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 18.5,
+  "why": "S19 cursor clicks SUBSCRIBE"
+ },
+ {
+  "t": 34.1,
+  "sound": "whoosh_1",
+  "start": 33.794,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "S19 'late' flies into the strip"
+ },
+ {
+  "t": 35.38,
+  "sound": "tick_3",
+  "start": 35.365,
+  "peak_db": -20,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 18.5,
+  "why": "S21 cycle 1"
+ },
+ {
+  "t": 35.94,
+  "sound": "tick_1",
+  "start": 35.925,
+  "peak_db": -20,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 18.5,
+  "why": "S21 cycle 2"
+ },
+ {
+  "t": 37.2,
+  "sound": "roll",
+  "start": 37.185,
+  "peak_db": -24,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 22.5,
+  "why": "S22 odometer rolls"
+ },
+ {
+  "t": 38.4,
+  "sound": "pop_3",
+  "start": 38.385,
+  "peak_db": -14,
+  "voice_peak_db": -1.9,
+  "under_voice_db": 12.1,
+  "why": "S22 650 lands"
+ },
+ {
+  "t": 40.7,
+  "sound": "whoosh_2",
+  "start": 40.386,
+  "peak_db": -19,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 17.5,
+  "why": "S23 knob slides in"
+ },
+ {
+  "t": 42.31,
+  "sound": "ratchet_1",
+  "start": 42.13,
+  "peak_db": -20,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 18.5,
+  "why": "S24 knob turns down"
+ },
+ {
+  "t": 45.04,
+  "sound": "ratchet_1",
+  "start": 44.86,
+  "peak_db": -20,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 18.5,
+  "why": "S25 knob turns up"
+ },
+ {
+  "t": 47.26,
+  "sound": "pop_1",
+  "start": 47.245,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "S26 strip 1"
+ },
+ {
+  "t": 48.52,
+  "sound": "pop_2",
+  "start": 48.505,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "S26 strip 2"
+ },
+ {
+  "t": 49.18,
+  "sound": "pop_3",
+  "start": 49.165,
+  "peak_db": -17,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 15.5,
+  "why": "S26 strip 3"
+ },
+ {
+  "t": 50.63,
+  "sound": "stop_hit",
+  "start": 50.615,
+  "peak_db": -12,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 10.5,
+  "why": "S27 'catch': everything dims"
+ },
+ {
+  "t": 52.15,
+  "sound": "pop_1",
+  "start": 52.135,
+  "peak_db": -15,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 13.5,
+  "why": "S28 LIKELY column"
+ },
+ {
+  "t": 54.3,
+  "sound": "whoosh_1",
+  "start": 53.994,
+  "peak_db": -18,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 16.5,
+  "why": "S29 camera rises to the phone"
+ },
+ {
+  "t": 55.32,
+  "sound": "glitch",
+  "start": 55.305,
+  "peak_db": -20,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 18.5,
+  "why": "S29 book cover flickers out"
+ },
+ {
+  "t": 56.08,
+  "sound": "typing",
+  "start": 56.065,
+  "peak_db": -22,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 20.5,
+  "why": "S30 confident summary types"
+ },
+ {
+  "t": 58.18,
+  "sound": "stamp_2",
+  "start": 58.165,
+  "peak_db": -11,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 9.5,
+  "why": "S30 MADE UP stamp"
+ },
+ {
+  "t": 59.2,
+  "sound": "whoosh_2",
+  "start": 58.886,
+  "peak_db": -18,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 16.5,
+  "why": "S31 pull back"
+ },
+ {
+  "t": 63.6,
+  "sound": "riser",
+  "start": 62.732,
+  "peak_db": -16,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 14.5,
+  "why": "S33 riser into 'check'"
+ },
+ {
+  "t": 63.66,
+  "sound": "end_hit",
+  "start": 63.356,
+  "peak_db": -9,
+  "voice_peak_db": -1.5,
+  "under_voice_db": 7.5,
+  "why": "S33 checkbox ticks"
+ }
+]

@@ -1,0 +1,25 @@
+[  0.00-  1.74] Your Windows Start menu shows ads.
+[  2.24-  3.30] You never asked for that.
+[  3.72-  4.68] Yet it's your computer.
+[  5.50-  7.72] Most people think a computer has to feel cluttered.
+[  8.28-  9.10] It doesn't have to.
+[  9.54- 12.96] So what does a clean, fast desktop like Omarki look like?
+[ 14.12- 17.06] Omarki is a Linux setup from David Heinemaier Hanson,
+[ 17.50- 18.70] built on arch in Hyperland.
+[ 19.40- 21.20] Think of a messy desk versus a desk
+[ 21.20- 22.68] where every tool has a slot.
+[ 23.58- 25.08] Windows pile up on Windows.
+[ 25.92- 29.42] On Omarki, they tile themselves side by side
+[ 29.42- 30.42] so nothing hides.
+[ 31.26- 32.68] You press a key to open an app
+[ 32.68- 34.24] and a key to switch themes.
+[ 34.84- 37.04] Terminal bar and apps all change together.
+[ 37.62- 38.88] Updates roll in continuously
+[ 39.70- 40.96] so your system stays current
+[ 40.96- 43.54] and every setting stays yours to change.
+[ 44.26- 44.94] But here's the catch.
+[ 45.94- 47.08] Omarki is opinionated
+[ 47.08- 49.42] and some Windows-only apps and games won't run.
+[ 49.76- 52.58] Try it on a spare machine or a second drive before you commit.
+[ 53.34- 54.38] Would you switch from Windows
+[ 54.38- 56.54] to something this opinionated?

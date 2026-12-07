@@ -1,0 +1,31 @@
+{
+ "topic": "AI found weaknesses in internet encryption; Cloudflare moves to 2027 (researched story, evidence style)",
+ "mode": "character",
+ "voice": "elevenlabs:XfNU2rGpBa01ckF309OY",
+ "voice_chars": 1057,
+ "video": "ai-crypto-2027/renders/ai-crypto-2027_v01.mp4",
+ "duration_s": 63.57,
+ "wall_time_s": 1260,
+ "note": "hand-directed evidence reel (storyboard.md), not generate.sh; wall time approximate: voice ~1 min, tighten+align ~1 min, presenter 3 min 51 s, render ~2.5 min, plus page building",
+ "stage_s": {
+  "presenter": 231
+ },
+ "cost_usd": {
+  "script": 0,
+  "voice": 0.177,
+  "presenter": 0,
+  "render": 0,
+  "total": 0.177
+ },
+ "sound": {
+  "cues": 34,
+  "lufs": -14.0,
+  "sfx_under_voice_median_db": 15.5,
+  "sfx_under_voice_min_db": 9.5
+ },
+ "check": {
+  "script_words": 179,
+  "heard_ratio": 1.0,
+  "missing": []
+ }
+}

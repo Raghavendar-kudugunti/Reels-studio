@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Docker works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly lead engineer explaining at a kitchen counter.
+   IDEA: a recipe card that bakes into one sealed lunchbox that runs anywhere.
+   PICTURE: the reel frame itself, 1080x1920, drawn from time.
+   COLOUR and TYPE: warm wall and counter, ink outlines, one blue accent for the packaged thing; Inter Tight + JetBrains Mono.
+   LAYOUT: captions in the top band, Trace left behind the counter, props on the right. */
+html,body{margin:0;background:#111;}
+body{display:grid;place-items:center;min-height:100vh}
+#frame{width:min(100vw,56.25vh);aspect-ratio:9/16;display:block}
+#frame svg{width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<div id="frame"><svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<script>
+{
+/*TRACE*/
+/*WORDS*/
+/*AUDIO*/
+const FPS = 30;
+const W = WORDS.words, END = WORDS.end;
+const L = LOOKS[1];
+const C = { wall:"#EFE9E1", wall2:"#E6DFD5", counter:"#DCC9AE", counterE:"#C8B396", ink:"#26262E", blue:"#2F6FED", blueD:"#1F4FB8", blueL:"#DCE7FD",
+  red:"#E5484D", green:"#2FA36B", card:"#17181F", card2:"#22242D", code:"#F2F2F4", kw:"#9DB8FF", str:"#B8E39B", dim:"#8A8F99", grey:"#9AA0AC", greyD:"#6E7480", paper:"#FBF8F3" };
+const MONO = "JetBrains Mono, Consolas, monospace", UI = "Inter Tight, Segoe UI, sans-serif";
+const CT = 1400; // counter top
+
+// ---------- cues: each named beat is the onset of a phrase in the voice (retimes itself when WORDS changes) ----------
+const norm = w => w.toLowerCase().replace(/[^a-z0-9']/g, "");
+const CUE_PHRASES = [
+ ["said","every developer"],["docker","docker is how"],["app","your app"],["version","language version"],["libs","libraries"],["settings","settings"],
+ ["laptop","your laptop"],["server","the server has"],["breaks","so it breaks"],["packs","docker packs"],["recipe","you write a recipe"],["dockerfile","dockerfile"],
+ ["l1","start from python"],["l2","copy in my code"],["l3","install what"],["l4","then run it"],["build","docker build"],["image","into an image"],
+ ["sealed","a sealed"],["readonly","read-only"],["run","docker run"],["container","as a container"],["ten","start ten"],["identical","are identical"],
+ ["miss","but here's"],["notcomp","a container is not"],["vm","a virtual machine"],["os","operating system"],["share","containers share"],["kernel","kernel"],
+ ["only","bring only"],["seconds","that's why"],["many","run many"],["same","same image on"],["onlaptop","your laptop"],["onserver","the server"],
+ ["team","teammate's"],["result","same result"],["next","so next time"],["ship","ship the image"]];
+const CUE = {}, CUEI = {};
+{ let pos = 0; const toks = W.map(x => norm(x.w));
+  for (const [k, ph] of CUE_PHRASES) { const p = ph.split(" ").map(norm);
+    let i = pos; for (; i <= toks.length - p.length; i++) if (p.every((q, j) => toks[i + j] === q)) break;
+    if (i > toks.length - p.length) throw new Error("cue not found: " + k);
+    CUE[k] = W[i].s; CUEI[k] = i; pos = i + 1; } }
+const c = k => k === "cut" ? CUE.next + .8 : CUE[k];  // "cut": the bookend lands after the three ticks have been read
+const wordEnd = (k, n) => W[Math.min(W.length - 1, CUEI[k] + n - 1)].e;
+
+// ---------- motion helpers (pure functions of t) ----------
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, u) => a + (b - a) * u;
+const eo = u => 1 - Math.pow(1 - cl(u), 3);
+const ei = u => Math.pow(cl(u), 3);
+const eio = u => { u = cl(u); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+function spr(dt, z = .6, w = 15) { if (dt <= 0) return 0; const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * dt) * (Math.cos(wd * dt) + z * w / wd * Math.sin(wd * dt)); }
+const pop = (t, t0, z = .55, w = 16) => spr(t - t0, z, w);
+const vis = (t, a, b, dOut = .22) => t < a ? 0 : (b == null || t < b ? 1 : 1 - ei((t - b) / dOut));
+const mv = (t, t0, d = .55) => eio((t - t0) / d);
+const f2 = n => n.toFixed(2);
+const tr = (x, y, s = 1, r = 0) => `transform="translate(${f2(x)} ${f2(y)})${r ? ` rotate(${f2(r)})` : ""} scale(${f2(Math.max(s, .0001))})"`;
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const SK = (w = 4) => `stroke="${C.ink}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+// typed text: characters revealed between t0 and t1
+const typed = (s, t, t0, t1) => s.slice(0, Math.round(s.length * cl((t - t0) / Math.max(.05, t1 - t0))));
+
+// ---------- props (each drawn around its own origin) ----------
+function badge(ok, s) { if (s <= .001) return ""; return `<g ${tr(0, 0, s)}><circle r="34" fill="${ok ? C.green : C.red}" ${SK(4)}/>` +
+  (ok ? `<path d="M-15 1 L-4 12 L16 -11" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`
+      : `<path d="M-12 -12 L12 12 M12 -12 L-12 12" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`) + `</g>`; }
+function laptop(x, y, s, label, b) {  // origin = bottom centre of the base
+  return `<g ${tr(x, y, s)}><rect x="-130" y="-200" width="260" height="176" rx="14" fill="${C.card}" ${SK()}/><rect x="-116" y="-186" width="232" height="148" rx="6" fill="#2A2D38"/>` +
+   `<text x="0" y="-104" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="30" fill="${C.code}">${esc(label || "")}</text>` +
+   `<path d="M-160 -24 L160 -24 L176 0 L-176 0 Z" fill="#C9CDD6" ${SK()}/>` + (b ? `<g transform="translate(110 -200)">${b}</g>` : "") + `</g>`; }
+function server(x, y, s, label, b) {
+  let o = `<g ${tr(x, y, s)}><rect x="-95" y="-400" width="190" height="400" rx="14" fill="#3A3F4B" ${SK()}/>`;
+  for (let i = 0; i < 4; i++) o += `<rect x="-75" y="${-380 + i * 70}" width="150" height="50" rx="6" fill="#2C3039"/><circle cx="50" cy="${-355 + i * 70}" r="6" fill="${i === 1 ? C.green : "#59606E"}"/>`;
+  o += `<rect x="-75" y="-100" width="150" height="70" rx="8" fill="#1B1D24"/><text x="0" y="-55" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="26" fill="${C.code}">${esc(label || "")}</text>`;
+  return o + (b ? `<g transform="translate(80 -400)">${b}</g>` : "") + `</g>`; }
+function appBox(x, y, s, r = 0, crack = 0) {
+  return `<g ${tr(x, y, s, r)}><rect x="-90" y="-70" width="180" height="140" rx="16" fill="${C.paper}" ${SK()}/>` +
+   `<text x="0" y="12" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="34" fill="${C.ink}">app.py</text>` +
+   (crack > 0 ? `<path d="M-20 -70 L4 -20 L-14 10 L14 70" fill="none" stroke="${C.red}" stroke-width="7" stroke-linecap="round" stroke-dasharray="200" stroke-dashoffset="${f2(200 * (1 - crack))}"/>` : "") + `</g>`; }
+function tag(x, y, s, text, col = C.ink) {
+  const w = 28 + text.length * 19;
+  return `<g ${tr(x, y, s)}><rect x="${-w / 2}" y="-30" width="${w}" height="60" rx="30" fill="#fff" ${SK(4)}/><text x="0" y="11" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="30" fill="${col}">${esc(text)}</text></g>`; }
+// the image: a blue lunchbox. open = lid angle 0..1, xray = 0..1 shows layers, ro = read-only tab
+function lunchbox(x, y, s, o = {}) {
+  const open = o.open || 0, xr = o.xray || 0, ro = o.ro || 0, run = o.run || 0, lab = o.label;
+  let g = `<g ${tr(x, y, s)}><ellipse cx="0" cy="88" rx="150" ry="14" fill="#000" opacity=".10"/>`;
+  g += `<rect x="-140" y="-60" width="280" height="150" rx="22" fill="${C.blue}" ${SK()}/>`;
+  if (xr > 0) { const lay = [["your code", C.blueL], ["libraries", "#C7D7FA"], ["python:3.12-slim", "#B3C8F7"]];
+    g += `<g opacity="${f2(xr)}"><rect x="-122" y="-46" width="244" height="124" rx="12" fill="#fff"/>` +
+      lay.map((l, i) => { const k = cl(xr * 3 - (2 - i)); return `<g transform="translate(0 ${f2(lerp(-30, 0, eo(k)))})" opacity="${f2(k)}"><rect x="-112" y="${-38 + i * 40}" width="224" height="34" rx="8" fill="${l[1]}" ${SK(2.5)}/><text x="0" y="${-14 + i * 40}" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="20" fill="${C.blueD}">${l[0]}</text></g>`; }).join("") + `</g>`; }
+  if (run > 0) g += `<g opacity="${f2(run)}"><rect x="-110" y="-30" width="220" height="96" rx="12" fill="${C.blueL}"/><text x="0" y="16" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="30" fill="${C.blueD}">app.py</text>` +
+     `<circle cx="86" cy="-8" r="11" fill="${C.green}" ${SK(3)}/><text x="0" y="52" text-anchor="middle" font-family="${UI}" font-weight="800" font-size="20" fill="${C.green}">running</text></g>`;
+  // lid hinged at the back-left corner
+  g += `<g transform="translate(-140 -60) rotate(${f2(-62 * open)})"><rect x="0" y="-26" width="280" height="34" rx="12" fill="${C.blueD}" ${SK()}/><rect x="110" y="-40" width="60" height="18" rx="8" fill="${C.blueD}" ${SK(3)}/></g>`;
+  if (ro > 0) g += `<g transform="translate(96 -96) scale(${f2(ro)})"><rect x="-60" y="-22" width="120" height="44" rx="10" fill="#fff" ${SK(3)}/><text x="0" y="8" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="20" fill="${C.ink}">read-only</text></g>`;
+  if (lab) g += `<text x="0" y="42" text-anchor="middle" font-family="${UI}" font-weight="800" font-size="34" fill="#fff" opacity="${xr > .5 || run > .5 ? 0 : 1}">${esc(lab)}</text>`;
+  return g + `</g>`; }
+function card(x, y, s, lines, t) {  // the Dockerfile recipe card; lines = [{text, t0, t1}]
+  let g = `<g ${tr(x, y, s)}><rect x="0" y="0" width="560" height="440" rx="24" fill="${C.card}" ${SK(5)}/><rect x="0" y="0" width="560" height="64" rx="24" fill="${C.card2}"/><rect x="0" y="40" width="560" height="24" fill="${C.card2}"/>` +
+    `<circle cx="34" cy="32" r="9" fill="#FF5A5A"/><circle cx="62" cy="32" r="9" fill="#F5C451"/><circle cx="90" cy="32" r="9" fill="#3DDC84"/>` +
+    `<text x="280" y="42" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="28" fill="${C.code}">Dockerfile</text>`;
+  let caretY = 130, caretX = 34;
+  lines.forEach((ln, i) => { const shown = typed(ln.text, t, ln.t0, ln.t1); if (!shown) return; const [kw, ...rest] = shown.split(" ");
+    const yy = 130 + i * 84;
+    g += `<text x="34" y="${yy}" font-family="${MONO}" font-weight="500" font-size="28" xml:space="preserve"><tspan fill="${C.kw}" font-weight="700">${esc(kw)}</tspan><tspan fill="${C.code}">${rest.length ? " " + esc(rest.join(" ")) : ""}</tspan></text>`;
+    caretY = yy; caretX = 34 + shown.length * 16.8; });
+  const blink = (Math.floor(t * 2.2) % 2) ? 0 : 1;
+  g += `<rect x="${f2(Math.min(caretX + 4, 530))}" y="${caretY - 26}" width="14" height="32" fill="${C.blue}" opacity="${blink}"/>`;
+  return g + `</g>`; }
+function term(x, y, s, text, t, t0, t1) {
+  const shown = typed(text, t, t0, t1);
+  return `<g ${tr(x, y, s)}><rect x="0" y="0" width="560" height="84" rx="16" fill="${C.card}" ${SK(4)}/><text x="26" y="53" font-family="${MONO}" font-weight="700" font-size="30" xml:space="preserve"><tspan fill="${C.green}">$ </tspan><tspan fill="${C.code}">${esc(shown)}</tspan></text></g>`; }
+function press(x, y, s, glow) {  // "docker build" press
+  return `<g ${tr(x, y, s)}><rect x="-150" y="-260" width="300" height="260" rx="20" fill="#3A3F4B" ${SK()}/><rect x="-110" y="-230" width="220" height="40" rx="10" fill="#1B1D24"/>` +
+   `<text x="0" y="-202" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="22" fill="${C.code}">docker build</text>` +
+   `<rect x="-120" y="-160" width="240" height="130" rx="14" fill="#2C3039" ${SK(3)}/><rect x="-120" y="-160" width="240" height="130" rx="14" fill="${C.blue}" opacity="${f2(glow * .55)}"/></g>`; }
+function miniPC(x, y, s) {
+  return `<g ${tr(x, y, s)}><rect x="-110" y="-230" width="220" height="150" rx="12" fill="${C.card}" ${SK()}/><rect x="-20" y="-80" width="40" height="40" fill="#59606E" ${SK(3)}/><rect x="-70" y="-44" width="140" height="22" rx="8" fill="#59606E" ${SK(3)}/>` +
+   `<rect x="130" y="-210" width="90" height="190" rx="10" fill="#59606E" ${SK()}/><circle cx="175" cy="-180" r="7" fill="${C.green}"/><text x="0" y="-145" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="22" fill="${C.code}">tiny PC?</text></g>`; }
+function bigX(x, y, s) { if (s <= .001) return ""; return `<g ${tr(x, y, s)}><path d="M-90 -90 L90 90 M90 -90 L-90 90" stroke="${C.red}" stroke-width="26" stroke-linecap="round"/></g>`; }
+function block(x, y, w, h, fill, label, fs = 24, col = C.ink) {
+  return `<g><rect x="${f2(x - w / 2)}" y="${f2(y - h)}" width="${f2(w)}" height="${f2(h)}" rx="12" fill="${fill}" ${SK(4)}/>` +
+    (label ? `<text x="${f2(x)}" y="${f2(y - h / 2 + fs * .36)}" text-anchor="middle" font-family="${UI}" font-weight="800" font-size="${fs}" fill="${col}">${esc(label)}</text>` : "") + `</g>`; }
+function miniBox(x, y, s) {  // a small running container
+  return `<g ${tr(x, y, s)}><rect x="-44" y="-36" width="88" height="62" rx="10" fill="${C.blue}" ${SK(3.5)}/><rect x="-44" y="-44" width="88" height="16" rx="6" fill="${C.blueD}" ${SK(3)}/><circle cx="26" cy="-4" r="7" fill="${C.green}"/></g>`; }
+
+// ---------- Trace ----------
+function traceAt(t) {
+  const segs = [  // [from cue/time, pose, expression]
+    [0, "shrug", "worried"], [c("docker"), "idle", "happy"], [c("app"), "point", "neutral"], [c("breaks"), "shrug", "worried"],
+    [c("packs"), "point", "happy"], [c("recipe"), "type", "thinking"], [c("build"), "point", "proud"], [c("ten"), "idle", "happy"],
+    [c("miss"), "idle", "thinking"], [c("notcomp"), "point", "neutral"], [c("vm"), "idle", "neutral"], [c("share"), "point", "surprised"],
+    [c("seconds"), "idle", "proud"], [c("same"), "point", "happy"], [c("cut"), "thumbs", "proud"]];
+  let k = 0; for (let i = 0; i < segs.length; i++) if (t >= segs[i][0]) k = i;
+  const [t0, pose, ex] = segs[k];
+  // home vs aside (wide beats)
+  const asideOn = [[c("ten") - .4, c("miss")], [c("vm"), c("cut")]];
+  let a = 0; for (const [p, q] of asideOn) a = Math.max(a, t < p ? 0 : t < q ? eio((t - p) / .6) : 1 - eio((t - q) / .6));
+  const x = lerp(-110, -40, a), y = lerp(CT - 280 * 2.6, CT - 280 * 1.5, a), s = lerp(2.6, 1.5, a);
+  const squash = 1 - .035 * Math.exp(-(t - t0) * 9) * (t >= t0 ? 1 : 0);
+  const breathe = 1 + .006 * Math.sin(t * 2.4);
+  const tilt = ex === "thinking" ? -4 : ex === "surprised" ? 3 : 0;
+  return `<g transform="translate(${f2(x)} ${f2(y)}) scale(${f2(s)}) translate(120 330) scale(${f2(1 / squash * .5 + .5)} ${f2(squash * breathe)}) translate(-120 -330)">` +
+    body(L, pose) + `<g transform="rotate(${tilt} 120 180)">${head(L, ex)}</g></g>`;
+}
+
+// ---------- captions: our token style (green picked word, drawing underline, caret) ----------
+const KEYS = new Set(["docker", "dockerfile", "image", "container", "containers", "kernel", "virtual", "machine", "operating", "system", "read-only", "identical", "breaks", "recipe", "build", "run", "ten", "share", "ship"]);
+// caption phrases: break at sentence ends, at commas once 3+ words are up, and split anything over 7 words into balanced halves
+const PHR = []; { let cur = [];
+  const flush = () => { if (!cur.length) return; if (cur.length > 7) { const k = Math.ceil(cur.length / 2); PHR.push(cur.slice(0, k), cur.slice(k)); } else PHR.push(cur); cur = []; };
+  W.forEach((w, i) => { cur.push(i); if (/[.:?!"]$/.test(w.w) || (/,$/.test(w.w) && cur.length >= 3)) flush(); }); flush(); }
+const MC = document.createElement("canvas").getContext("2d");
+const WID = {};
+const ww = (txt, fs) => { const k = fs + "|" + txt; if (!(k in WID)) { MC.font = `800 ${fs}px "Inter Tight", "Segoe UI", sans-serif`; WID[k] = MC.measureText(txt).width; } return WID[k]; };
+function captions(t) {
+  if (t < c("docker") - .05) return "";
+  const p = PHR.findIndex(ph => t >= W[ph[0]].s - .05 && t < (W[ph[ph.length - 1]].e + .25));
+  if (p < 0) return "";
+  const ph = PHR[p], fs = 62, sp = 17, maxW = 900, tx = ph.map(i => W[i].w.replace(/"/g, ""));
+  // wrap into at most two balanced lines
+  const wd = tx.map(x => ww(x, fs)); const tot = wd.reduce((a, b) => a + b, 0) + sp * (tx.length - 1);
+  let lines = [[...tx.keys()]];
+  if (tot > maxW) { let best = 1, bd = 1e9; for (let k = 1; k < tx.length; k++) { const a = wd.slice(0, k).reduce((x, y) => x + y, 0) + sp * (k - 1), b = tot - a - sp; const d = Math.max(a, b); if (d < bd) { bd = d; best = k; } }
+    lines = [[...tx.keys()].slice(0, best), [...tx.keys()].slice(best)]; }
+  const parts = []; let caretX = 0, caretY = 0;
+  lines.forEach((ln, li) => { const lw = ln.reduce((a, j) => a + wd[j], 0) + sp * (ln.length - 1); let cx = 540 - lw / 2; const y = (lines.length === 1 ? 330 : 290) + li * 80;
+    ln.forEach(j => { const w = W[ph[j]], on = t >= w.s - .03, k = KEYS.has(norm(w.w)), u = cl((t - w.s) / .12), rise = (1 - eo(u)) * 8;
+      if (on) { const col = k ? "#1E8A55" : (t < w.e + .05 ? C.ink : "#5A5D66");
+        parts.push(`<text x="${f2(cx)}" y="${f2(y + rise)}" font-family="${UI}" font-weight="800" font-size="${fs}" fill="${col}" opacity="${f2(.25 + .75 * eo(u))}">${esc(tx[j])}</text>`);
+        if (k) parts.push(`<rect x="${f2(cx)}" y="${y + 14}" width="${f2(wd[j] * eo(cl((t - w.s) / .25)))}" height="7" rx="3.5" fill="#1E8A55"/>`);
+        caretX = cx + wd[j] + 8; caretY = y; }
+      cx += wd[j] + sp; }); });
+  const blink = (Math.floor(t * 2.2) % 2) ? 0 : 1;
+  if (caretX) parts.push(`<rect x="${f2(caretX)}" y="${caretY - 48}" width="20" height="56" fill="#1E8A55" opacity="${blink}"/>`);
+  return `<g>${parts.join("")}</g>`;
+}
+
+// ---------- the frame ----------
+function draw(t) {
+  let o = `<rect width="1080" height="1920" fill="${C.wall}"/>`;
+  // wall details: two shelves and a window, quiet
+  o += `<rect x="0" y="${CT - 330}" width="1080" height="14" fill="${C.wall2}"/>`;  // a quiet wall rail behind the counter
+  // dim for the turn
+  const dim = vis(t, c("miss"), c("vm"), .5) * .10;
+  // Docker plate on the wall (by 1.6 s, sound-off hook)
+  const plate = t < c("cut") ? pop(t, 1.5, .5, 14) * (1 - mv(t, c("app") - .1, .3)) : pop(t, c("cut") + .1, .5, 14);
+  o += `<g ${tr(830, 560, plate)}><rect x="-150" y="-52" width="300" height="104" rx="18" fill="${C.blue}" ${SK(5)}/><text x="0" y="20" text-anchor="middle" font-family="${UI}" font-weight="800" font-size="60" fill="#fff">Docker</text></g>`;
+
+  // ===== act 1: it works on my machine =====
+  const a1out = c("app"), back = c("laptop"), a1end = c("packs");
+  {
+    const off1 = mv(t, a1out - .1, .5), on2 = mv(t, back - .15, .5), off2 = mv(t, a1end + .1, .45);
+    const lx = t < back - .15 ? lerp(630, 1400, off1) : lerp(1400, 630, on2) + 900 * off2;
+    const sx = t < back - .15 ? lerp(925, 1500, off1) : lerp(1500, 925, on2) + 900 * off2;
+    const lb = t < back ? badge(true, pop(t, .35)) : badge(true, pop(t, c("laptop") + .2));
+    const sb = t < back ? badge(false, pop(t, .8, .45)) : (t >= c("breaks") ? badge(false, pop(t, c("breaks"), .45)) : "");
+    const llab = t < back - .15 ? "" : "Python 3.12", slab = t < back - .15 ? "" : "Python 3.8";
+    const shake = t >= c("breaks") && t < c("breaks") + .3 ? Math.sin(t * 90) * 6 : 0;
+    if (lx < 1300) o += laptop(lx, CT, 1, llab, lb);
+    if (sx < 1400) o += server(sx + shake, CT, 1.05, slab, sb);
+    if (t >= c("breaks") - .1 && t < a1end + .5) o += appBox(sx + shake, CT - 480, .6 * pop(t, c("breaks") - .1), 0, cl((t - c("breaks")) / .25));
+  }
+  // ===== act 2: the app and what it needs =====
+  if (t >= c("app") - .1 && t < c("recipe") + .6) {
+    const up = mv(t, c("laptop") - .2, .5), home = mv(t, c("packs"), .5), toCounter = mv(t, c("recipe") - .1, .5);
+    const bx = lerp(760, 900, toCounter), by = lerp(lerp(1000, 700, up), CT - 80, toCounter), bs = lerp(lerp(1.5, 1.0, up), .8, toCounter);
+    o += appBox(bx, by, bs * pop(t, c("app") - .05));
+    const T = [["Python 3.12", "version", -130, -150], ["libraries", "libs", 120, -175], ["settings", "settings", 100, 125]];
+    T.forEach(([txt, k, dx, dy], i) => { const pin = mv(t, c("packs") + i * .07, .35); if (pin >= 1) return;
+      const s0 = pop(t, c(k)) * (1 - pin), x = lerp(bx + dx * bs, bx, ei(pin)), y = lerp(by + dy * bs, by, ei(pin));
+      o += tag(x, y, s0 * 1.15, txt); });
+  }
+  // ===== act 3: the Dockerfile =====
+  if (t >= c("recipe") - .2 && t < c("image") + .4) {
+    const inP = mv(t, c("recipe") - .2, .5), into = mv(t, c("build") + .35, .6);
+    const x = lerp(1100, 482, inP), y = 500;
+    const s = lerp(1, .18, ei(into)), xx = lerp(x, 700, ei(into)), yy = lerp(y, CT - 180, ei(into));
+    const lines = [["FROM python:3.12-slim", "l1"], ["COPY . /app", "l2"], ["RUN pip install -r requirements.txt", "l3"], ['CMD ["python", "app.py"]', "l4"]]
+      .map(([text, k]) => ({ text, t0: c(k), t1: Math.max(c(k) + .5, wordEnd(k, 3)) }));
+    // the long RUN line is set smaller so it fits the card
+    o += card(xx, yy, s, lines.map(l => l.text.length > 30 ? { ...l, text: l.text.replace("requirements.txt", "reqs.txt") } : l), t);
+  }
+  // ===== act 4: build -> image =====
+  if (t >= c("build") - .2 && t < c("run") + .1) {
+    const pIn = pop(t, c("build") - .1, .7, 14) * (1 - mv(t, c("sealed") - .2, .4));
+    if (pIn > .01) o += press(750, CT, pIn * 1.2, vis(t, c("build") + .5, c("image") + .3));
+    o += term(482, 960, pop(t, c("build") - .15, .8, 18) * (1 - mv(t, c("sealed") - .3, .3)), "docker build -t myapp .", t, c("build"), c("image") - .1);
+  }
+  // the lunchbox (image -> container)
+  if (t >= c("image") - .05 && t < c("ten") + .32) {
+    const drop = pop(t, c("image"), .5, 15), big = mv(t, c("sealed") - .1, .5), toRun = mv(t, c("ten") - .3, .3);
+    const x = lerp(750, 760, big), y = lerp(CT - 95, 1110, big), s = lerp(.85, 1.55, big) * lerp(.2, 1, drop);
+    const xray = vis(t, c("sealed") + .25, c("run") - .2, .3) * cl((t - c("sealed") - .25) / .7);
+    o += lunchbox(lerp(x, 170, toRun), lerp(y, 680, toRun), s * lerp(1, .5 / 1.55, toRun), { label: t < c("container") ? "myapp" : "", xray, ro: pop(t, c("readonly")) * (1 - mv(t, c("run") - .2, .3)), open: mv(t, c("container"), .45), run: mv(t, c("container") + .15, .4) });
+    if (t >= c("run") - .2) o += term(482, 820, pop(t, c("run") - .2, .8, 18) * (1 - mv(t, c("ten") - .2, .25)), "docker run myapp", t, c("run"), c("container"));
+    if (t >= c("container") + .2 && t < c("ten")) o += `<g opacity="${f2(eo((t - c("container") - .2) / .3))}"><text x="760" y="1340" text-anchor="middle" font-family="${UI}" font-weight="800" font-size="44" fill="${C.blueD}">container</text></g>`;
+  }
+  // ===== act 5: ten identical =====
+  if (t >= c("ten") - .05 && t < c("miss") + .6) {
+    const out = mv(t, c("miss"), .45);
+    let n = 0;
+    const TEN_T = [0, .32, .56, .74, .88, .99, 1.10, 1.21, 1.32, 1.43];  // accelerating, never closer than 0.11 s
+    for (let i = 0; i < 10; i++) { const ti = c("ten") + TEN_T[i];
+      const s = pop(t, ti, .55, 18); if (s > .001) n = i + 1;
+      const col = i % 5, row = Math.floor(i / 5); const x = 170 + col * 185, y = 680 + row * 185;
+      o += `<g ${tr(x, y + 1300 * ei(out), s)}>${miniBox(0, 0, 1.55)}</g>`; }
+    o += `<g opacity="${f2(1 - out)}"><text x="600" y="1110" text-anchor="middle" font-family="${UI}" font-weight="800" font-size="130" fill="${C.blueD}">×${n}</text>` +
+      (t >= c("identical") ? `<text x="600" y="1200" text-anchor="middle" font-family="${UI}" font-weight="800" font-size="48" fill="${C.ink}" opacity="${f2(eo((t - c("identical")) / .3))}">same image, same result</text>` : "") + `</g>`;
+  }
+  // ===== act 6: not a tiny computer =====
+  if (t >= c("notcomp") - .2 && t < c("vm") + .3) {
+    const out = mv(t, c("vm") - .15, .35), s = pop(t, c("notcomp") - .15, .7) * (1 - out);
+    o += miniPC(640, CT - 40, s * 1.25);
+    o += lunchbox(905, CT - 330, .6 * s, { open: 1, run: 1 });
+    o += bigX(680, CT - 230, pop(t, c("notcomp") + .45, .45) * (1 - out));
+  }
+  // ===== act 7: VMs vs containers (hero) =====
+  if (t >= c("vm") - .1 && t < c("same") + .2) {
+    const rise = k => mv(t, c("vm") + k * .12, .55);
+    const merge = mv(t, c("kernel") - .05, .8);  // HERO: three OS slabs become one host kernel
+    const exitAll = mv(t, c("same") - .15, .35);
+    const xs = [420, 660, 900], base = CT + 600 * ei(exitAll);
+    // the shared base grows out of the three OS slabs
+    xs.forEach((x, i) => { const h = 300 * rise(i), osH = lerp(h, 96, merge), osW = lerp(236, 252, merge), osX = lerp(x, 660 + (i - 1) * 250, merge);
+      const osLabel = merge < .4 ? "operating system" : "";
+      const osFill = merge < .5 ? "#B9BEC8" : "#8E7BD0";
+      if (merge > .9) { if (i === 0) o += block(660, base, 760, 96, "#8E7BD0", ""); } else o += block(osX, base, osW, osH, osFill, osLabel, 25);
+      // libs + app on top of each OS; after the merge they become small containers
+      const topY = base - osH;
+      if (merge < .98) { const g = 1 - merge; o += block(x, topY, 220 * g + .1, 80 * g, "#E9ECF2", g > .6 ? "libraries" : "", 26) + block(x, topY - 80 * g, 220 * g + .1, 80 * g, C.blueL, g > .6 ? "app" : "", 26, C.blueD); }
+    });
+    if (merge > .4) o += `<text x="660" y="${f2(base - 34)}" text-anchor="middle" font-family="${UI}" font-weight="800" font-size="40" fill="#fff" opacity="${f2(cl((merge - .4) / .3))}">host kernel</text>`;
+    // VM label over the towers, then a containers row on the kernel
+    if (t < c("kernel") + .2) o += `<text x="660" y="${f2(base - 520)}" text-anchor="middle" font-family="${UI}" font-weight="800" font-size="52" fill="${C.ink}" opacity="${f2(rise(0) * (1 - merge))}">virtual machines</text>`;
+    const nBoxes = t < c("many") ? 3 : 9;
+    for (let i = 0; i < nBoxes; i++) { const tt = i < 3 ? c("only") + i * .12 : c("many") + (i - 3) * .12; const s = pop(t, tt, .55, 18);
+      const row = i < 3 ? 0 : 1 + Math.floor((i - 3) / 3), col = i < 3 ? i : (i - 3) % 3;
+      if (s > .001) o += miniBox(430 + col * 230 + (row % 2) * 50, base - 96 - 50 - row * 105, s * 1.5); }
+  }
+  // ===== act 8: same image everywhere =====
+  if (t >= c("same") - .1 && t < c("cut") + .05) {
+    const m = [["laptop", "onlaptop", 430, CT, .68], ["server", "onserver", 690, CT, .68], ["laptop", "team", 935, CT, .68]];
+    m.forEach(([kind, k, x, y, s], i) => { const p = pop(t, c("same") + i * .1, .7, 16);
+      const ok = t >= c("result") ? badge(true, pop(t, c("result") + i * .08, .45)) : "";
+      o += kind === "laptop" ? laptop(x, y, s * p, "", ok) : server(x, y, s * .75 * p, "", ok);
+      const fly = mv(t, c(k) - .05, .45); if (fly > 0) o += lunchbox(lerp(640, x, fly), lerp(900, y - (kind === "laptop" ? 95 : 190), fly), .34 * pop(t, c(k) - .05, .6), {});
+    });
+    o += lunchbox(640, 900, .7 * pop(t, c("same") - .1, .6) * (1 - mv(t, c("result") - .2, .3)), { label: "myapp" });
+    if (t >= c("team")) o += `<text x="935" y="${CT - 200}" text-anchor="middle" font-family="${UI}" font-weight="800" font-size="32" fill="${C.ink}">teammate</text>`;
+  }
+  // ===== act 9: bookend (one hard cut at "next") =====
+  if (t >= c("cut")) {
+    o += laptop(630, CT, 1, "Python 3.12", badge(true, 1)) + server(925, CT, 1.05, "Python 3.12", t < c("ship") + .8 ? badge(false, 1) : badge(true, pop(t, c("ship") + .8, .45)));
+    o += lunchbox(700, 780, .7 * pop(t, c("ship") - .1, .6), { label: "myapp" });
+  }
+  // Trace and the counter in front of her
+  o += traceAt(t);
+  o += `<rect x="0" y="${CT}" width="1080" height="${1920 - CT}" fill="${C.counter}"/><rect x="0" y="${CT}" width="1080" height="18" fill="${C.counterE}"/>`;
+  // props that sit on the counter top must be drawn above it: redraw nothing; props' bases are at y<=1470
+  if (dim > 0) o += `<rect width="1080" height="1920" fill="#000" opacity="${f2(dim)}"/>`;
+  // hook text (0-3 s), then captions
+  if (t < c("docker") + .1) { const a = 1 - ei((t - c("docker") + .15) / .25);
+    o += `<g opacity="${f2(cl(a))}"><text x="540" y="290" text-anchor="middle" font-family="${UI}" font-weight="800" font-size="96" fill="${C.ink}">“It works on</text><text x="540" y="400" text-anchor="middle" font-family="${UI}" font-weight="800" font-size="96" fill="${C.ink}">my machine.”</text></g>`; }
+  else o += captions(t);
+  return o;
+}
+
+const sv = document.getElementById("sv");
+function seek(t) { sv.innerHTML = draw(Math.max(0, Math.min(END, t))); }
+window.DUR = END; window.FPS = FPS; window.seek = seek; window.CUE = CUE;
+window.READY = document.fonts.ready.then(() => seek(0));
+// live preview: plays in real time when opened directly (?t=12 shows one frame)
+const q = new URLSearchParams(location.search);
+if (q.has("t")) seek(+q.get("t"));
+else if (!q.has("still")) {
+  // live preview: the voice + effects mix drives the clock; browsers need a tap before sound plays
+  const au = typeof AUD === "string" && AUD ? new Audio(AUD) : null;
+  const btn = document.createElement("button");
+  btn.textContent = au ? "Tap to play with sound" : "Play";
+  btn.style.cssText = "position:fixed;left:50%;bottom:6vh;transform:translateX(-50%);font:800 18px 'Inter Tight',sans-serif;padding:14px 26px;min-height:48px;border:0;border-radius:999px;background:#2F6FED;color:#fff;cursor:pointer;box-shadow:0 8px 24px #0006";
+  document.body.appendChild(btn);
+  let playing = false, st = 0;
+  const loop = () => { if (!playing) return; const tt = au ? au.currentTime : (performance.now() - st) / 1000; seek(Math.min(tt, END)); if (tt >= END) { playing = false; btn.textContent = "Replay"; btn.style.display = ""; } else requestAnimationFrame(loop); };
+  btn.addEventListener("click", () => { playing = true; btn.style.display = "none"; st = performance.now();
+    if (au) { au.currentTime = 0; au.play().catch(e => { btn.style.display = ""; btn.textContent = "Sound blocked here (" + e.name + "): tap to retry"; playing = false; }); }
+    requestAnimationFrame(loop); });
+  window.READY.then(() => seek(0));
+}
+}
+</script>
+</body>
+</html>

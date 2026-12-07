@@ -1,0 +1,13 @@
+I typed one sentence to Claude, and this reply just showed up in my Gmail drafts. I didn't copy anything. Didn't paste anything. Let me show you how.
+It's called a connector, and it runs on an open standard called MCP.
+You switch Gmail on once, in Settings, under Connectors.
+Then you just ask: find last week's invoice from Northwind and draft a reply.
+Claude searches your inbox, opens the thread, and writes the draft right inside Gmail.
+Same trick works for Drive, for Calendar, even Blender. I had it build this 3D scene.
+Here's the part most people miss.
+Every app speaks the same protocol, so a connector built once works in any AI app that supports MCP.
+But be careful.
+If an email hides an instruction, a sloppy setup might follow it. So keep send and delete on ask me first.
+Claude stops and asks before anything goes out.
+Start small. Connect your calendar and ask what your week looks like.
+Which app would you connect first? Tell me below.

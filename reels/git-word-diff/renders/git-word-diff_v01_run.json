@@ -1,0 +1,30 @@
+{
+ "topic": "git diff --word-diff puzzle (supplied script and terminal text)",
+ "mode": "clean",
+ "voice": "elevenlabs:Xju4Klbc1r0SkckSAl5Q (Joel)",
+ "voice_chars": 316,
+ "video": "git-word-diff/renders/git-word-diff_v01.mp4",
+ "duration_s": 24.93,
+ "wall_time_s": 300,
+ "note": "hand-directed from the approved storyboard (reels/git-word-diff/storyboard.md); wall time approximate: voice ~40 s, tighten+align ~30 s, render 67 s, checks ~30 s",
+ "stage_s": {
+  "render": 67
+ },
+ "cost_usd": {
+  "script": 0,
+  "voice": 0.053,
+  "presenter": 0,
+  "render": 0,
+  "total": 0.053
+ },
+ "sound": {
+  "cues": 7,
+  "lufs": -14.1,
+  "sfx_under_voice_median_db": 15.5
+ },
+ "check": {
+  "script_words": 55,
+  "heard_ratio": 0.984,
+  "missing": []
+ }
+}

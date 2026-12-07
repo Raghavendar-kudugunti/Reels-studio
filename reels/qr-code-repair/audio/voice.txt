@@ -1,0 +1,21 @@
+[  0.00-  2.02] You can tear off almost a third of a QR code
+[  2.02-  2.84] and it still scans.
+[  3.52-  5.72] Most people think the camera just guesses the missing part.
+[  6.30-  6.90] It doesn't guess.
+[  7.56-  9.36] So how does it know that the answer is spare data
+[  9.36- 10.40] packed in on purpose?
+[ 10.98- 12.28] Think of a phone number you say twice
+[ 12.28- 14.10] so a noisy line can't ruin it.
+[ 14.58- 16.22] A QR code does the same, but smarter.
+[ 16.94- 18.80] It stores your link plus extra check blocks.
+[ 19.28- 21.42] When part is missing, the reader solves for it.
+[ 21.84- 23.14] Like an equation with one unknown.
+[ 23.86- 24.48] There are four levels.
+[ 25.38- 27.44] Low fixes, 7%, medium 15,
+[ 28.16- 29.86] quarter 25, high 30.
+[ 30.46- 32.12] That's why logos can sit right in the middle.
+[ 32.62- 33.30] But here's the catch.
+[ 34.04- 35.34] Each level makes the code denser
+[ 35.34- 36.96] so tiny prints get harder to read.
+[ 37.62- 39.82] Next time a code is scratched, try it anyway.
+[ 40.58- 41.50] Which level would you print?

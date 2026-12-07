@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AI Found Cracks in Internet Encryption</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#000}#frame{width:1080px;height:1920px;overflow:hidden}#frame svg{width:100%;height:100%;display:block}</style></head>
+<body><div id="frame"><svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<script>
+{
+/*DATA*/
+// TREATMENT.md: one stage (the supplied digital-key photo, blurred, drifting), evidence cards morphing over it, one hard cut
+// into the lock (hero). Amber = the weakness/finding only; green = "not a threat"/"unaffected" only. Every cue = a VO word.
+const W = TL.words, B = TL.beats, END = TL.end, FPS = 30;
+const UI = "Inter Tight, Segoe UI, sans-serif", MONO = "JetBrains Mono, Consolas, monospace";
+const C = { ink: "#060B16", ink2: "#0D1628", line: "#1E2B45", blue: "#2F9BFF", amber: "#FFB23E", green: "#3DDC97", white: "#F2F5FA", dim: "#93A0B8" };
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), eo = u => 1 - Math.pow(1 - cl(u), 3), ei = u => Math.pow(cl(u), 3);
+const eio = u => (u = cl(u), u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const spring = (u, z = .75, w = 12) => { if (u <= 0) return 0; const wd = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * u) * (Math.cos(wd * u) + z * w / wd * Math.sin(wd * u)); };
+const f2 = n => (+n).toFixed(2), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nrm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
+const bt = name => B.find(b => b.scene.type === name);
+const at = (name, word, k = 0) => { const b = bt(name), ws = W.slice(b.w0, b.w1 + 1).filter(w => nrm(w.w) === nrm(word)); return (ws[k] || ws[0] || W[b.w0]).s; };
+const T = (x, y, s, o = {}) => `<text x="${f2(x)}" y="${f2(y)}" ${o.a ? `text-anchor="${o.a}"` : ""} font-family="${o.f || UI}" font-weight="${o.w || 800}" font-size="${o.fs || 40}" fill="${o.c || C.white}" ${o.ls ? `letter-spacing="${o.ls}"` : ""} opacity="${f2(o.o ?? 1)}" ${o.x || ""}>${esc(s)}</text>`;
+const R = (x, y, w, h, o = {}) => `<rect x="${f2(x)}" y="${f2(y)}" width="${f2(Math.max(0, w))}" height="${f2(Math.max(0, h))}" rx="${o.rx ?? 0}" fill="${o.fill || "none"}" ${o.st ? `stroke="${o.st}" stroke-width="${o.sw || 2}"` : ""} opacity="${f2(o.o ?? 1)}" ${o.x || ""}/>`;
+const G = (inner, o = {}) => { const ox = o.ox ?? 540, oy = o.oy ?? 960; return `<g transform="translate(${f2((o.tx || 0) + ox)} ${f2((o.ty || 0) + oy)}) rotate(${f2(o.r || 0)}) scale(${f2(o.s ?? 1)}) translate(${f2(-ox)} ${f2(-oy)})" opacity="${f2(o.o ?? 1)}">${inner}</g>`; };
+const MC = document.createElement("canvas").getContext("2d");
+const tw = (s, fs, wt = 800) => { MC.font = `${wt} ${fs}px "Inter Tight"`; return MC.measureText(s).width; };
+const fit = (s, fs, maxW, wt = 800) => { while (fs > 24 && tw(s, fs, wt) > maxW) fs -= 2; return fs; };
+const IMG = n => `../visuals/${n}`;
+const SIZE = { "digital_key.jpg": [1200, 675], "apps_chatgpt_claude.jpg": [800, 600], "openai_statement.jpg": [1600, 900], "prince_post.jpg": [682, 250], "V4_cisa_title.png": [1420, 325], "V4b_cisa_disclosed.png": [1420, 873], "V5b_labs_found.png": [1303, 373] };
+const LB = [[1, 14, 1224, 55], [1, 76, 1261, 117], [1, 139, 1242, 180], [1, 201, 1274, 242], [1, 261, 1128, 302], [1, 324, 575, 356]];  // V5b lines
+// text lines measured on the screenshots (visuals/openai_lines.json, ai-crypto-2027 lines for CISA)
+const OA = [[442, 631, 1135, 647], [441, 660, 1137, 676], [440, 689, 1126, 705], [441, 718, 1134, 734], [441, 748, 496, 763]];
+
+// a cropped image on a card. crop = [x0,y0,x1,y1] in image px; hl = [{ln:[x0,y0,x1,y1], a, b, t0, t1}] in image px
+let tnow = 0;
+function imgCard(name, crop, x, y, w, o = {}) {
+  const [iw, ih] = SIZE[name], [cx0, cy0, cx1, cy1] = crop, s = w / (cx1 - cx0), h = (cy1 - cy0) * s, id = name.replace(/\W/g, "") + Math.round(x + y);
+  let g = `<clipPath id="k${id}"><rect x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="${f2(h)}" rx="${o.rx ?? 22}"/></clipPath>` +
+    R(x - 1, y - 1, w + 2, h + 2, { fill: o.frame || "#1B2740", rx: (o.rx ?? 22) + 1, x: `filter="url(#lift)"` }) +
+    `<g clip-path="url(#k${id})"><image href="${IMG(name)}" x="${f2(x - cx0 * s)}" y="${f2(y - cy0 * s)}" width="${f2(iw * s)}" height="${f2(ih * s)}" preserveAspectRatio="none"/>`;
+  for (const hl of o.hl || []) { const [a0, b0, a1, b1] = hl.ln, lx = a0 + (a1 - a0) * (hl.a ?? 0), rx = a0 + (a1 - a0) * (hl.b ?? 1), u = eio((tnow - hl.t0) / Math.max(.15, hl.t1 - hl.t0));
+    if (u > 0) g += R(x + (lx - cx0) * s - 4, y + (b0 - cy0) * s - 5, (rx - lx) * s * u + 8, (b1 - b0) * s + 10, { fill: C.amber, rx: 3, o: o.light ? .55 : .42, x: `style="mix-blend-mode:${o.light ? "multiply" : "screen"}"` }); }
+  g += `</g>`;
+  if (o.src) g += T(x, y + h + 40, o.src, { f: MONO, w: 500, fs: 23, c: C.dim });
+  return { svg: g, h };
+}
+const chip = (x, y, txt, o = {}) => { const fs = o.fs || 34, w = tw(txt, fs, 700) + 44; return R(x - (o.center ? w / 2 : 0), y, w, fs + 26, { fill: o.fill || "rgba(242,245,250,.10)", rx: (fs + 26) / 2, st: o.st || "rgba(242,245,250,.22)", sw: 2 }) + T(x - (o.center ? w / 2 : 0) + 22, y + fs * .98 + 4, txt, { w: 700, fs, c: o.c || C.white }); };
+const check = (cx, cy, r, u) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${C.green}" opacity="${f2(u)}"/><path d="M${cx - r * .42} ${cy + r * .02} l${r * .3} ${r * .3} l${r * .55} ${-r * .62}" stroke="${C.ink}" stroke-width="${r * .22}" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${f2(r * 1.4)}" stroke-dashoffset="${f2(r * 1.4 * (1 - cl(u * 1.4 - .3)))}"/>`;
+
+// line icons for "banking, messaging, and websites"
+const ICON = {
+  bank: `<path d="M-46 -8 L0 -40 L46 -8 Z M-38 -2 h76 M-30 0 v34 M-10 0 v34 M10 0 v34 M30 0 v34 M-44 40 h88" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`,
+  chat: `<path d="M-44 -30 h88 a10 10 0 0 1 10 10 v40 a10 10 0 0 1 -10 10 h-50 l-22 18 v-18 h-16 a10 10 0 0 1 -10 -10 v-40 a10 10 0 0 1 10 -10 z M-26 -6 h52 M-26 10 h32" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`,
+  web: `<circle r="42" fill="none" stroke="currentColor" stroke-width="7"/><ellipse rx="18" ry="42" fill="none" stroke="currentColor" stroke-width="6"/><path d="M-42 0 h84 M-36 -20 h72 M-36 20 h72" stroke="currentColor" stroke-width="6"/>`,
+};
+// the lock, in the film's line language (hero)
+function lock(cx, cy, s, glow) {
+  return `<g transform="translate(${cx} ${cy}) scale(${f2(s)})">` +
+    `<path d="M-95 -40 v-70 a95 95 0 0 1 190 0 v70" fill="none" stroke="${C.blue}" stroke-width="30" stroke-linecap="round" filter="url(#bloom)" opacity="${f2(.55 + .45 * glow)}"/>` +
+    `<rect x="-150" y="-50" width="300" height="250" rx="34" fill="${C.ink2}" stroke="${C.blue}" stroke-width="10"/>` +
+    `<circle cx="0" cy="55" r="26" fill="${C.blue}"/><rect x="-10" y="62" width="20" height="62" rx="8" fill="${C.blue}"/></g>`;
+}
+// dot-matrix numerals
+const DM = { "0": "01110100011001110101110011000101110", "2": "01110100010000100010001000100011111", "7": "11111000010001000100010000100001000" };
+const dots = (str, x, y, cell, col) => [...str].map((ch, k) => [...(DM[ch] || "")].map((b, i) => `<circle cx="${f2(x + (k * 6 + i % 5) * cell)}" cy="${f2(y + Math.floor(i / 5) * cell)}" r="${f2(cell * .38)}" fill="${b === "1" ? col : "#FFFFFF"}" opacity="${b === "1" ? 1 : .06}"/>`).join("")).join("");
+
+// ---------- backdrop: the supplied key photo, blurred and drifting; sharp under the hook ----------
+function backdrop(t) {
+  const lockAct = t >= bt("lock").t0, hook = 1 - eio((t - 2.6) / 1.4);    // sharp for the hook, then it becomes the stage
+  const s = 1920 / 675 * (1.04 + .04 * cl(t / END)), w = 1200 * s, x = 540 - w * (.47 + .06 * cl(t / END)), y = 0;
+  if (lockAct) return R(0, 0, 1080, 1920, { fill: C.ink }) + R(0, 0, 1080, 1920, { fill: "url(#vig)" });
+  return R(0, 0, 1080, 1920, { fill: C.ink }) +
+    `<g filter="url(#${hook > .5 ? "soft" : "blur"})" opacity="${f2(.55 + .4 * hook)}"><image href="${IMG("digital_key.jpg")}" x="${f2(x)}" y="${f2(y)}" width="${f2(w)}" height="1920" preserveAspectRatio="none"/></g>` +
+    R(0, 0, 1080, 1920, { fill: C.ink, o: .55 - .35 * hook }) + R(0, 0, 1080, 1920, { fill: "url(#vig)" });
+}
+
+// ---------- captions: small lead-in over a big payoff (key words amber) ----------
+const PH = []; { let cur = []; W.forEach((w, i) => { cur.push(i); if (/[.,!?:;]$/.test(w.w) || cur.length >= 5 || (W[i + 1] && W[i + 1].b !== w.b)) { PH.push(cur); cur = []; } }); if (cur.length) PH.push(cur); }
+function captions(t, y) {
+  const k = PH.findIndex((p, j) => t >= W[p[0]].s - .05 && t < (PH[j + 1] ? W[PH[j + 1][0]].s - .05 : END)); if (k < 0) return "";
+  const p = PH[k], ki = p.findIndex(i => W[i].k), split = ki > 0 ? ki : Math.ceil(p.length / 2), lead = p.slice(0, split), pay = p.slice(split);
+  const row = (ids, yy, fs, big) => { const txt = ids.map(i => W[i].w), sp = fs * .26; let size = fs; while (txt.reduce((a, q) => a + tw(q, size), 0) + sp * (txt.length - 1) > 980 && size > 30) size -= 2;
+    const wd = txt.map(q => tw(q, size)); let x = 540 - (wd.reduce((a, c) => a + c, 0) + sp * (txt.length - 1)) / 2, o = "";
+    ids.forEach((i, j) => { const w = W[i]; if (t >= w.s - .03) { const u = eo((t - w.s) / .14);
+      o += T(x, yy + (1 - u) * 10, txt[j], { fs: size, w: big ? 800 : 700, c: big && w.k ? C.amber : big ? C.white : "#C9D2E3", o: .3 + .7 * u, x: `paint-order="stroke" stroke="${C.ink}" stroke-opacity=".75" stroke-width="${big ? 12 : 8}" stroke-linejoin="round"` }); }
+      x += wd[j] + sp; }); return o; };
+  return (lead.length ? row(lead, y - 64, 40, false) : "") + (pay.length ? row(pay, y + 24, 76, true) : "");
+}
+
+const DEFS = `<defs>
+<filter id="blur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="bloom" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="lift" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="24" stdDeviation="26" flood-color="#000" flood-opacity=".6"/></filter>
+<radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+<linearGradient id="scrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.ink}" stop-opacity=".0"/><stop offset=".35" stop-color="${C.ink}" stop-opacity=".82"/><stop offset=".75" stop-color="${C.ink}" stop-opacity=".82"/><stop offset="1" stop-color="${C.ink}" stop-opacity="0"/></linearGradient></defs>`;
+
+function draw(t) {
+  tnow = t;
+  let bi = B.findIndex(b => t >= b.t0 && t < b.t1); if (bi < 0) bi = B.length - 1;
+  const ty = B[bi].scene.type;
+  let o = DEFS + backdrop(t);
+
+  // HOOK (0 - 3.9): finished on frame 0, legible with the sound off
+  if (ty === "hook") {
+    const out = ei((t - (bt("apps").t0 - .35)) / .35);
+    const L1 = "AI FOUND", L2 = "WEAKNESSES IN", L3 = "INTERNET", L4 = "ENCRYPTION";
+    const fs = fit(L2, 128, 960, 900), set = 1 + .03 * (1 - eo(t / .8));
+    let g = R(0, 380, 1080, 720, { fill: "url(#scrim)" }) +
+      T(540, 560, L1, { a: "middle", w: 900, fs, ls: 1 }) + T(540, 560 + fs * 1.02, L2, { a: "middle", w: 900, fs, c: C.amber, ls: 1 }) +
+      T(540, 560 + fs * 2.04, L3, { a: "middle", w: 900, fs, ls: 1 }) + T(540, 560 + fs * 3.06, L4, { a: "middle", w: 900, fs, ls: 1 });
+    o += G(g, { s: set * (1 - .06 * out), oy: 760, o: 1 - out, ty: -40 * out });
+  }
+
+  // APPS (3.9 - 8.2): the supplied icon photo slides in; OpenAI and Anthropic named as they are said
+  if (["apps", "statement"].includes(ty)) {
+    const t0 = bt("apps").t0, u = spring((t - t0) / 1, .8, 11), leave = eio((t - bt("statement").t0) / .5);
+    const c = imgCard("apps_chatgpt_claude.jpg", [60, 150, 760, 520], 90, 520, 900, { rx: 30 });
+    let g = c.svg;
+    const tA = at("apps", "openai"), tB = at("apps", "anthropic"), tU = at("apps", "unreleased");
+    if (t > tA) g += G(chip(150, 1040, "OpenAI"), { s: spring((t - tA) / .5), ox: 260, oy: 1070 });
+    if (t > tB) g += G(chip(440, 1040, "Anthropic"), { s: spring((t - tB) / .5), ox: 560, oy: 1070 });
+    if (t > tU) g += G(chip(150, 1132, "testing unreleased models", { c: C.amber, st: "rgba(255,178,62,.55)", fill: "rgba(255,178,62,.12)" }), { s: spring((t - tU) / .5), ox: 300, oy: 1160 });
+    o += G(g, { ty: (1 - u) * 520 - 360 * leave, s: 1 - .25 * leave, o: cl(u * 3) * (1 - leave), oy: 760 });
+  }
+
+  // STATEMENT (8.2 - 18.1): the supplied OpenAI page; highlight on the spoken claim; term "classical cryptography"
+  const stTypes = ["statement", "everyday", "always", "checks"];
+  if (stTypes.includes(ty)) {
+    const t0 = bt("statement").t0, u = spring((t - t0 - .15) / 1, .82, 10);
+    const hS = at("statement", "separately"), hE = at("statement", "thing"), aT = at("always", "always");
+    const toEveryday = eio((t - bt("everyday").t0) / .6), toAlways = eio((t - at("always", "weaknesses")) / .6), toChecks = eio((t - bt("checks").t0) / .6);
+    // your OpenAI screenshot for the title and date; the same statement's paragraph from anthropic.com (sharp capture) for the highlight
+    const hl = [{ ln: LB[0], a: .27, b: .77, t0: hS - .15, t1: hS + .35 }, { ln: LB[1], a: .265, b: 1, t0: hS + .35, t1: hS + 1.0 }, { ln: LB[2], a: 0, b: .655, t0: hS + 1.0, t1: hE + .1 },
+      { ln: LB[3], a: 0, b: .69, t0: aT - .05, t1: aT + .6 },
+      { ln: LB[4], a: .8, b: 1, t0: at("checks", "immediate") - .05, t1: at("checks", "threat") + .1 }, { ln: LB[5], a: 0, b: .53, t0: at("checks", "threat") + .1, t1: at("checks", "public.") + .2 }];
+    const ct = imgCard("openai_statement.jpg", [350, 150, 1250, 440], 60, 250, 960, { rx: 24, frame: "#000", src: "openai.com · Dec 5, 2026" });
+    const cp = imgCard("V5b_labs_found.png", [0, 0, 1303, 373], 60, 690, 960, { rx: 18, frame: "#FFFFFF", light: true, hl, src: "anthropic.com · the same joint statement" });
+    const small = Math.max(toEveryday * (1 - toAlways), toChecks), zoom = toAlways * (1 - toChecks);
+    o += G(ct.svg, { ty: (1 - u) * 700 - 200 * small, s: 1 - .45 * small, oy: 250, o: cl(u * 3) * (1 - zoom) });
+    const u2 = spring((t - t0 - .45) / 1, .82, 10);
+    o += G(cp.svg, { ty: (1 - u2) * 700 - 330 * small - 120 * zoom, s: (1 - .38 * small) * (1 + .1 * zoom), oy: 690, o: cl(u2 * 3) });
+    if (ty === "statement") { const tc = at("statement", "classical"); if (t > tc) o += G(chip(540, 1150, "classical cryptography", { center: true, fs: 40, c: C.amber, st: "rgba(255,178,62,.6)", fill: "rgba(255,178,62,.14)" }), { s: spring((t - tc) / .5), oy: 1180 }); }
+  }
+
+  // EVERYDAY (14.3 - 18.1): banking, messaging, websites, each on its word
+  if (ty === "everyday") {
+    const items = [["bank", "banking", "banking,"], ["chat", "messaging", "messaging,"], ["web", "websites", "websites."]];
+    items.forEach(([ic, label, word], j) => { const tj = at("everyday", word), u = spring((t - tj + .05) / .6, .62, 13); if (u <= 0) return;
+      const cx = 220 + j * 320, cy = 980;
+      o += G(`<circle cx="${cx}" cy="${cy}" r="104" fill="${C.ink2}" stroke="${C.line}" stroke-width="4"/><g transform="translate(${cx} ${cy - 6})" style="color:${C.white}">${ICON[ic]}</g>` +
+        `<g transform="translate(${cx + 72} ${cy - 70}) scale(.32)" opacity="${f2(eo((t - tj - .25) / .3))}">${lock(0, 0, 1, 0)}</g>` +
+        T(cx, cy + 170, label, { a: "middle", w: 700, fs: 42, c: C.dim }), { s: u, ox: cx, oy: cy }); });
+  }
+
+  // ALWAYS (18.1 - 23.1): "not new hacks" in type, then back to the page on "always existed"
+  if (ty === "always") {
+    const tI = at("always", "important"), tN = at("always", "not"), back = eio((t - at("always", "weaknesses")) / .45);
+    let g = T(540, 820, "IMPORTANT", { a: "middle", f: MONO, w: 700, fs: 40, c: C.dim, ls: 8, o: eo((t - tI) / .3) });
+    if (t > tN) { const u = spring((t - tN) / .6, .7, 12); g += G(T(540, 960, "NOT NEW", { a: "middle", w: 900, fs: 150 }) + T(540, 1110, "HACKS", { a: "middle", w: 900, fs: 150 }), { s: .85 + .15 * u, o: cl(u * 2), oy: 1000 }); }
+    o += G(R(0, 640, 1080, 560, { fill: "url(#scrim)" }) + g, { o: 1 - back });
+  }
+
+  // CHECKS (23.1 - 30.2): the two on-screen cues from the brief, each on its words
+  if (ty === "checks") {
+    const rows = [["Post-quantum standards", "unaffected", at("checks", "post-quantum")], ["Not an immediate threat", "", at("checks", "immediate")]];
+    rows.forEach(([a, b, tj], j) => { const u = spring((t - tj + .05) / .7, .78, 11); if (u <= 0) return; const y = 830 + j * 230;
+      o += G(R(70, y, 940, 190, { fill: "rgba(13,22,40,.86)", rx: 28, st: "rgba(61,220,151,.45)", sw: 3, x: `filter="url(#lift)"` }) + check(170, y + 95, 52, u) +
+        T(260, y + (b ? 82 : 112), a, { fs: 52 }) + (b ? T(260, y + 146, b, { fs: 52, c: C.green }) : ""), { tx: (1 - u) * 300, o: cl(u * 3), ox: 540, oy: y + 95 }); });
+    const tn = at("checks", "nist"); if (t > tn) o += G(chip(540, 1300, "NIST post-quantum standards", { center: true, fs: 32 }), { s: spring((t - tn) / .5), oy: 1330 });
+  }
+
+  // GOV (30.2 - 33.5): reported to the US government (the government's own Dec 2 statement)
+  if (ty === "gov") {
+    const t0 = bt("gov").t0, u = spring((t - t0) / .9, .8, 11), u2 = spring((t - at("gov", "privately")) / .9, .8, 11);
+    const c1 = imgCard("V4_cisa_title.png", [0, 0, 1420, 325], 90, 560, 900, { rx: 18, frame: "#FFFFFF", light: true, src: "cisa.gov · ONCD · NSA · CISA · Dec 2, 2026" });
+    // lines 2-3 of the CISA paragraph: "...American SI companies have disclosed / discoveries that impact the security of some cryptography currently in use."
+    const c2 = imgCard("V4b_cisa_disclosed.png", [0, 160, 1420, 325], 40, 880, 1000, { rx: 18, frame: "#FFFFFF", light: true,
+      hl: [{ ln: [0, 183, 1242, 224], a: .5, b: 1, t0: at("gov", "findings") - .1, t1: at("gov", "u.s.") }, { ln: [2, 262, 1396, 305], a: 0, b: 1, t0: at("gov", "u.s."), t1: at("gov", "government.") + .4 }] });
+    o += G(c1.svg, { ty: (1 - u) * 600, o: cl(u * 3) }) + G(c2.svg, { ty: (1 - u2) * 600, o: cl(u2 * 3) });
+    o += G(chip(540, 1240, "reported privately to the U.S. government", { center: true, fs: 32 }), { o: cl((t - at("gov", "privately")) / .3) });
+  }
+
+  // MIGRATION (33.5 - 39.7): the supplied X post, then 2027 stamps in ("Migration sped up to 2027")
+  if (ty === "migration") {
+    const t0 = bt("migration").t0, u = spring((t - t0) / .9, .8, 11), t27 = at("migration", "2027."), shrink = eio((t - t27 + .1) / .5);
+    const c = imgCard("prince_post.jpg", [0, 0, 682, 250], 20, 520, 1040, { rx: 24, frame: "#000", src: "x.com/eastdakota · Cloudflare CEO" });
+    o += G(c.svg + T(24, 490, "Industry reaction", { w: 700, fs: 32, c: C.dim }), { ty: (1 - u) * 600 - 230 * shrink, s: 1 - .3 * shrink, o: cl(u * 3), oy: 520 });
+    const tS = at("migration", "post-quantum"); if (t > tS && t < t27) o += G(chip(540, 1020, "switch to post-quantum cryptography", { center: true, fs: 34 }), { s: spring((t - tS) / .5), oy: 1050 });
+    if (t > t27 - .05) { const v = (t - t27 + .05) / .22, sh = v < 1.3 ? Math.sin(v * 40) * 9 * (1.3 - v) : 0;
+      o += G(R(170, 780, 740, 330, { fill: "rgba(13,22,40,.92)", rx: 30, st: C.amber, sw: 5 }) + dots("2027", 540 - (23 * 26) / 2, 830, 26, C.amber), { r: -3, s: 1.5 - .5 * eo(v), tx: sh, o: cl(v * 3), oy: 945 });
+      o += G(T(540, 1200, "Migration sped up to 2027", { a: "middle", fs: 58 }), { o: eo((t - t27 - .35) / .4), ty: (1 - eo((t - t27 - .35) / .4)) * 20 }); }
+  }
+
+  // LOCK + STRESS (39.7 - end): the hero. One hard cut; tests fly in and bounce off; they speed up on "stress-test"
+  if (ty === "lock" || ty === "stress") {
+    const t0 = bt("lock").t0, tS = at("stress", "stress-test"), u = spring((t - t0) / .7, .7, 10);
+    // hit times: every 0.5 s from "locks", halving to 0.25 then 0.125 after "stress-test"
+    const hits = []; let h = at("lock", "locks");
+    while (h < END - .5) { hits.push(h); h += h < tS ? .5 : h < tS + 1.5 ? .25 : .125; }
+    const glow = hits.reduce((g, hh) => g + (t >= hh ? Math.exp(-(t - hh) * 6) : 0), 0);
+    let g = `<circle cx="540" cy="900" r="${f2(330 + 30 * cl(glow))}" fill="${C.blue}" opacity="${f2(.06 + .1 * cl(glow))}" filter="url(#blur)"/>` + lock(540, 900, .95 + .05 * u, cl(glow));
+    hits.forEach((hh, k) => { const d = t - hh + .45; if (d < 0 || d > 1.1) return; const ang = (k * 137.5) % 360 * Math.PI / 180, R0 = 620, R1 = 230;
+      const pIn = cl(d / .45), pos = d < .45 ? R0 + (R1 - R0) * ei(pIn) : R1 + 260 * eo((d - .45) / .65), op = d < .45 ? .9 : 1 - cl((d - .45) / .65);
+      const x = 540 + Math.cos(ang) * pos, y = 900 + Math.sin(ang) * pos * .9;
+      g += T(x, y, k % 2 ? "1" : "0", { a: "middle", f: MONO, w: 700, fs: 46, c: C.blue, o: op });
+      if (d > .45 && d < .65) g += `<circle cx="${f2(540 + Math.cos(ang) * R1)}" cy="${f2(900 + Math.sin(ang) * R1 * .9)}" r="${f2(12 + 50 * (d - .45))}" fill="none" stroke="${C.white}" stroke-width="3" opacity="${f2(1 - (d - .45) / .2)}"/>`; });
+    o += G(g, { s: 1 + .04 * eio((t - at("stress", "humans")) / 2), oy: 900 });
+  }
+  return o + captions(t, 1600);
+}
+
+const sv = document.getElementById("sv");
+const imgCache = new Map(); const loadImg = src => { if (!imgCache.has(src)) imgCache.set(src, new Promise(res => { const i = new Image(); i.onload = () => i.decode().then(() => res(i), () => res(i)); i.onerror = () => res(null); i.src = src; })); return imgCache.get(src); };
+async function seek(t) { t = Math.max(0, Math.min(END - 1e-3, t)); sv.innerHTML = draw(t); await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); }
+window.DUR = END; window.FPS = FPS; window.seek = seek;
+window.READY = Promise.all([...['900 128px "Inter Tight"', '800 76px "Inter Tight"', '700 40px "Inter Tight"', '700 46px "JetBrains Mono"', '500 23px "JetBrains Mono"'].map(f => document.fonts.load(f)),
+  ...Object.keys(SIZE).map(n => loadImg(IMG(n)))]).then(() => document.fonts.ready).then(() => seek(0));
+}
+</script></body></html>

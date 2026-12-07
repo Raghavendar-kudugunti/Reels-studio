@@ -1,0 +1,42 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mcp-reel",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "reels/mcp-connectors/page"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "mcp-renders",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8766",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "reels/mcp-connectors/renders"
+      ],
+      "port": 8766
+    },
+    {
+      "name": "gallery",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "serve.py"
+      ],
+      "port": 8767,
+      "url": "http://127.0.0.1:8767"
+    }
+  ]
+}

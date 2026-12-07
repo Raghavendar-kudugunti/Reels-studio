@@ -1,0 +1,48 @@
+{
+ "topic": "Omarchy Linux vs Windows",
+ "mode": "character",
+ "voice": "elevenlabs:XfNU2rGpBa01ckF309OY",
+ "voice_chars": 883,
+ "video": "omarchy-linux/renders/omarchy-linux_v01.mp4",
+ "duration_s": 57.43,
+ "wall_time_s": 1231,
+ "stage_s": {
+  "render": 177
+ },
+ "note": "stage timings lost: the run-log step failed ($5 in a comment), rebuilt from the job log",
+ "cost_usd": {
+  "script": 0,
+  "voice": 0.147,
+  "presenter": 0,
+  "render": 0,
+  "total": 0.147
+ },
+ "script_backend": "claude-cli (subscription; API-equivalent $0.111)",
+ "align": {
+  "words": 157,
+  "matched": 148,
+  "end": 57.44,
+  "wpm": 167
+ },
+ "presenter": {
+  "segments": 4,
+  "seconds": 22.78,
+  "frames": 573
+ },
+ "sound": {
+  "cues": 26,
+  "lufs": -14.1,
+  "sfx_under_voice_median_db": 18.8,
+  "sfx_under_voice_min_db": 9.0
+ },
+ "check": {
+  "script_words": 157,
+  "heard_ratio": 0.973,
+  "missing": [
+   "chy",
+   "chy",
+   "chy",
+   "chy"
+  ]
+ }
+}

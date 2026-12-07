@@ -1,0 +1,14 @@
+[  0.00-  4.30] Amazon just released Ergo, an agentic reasoning model built for real-world work.
+[  5.26- 10.92] It has one, one trillion parameters, but only 55 billion are active per token.
+[ 12.10- 15.74] The hugging face card also lists a 1M token context window.
+[ 16.72- 19.34] The weights are free to download, and commercial use is allowed.
+[ 20.22- 26.30] Amazon says Ergo performs strongly on common agentic benchmarks, such as DeepSWE.
+[ 27.08- 38.18] On DeepSWE, it scores 74 to 2%, but Kimmy K3, one pro scores 77, 9, so Ergo ranks second among open models.
+[ 38.70- 41.92] Ergo does best on Amazon's own test, 65.
+[ 42.98- 47.48] 4% on FMR Bench AISWE, an internal benchmark.
+[ 48.36- 53.68] On Bedrock, input costs $1 per million tokens and output costs 3.
+[ 53.68- 58.86] It always reasons, so simple tasks burn extra output tokens.
+[ 59.96- 63.34] It is text only, so it cannot read images, screenshots, or diagrams.
+[ 64.54- 66.74] Use it for coding agents and self-hosting.
+[ 67.44- 69.46] Skip it if you need images or top accuracy.
+[ 70.44- 73.98] Would you self-host a trillion parameter model, or just pay for an API?

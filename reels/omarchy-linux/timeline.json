@@ -1,0 +1,1351 @@
+{
+"end": 57.44,
+"fps": 30,
+"title": "Omarchy Linux vs Windows",
+"mode": "character",
+"words": [
+{
+"w": "Your",
+"s": 0.0,
+"e": 0.16,
+"b": 0,
+"k": false
+},
+{
+"w": "Windows",
+"s": 0.16,
+"e": 0.44,
+"b": 0,
+"k": false
+},
+{
+"w": "Start",
+"s": 0.44,
+"e": 0.74,
+"b": 0,
+"k": false
+},
+{
+"w": "menu",
+"s": 0.74,
+"e": 1.04,
+"b": 0,
+"k": false
+},
+{
+"w": "shows",
+"s": 1.04,
+"e": 1.42,
+"b": 0,
+"k": false
+},
+{
+"w": "ads.",
+"s": 1.42,
+"e": 1.74,
+"b": 0,
+"k": true
+},
+{
+"w": "You",
+"s": 2.24,
+"e": 2.28,
+"b": 0,
+"k": false
+},
+{
+"w": "never",
+"s": 2.28,
+"e": 2.44,
+"b": 0,
+"k": false
+},
+{
+"w": "asked",
+"s": 2.44,
+"e": 2.88,
+"b": 0,
+"k": false
+},
+{
+"w": "for",
+"s": 2.88,
+"e": 3.08,
+"b": 0,
+"k": false
+},
+{
+"w": "that.",
+"s": 3.08,
+"e": 3.3,
+"b": 0,
+"k": false
+},
+{
+"w": "Yet",
+"s": 3.72,
+"e": 4.02,
+"b": 0,
+"k": false
+},
+{
+"w": "it's",
+"s": 4.02,
+"e": 4.26,
+"b": 0,
+"k": false
+},
+{
+"w": "your",
+"s": 4.26,
+"e": 4.34,
+"b": 0,
+"k": false
+},
+{
+"w": "computer.",
+"s": 4.34,
+"e": 4.68,
+"b": 0,
+"k": false
+},
+{
+"w": "Most",
+"s": 5.5,
+"e": 5.66,
+"b": 1,
+"k": false
+},
+{
+"w": "people",
+"s": 5.66,
+"e": 5.92,
+"b": 1,
+"k": false
+},
+{
+"w": "think",
+"s": 5.92,
+"e": 6.24,
+"b": 1,
+"k": false
+},
+{
+"w": "a",
+"s": 6.24,
+"e": 6.38,
+"b": 1,
+"k": false
+},
+{
+"w": "computer",
+"s": 6.38,
+"e": 6.72,
+"b": 1,
+"k": false
+},
+{
+"w": "has",
+"s": 6.72,
+"e": 6.96,
+"b": 1,
+"k": false
+},
+{
+"w": "to",
+"s": 6.96,
+"e": 7.1,
+"b": 1,
+"k": false
+},
+{
+"w": "feel",
+"s": 7.1,
+"e": 7.28,
+"b": 1,
+"k": false
+},
+{
+"w": "cluttered.",
+"s": 7.28,
+"e": 7.72,
+"b": 1,
+"k": true
+},
+{
+"w": "It",
+"s": 8.28,
+"e": 8.4,
+"b": 1,
+"k": false
+},
+{
+"w": "doesn't",
+"s": 8.4,
+"e": 8.68,
+"b": 1,
+"k": false
+},
+{
+"w": "have",
+"s": 8.68,
+"e": 8.88,
+"b": 1,
+"k": false
+},
+{
+"w": "to.",
+"s": 8.88,
+"e": 9.1,
+"b": 1,
+"k": false
+},
+{
+"w": "So",
+"s": 9.54,
+"e": 9.64,
+"b": 2,
+"k": false
+},
+{
+"w": "what",
+"s": 9.64,
+"e": 9.9,
+"b": 2,
+"k": false
+},
+{
+"w": "does",
+"s": 9.9,
+"e": 10.08,
+"b": 2,
+"k": false
+},
+{
+"w": "a",
+"s": 10.08,
+"e": 10.22,
+"b": 2,
+"k": false
+},
+{
+"w": "clean,",
+"s": 10.22,
+"e": 10.48,
+"b": 2,
+"k": false
+},
+{
+"w": "fast",
+"s": 10.48,
+"e": 10.96,
+"b": 2,
+"k": false
+},
+{
+"w": "desktop",
+"s": 10.96,
+"e": 11.56,
+"b": 2,
+"k": false
+},
+{
+"w": "like",
+"s": 11.56,
+"e": 11.86,
+"b": 2,
+"k": false
+},
+{
+"w": "Omarchy",
+"s": 12.16,
+"e": 12.4,
+"b": 2,
+"k": true
+},
+{
+"w": "look",
+"s": 12.46,
+"e": 12.66,
+"b": 2,
+"k": false
+},
+{
+"w": "like?",
+"s": 12.66,
+"e": 12.96,
+"b": 2,
+"k": false
+},
+{
+"w": "Omarchy",
+"s": 13.82,
+"e": 14.508,
+"b": 3,
+"k": false
+},
+{
+"w": "is",
+"s": 14.68,
+"e": 14.8,
+"b": 3,
+"k": false
+},
+{
+"w": "a",
+"s": 14.8,
+"e": 14.9,
+"b": 3,
+"k": false
+},
+{
+"w": "Linux",
+"s": 14.9,
+"e": 15.06,
+"b": 3,
+"k": false
+},
+{
+"w": "setup",
+"s": 15.06,
+"e": 15.5,
+"b": 3,
+"k": false
+},
+{
+"w": "from",
+"s": 15.5,
+"e": 15.82,
+"b": 3,
+"k": false
+},
+{
+"w": "David",
+"s": 15.82,
+"e": 16.1,
+"b": 3,
+"k": false
+},
+{
+"w": "Heinemeier",
+"s": 16.567,
+"e": 16.94,
+"b": 3,
+"k": false
+},
+{
+"w": "Hansson,",
+"s": 17.033,
+"e": 17.407,
+"b": 3,
+"k": false
+},
+{
+"w": "built",
+"s": 17.5,
+"e": 17.64,
+"b": 3,
+"k": false
+},
+{
+"w": "on",
+"s": 17.64,
+"e": 17.82,
+"b": 3,
+"k": false
+},
+{
+"w": "Arch",
+"s": 17.82,
+"e": 18.04,
+"b": 3,
+"k": true
+},
+{
+"w": "and",
+"s": 18.493,
+"e": 18.856,
+"b": 3,
+"k": false
+},
+{
+"w": "Hyprland.",
+"s": 18.947,
+"e": 19.309,
+"b": 3,
+"k": true
+},
+{
+"w": "Think",
+"s": 19.4,
+"e": 19.42,
+"b": 4,
+"k": false
+},
+{
+"w": "of",
+"s": 19.42,
+"e": 19.58,
+"b": 4,
+"k": false
+},
+{
+"w": "a",
+"s": 19.58,
+"e": 19.68,
+"b": 4,
+"k": false
+},
+{
+"w": "messy",
+"s": 19.68,
+"e": 19.86,
+"b": 4,
+"k": false
+},
+{
+"w": "desk",
+"s": 19.86,
+"e": 20.26,
+"b": 4,
+"k": false
+},
+{
+"w": "versus",
+"s": 20.26,
+"e": 20.72,
+"b": 4,
+"k": false
+},
+{
+"w": "a",
+"s": 20.72,
+"e": 21.02,
+"b": 4,
+"k": false
+},
+{
+"w": "desk",
+"s": 21.02,
+"e": 21.2,
+"b": 4,
+"k": false
+},
+{
+"w": "where",
+"s": 21.2,
+"e": 21.44,
+"b": 4,
+"k": false
+},
+{
+"w": "every",
+"s": 21.44,
+"e": 21.68,
+"b": 4,
+"k": false
+},
+{
+"w": "tool",
+"s": 21.68,
+"e": 22.04,
+"b": 4,
+"k": false
+},
+{
+"w": "has",
+"s": 22.04,
+"e": 22.28,
+"b": 4,
+"k": false
+},
+{
+"w": "a",
+"s": 22.28,
+"e": 22.42,
+"b": 4,
+"k": false
+},
+{
+"w": "slot.",
+"s": 22.42,
+"e": 22.68,
+"b": 4,
+"k": true
+},
+{
+"w": "Windows",
+"s": 23.58,
+"e": 23.9,
+"b": 5,
+"k": false
+},
+{
+"w": "pile",
+"s": 23.9,
+"e": 24.34,
+"b": 5,
+"k": false
+},
+{
+"w": "up",
+"s": 24.34,
+"e": 24.66,
+"b": 5,
+"k": false
+},
+{
+"w": "on",
+"s": 24.66,
+"e": 24.88,
+"b": 5,
+"k": false
+},
+{
+"w": "Windows.",
+"s": 24.88,
+"e": 25.08,
+"b": 5,
+"k": false
+},
+{
+"w": "On",
+"s": 25.92,
+"e": 26.48,
+"b": 5,
+"k": false
+},
+{
+"w": "Omarchy,",
+"s": 26.91,
+"e": 27.254,
+"b": 5,
+"k": false
+},
+{
+"w": "they",
+"s": 27.34,
+"e": 27.54,
+"b": 5,
+"k": false
+},
+{
+"w": "tile",
+"s": 27.54,
+"e": 27.74,
+"b": 5,
+"k": false
+},
+{
+"w": "themselves,",
+"s": 27.74,
+"e": 28.12,
+"b": 5,
+"k": false
+},
+{
+"w": "side",
+"s": 28.12,
+"e": 28.8,
+"b": 5,
+"k": false
+},
+{
+"w": "by",
+"s": 28.8,
+"e": 29.04,
+"b": 5,
+"k": false
+},
+{
+"w": "side,",
+"s": 29.04,
+"e": 29.42,
+"b": 5,
+"k": false
+},
+{
+"w": "so",
+"s": 29.42,
+"e": 29.7,
+"b": 5,
+"k": false
+},
+{
+"w": "nothing",
+"s": 29.7,
+"e": 30.04,
+"b": 5,
+"k": false
+},
+{
+"w": "hides.",
+"s": 30.04,
+"e": 30.42,
+"b": 5,
+"k": false
+},
+{
+"w": "You",
+"s": 31.26,
+"e": 31.38,
+"b": 6,
+"k": false
+},
+{
+"w": "press",
+"s": 31.38,
+"e": 31.56,
+"b": 6,
+"k": false
+},
+{
+"w": "a",
+"s": 31.56,
+"e": 31.72,
+"b": 6,
+"k": false
+},
+{
+"w": "key",
+"s": 31.72,
+"e": 31.9,
+"b": 6,
+"k": false
+},
+{
+"w": "to",
+"s": 31.9,
+"e": 32.1,
+"b": 6,
+"k": false
+},
+{
+"w": "open",
+"s": 32.1,
+"e": 32.36,
+"b": 6,
+"k": false
+},
+{
+"w": "an",
+"s": 32.36,
+"e": 32.46,
+"b": 6,
+"k": false
+},
+{
+"w": "app,",
+"s": 32.46,
+"e": 32.68,
+"b": 6,
+"k": false
+},
+{
+"w": "and",
+"s": 32.68,
+"e": 33.18,
+"b": 6,
+"k": false
+},
+{
+"w": "a",
+"s": 33.18,
+"e": 33.28,
+"b": 6,
+"k": false
+},
+{
+"w": "key",
+"s": 33.28,
+"e": 33.48,
+"b": 6,
+"k": false
+},
+{
+"w": "to",
+"s": 33.48,
+"e": 33.66,
+"b": 6,
+"k": false
+},
+{
+"w": "switch",
+"s": 33.66,
+"e": 33.9,
+"b": 6,
+"k": false
+},
+{
+"w": "themes.",
+"s": 33.9,
+"e": 34.24,
+"b": 6,
+"k": true
+},
+{
+"w": "Terminal,",
+"s": 34.84,
+"e": 35.18,
+"b": 6,
+"k": false
+},
+{
+"w": "bar",
+"s": 35.18,
+"e": 35.56,
+"b": 6,
+"k": false
+},
+{
+"w": "and",
+"s": 35.56,
+"e": 35.8,
+"b": 6,
+"k": false
+},
+{
+"w": "apps",
+"s": 35.8,
+"e": 36.04,
+"b": 6,
+"k": false
+},
+{
+"w": "all",
+"s": 36.04,
+"e": 36.34,
+"b": 6,
+"k": false
+},
+{
+"w": "change",
+"s": 36.34,
+"e": 36.6,
+"b": 6,
+"k": false
+},
+{
+"w": "together.",
+"s": 36.6,
+"e": 37.04,
+"b": 6,
+"k": false
+},
+{
+"w": "Updates",
+"s": 37.62,
+"e": 37.92,
+"b": 7,
+"k": false
+},
+{
+"w": "roll",
+"s": 37.92,
+"e": 38.26,
+"b": 7,
+"k": false
+},
+{
+"w": "in",
+"s": 38.26,
+"e": 38.48,
+"b": 7,
+"k": false
+},
+{
+"w": "continuously,",
+"s": 38.48,
+"e": 38.88,
+"b": 7,
+"k": true
+},
+{
+"w": "so",
+"s": 39.59,
+"e": 39.86,
+"b": 7,
+"k": false
+},
+{
+"w": "your",
+"s": 39.86,
+"e": 40.02,
+"b": 7,
+"k": false
+},
+{
+"w": "system",
+"s": 40.02,
+"e": 40.36,
+"b": 7,
+"k": false
+},
+{
+"w": "stays",
+"s": 40.36,
+"e": 40.68,
+"b": 7,
+"k": false
+},
+{
+"w": "current,",
+"s": 40.68,
+"e": 40.96,
+"b": 7,
+"k": false
+},
+{
+"w": "and",
+"s": 40.96,
+"e": 41.56,
+"b": 7,
+"k": false
+},
+{
+"w": "every",
+"s": 41.56,
+"e": 41.88,
+"b": 7,
+"k": false
+},
+{
+"w": "setting",
+"s": 41.88,
+"e": 42.22,
+"b": 7,
+"k": false
+},
+{
+"w": "stays",
+"s": 42.22,
+"e": 42.7,
+"b": 7,
+"k": false
+},
+{
+"w": "yours",
+"s": 42.7,
+"e": 42.96,
+"b": 7,
+"k": true
+},
+{
+"w": "to",
+"s": 42.96,
+"e": 43.3,
+"b": 7,
+"k": false
+},
+{
+"w": "change.",
+"s": 43.3,
+"e": 43.54,
+"b": 7,
+"k": false
+},
+{
+"w": "But",
+"s": 44.26,
+"e": 44.3,
+"b": 8,
+"k": false
+},
+{
+"w": "here's",
+"s": 44.3,
+"e": 44.64,
+"b": 8,
+"k": false
+},
+{
+"w": "the",
+"s": 44.64,
+"e": 44.76,
+"b": 8,
+"k": false
+},
+{
+"w": "catch.",
+"s": 44.76,
+"e": 44.94,
+"b": 8,
+"k": true
+},
+{
+"w": "Omarchy",
+"s": 45.61,
+"e": 46.146,
+"b": 8,
+"k": false
+},
+{
+"w": "is",
+"s": 46.28,
+"e": 46.42,
+"b": 8,
+"k": false
+},
+{
+"w": "opinionated,",
+"s": 46.42,
+"e": 47.08,
+"b": 8,
+"k": true
+},
+{
+"w": "and",
+"s": 47.08,
+"e": 47.4,
+"b": 8,
+"k": false
+},
+{
+"w": "some",
+"s": 47.4,
+"e": 47.62,
+"b": 8,
+"k": false
+},
+{
+"w": "Windows-only",
+"s": 47.92,
+"e": 48.16,
+"b": 8,
+"k": false
+},
+{
+"w": "apps",
+"s": 48.22,
+"e": 48.44,
+"b": 8,
+"k": false
+},
+{
+"w": "and",
+"s": 48.44,
+"e": 48.64,
+"b": 8,
+"k": false
+},
+{
+"w": "games",
+"s": 48.64,
+"e": 48.82,
+"b": 8,
+"k": false
+},
+{
+"w": "won't",
+"s": 48.82,
+"e": 49.22,
+"b": 8,
+"k": false
+},
+{
+"w": "run.",
+"s": 49.22,
+"e": 49.42,
+"b": 8,
+"k": false
+},
+{
+"w": "Try",
+"s": 49.76,
+"e": 49.96,
+"b": 9,
+"k": false
+},
+{
+"w": "it",
+"s": 49.96,
+"e": 50.12,
+"b": 9,
+"k": false
+},
+{
+"w": "on",
+"s": 50.12,
+"e": 50.22,
+"b": 9,
+"k": false
+},
+{
+"w": "a",
+"s": 50.22,
+"e": 50.32,
+"b": 9,
+"k": false
+},
+{
+"w": "spare",
+"s": 50.32,
+"e": 50.5,
+"b": 9,
+"k": false
+},
+{
+"w": "machine,",
+"s": 50.5,
+"e": 50.86,
+"b": 9,
+"k": false
+},
+{
+"w": "or",
+"s": 50.86,
+"e": 51.12,
+"b": 9,
+"k": false
+},
+{
+"w": "a",
+"s": 51.12,
+"e": 51.24,
+"b": 9,
+"k": false
+},
+{
+"w": "second",
+"s": 51.24,
+"e": 51.48,
+"b": 9,
+"k": false
+},
+{
+"w": "drive,",
+"s": 51.48,
+"e": 51.76,
+"b": 9,
+"k": false
+},
+{
+"w": "before",
+"s": 51.76,
+"e": 52.12,
+"b": 9,
+"k": false
+},
+{
+"w": "you",
+"s": 52.12,
+"e": 52.38,
+"b": 9,
+"k": false
+},
+{
+"w": "commit.",
+"s": 52.38,
+"e": 52.58,
+"b": 9,
+"k": false
+},
+{
+"w": "Would",
+"s": 53.34,
+"e": 53.46,
+"b": 10,
+"k": false
+},
+{
+"w": "you",
+"s": 53.46,
+"e": 53.6,
+"b": 10,
+"k": false
+},
+{
+"w": "switch",
+"s": 53.6,
+"e": 53.84,
+"b": 10,
+"k": true
+},
+{
+"w": "from",
+"s": 53.84,
+"e": 54.14,
+"b": 10,
+"k": false
+},
+{
+"w": "Windows",
+"s": 54.14,
+"e": 54.38,
+"b": 10,
+"k": false
+},
+{
+"w": "to",
+"s": 54.38,
+"e": 54.98,
+"b": 10,
+"k": false
+},
+{
+"w": "something",
+"s": 54.98,
+"e": 55.3,
+"b": 10,
+"k": false
+},
+{
+"w": "this",
+"s": 55.3,
+"e": 55.64,
+"b": 10,
+"k": false
+},
+{
+"w": "opinionated?",
+"s": 55.64,
+"e": 56.54,
+"b": 10,
+"k": true
+}
+],
+"beats": [
+{
+"t0": 0.0,
+"host": "split",
+"scene": {
+"type": "hook",
+"kicker": "START MENU",
+"lines": [
+"Ads in your Start menu",
+"You never asked",
+"Your computer"
+],
+"accent": "Ads"
+},
+"w0": 0,
+"w1": 14,
+"t1": 5.44,
+"on": [
+0.25,
+1.693,
+3.137
+]
+},
+{
+"t0": 5.44,
+"host": "none",
+"scene": {
+"type": "myth",
+"wrong": "Computers are just cluttered",
+"right": "A desktop can stay clean"
+},
+"w0": 15,
+"w1": 27,
+"t1": 9.48,
+"on": []
+},
+{
+"t0": 9.48,
+"host": "none",
+"scene": {
+"type": "keyword",
+"term": "Omarchy",
+"def": "Opinionated Linux setup by DHH"
+},
+"w0": 28,
+"w1": 38,
+"t1": 13.76,
+"on": []
+},
+{
+"t0": 13.76,
+"host": "none",
+"scene": {
+"type": "list",
+"title": "What it is",
+"items": [
+{
+"text": "A Linux setup",
+"on": "Linux"
+},
+{
+"text": "Arch underneath",
+"on": "Arch"
+},
+{
+"text": "Hyprland tiling",
+"on": "Hyprland"
+}
+]
+},
+"w0": 39,
+"w1": 52,
+"t1": 19.34,
+"on": [
+14.9,
+17.82,
+18.947
+]
+},
+{
+"t0": 19.34,
+"host": "none",
+"scene": {
+"type": "analogy",
+"object": "🗄️",
+"label": "A desk with slots",
+"becomes": "🖥️",
+"becomes_label": "Tiled windows"
+},
+"w0": 53,
+"w1": 66,
+"t1": 23.52,
+"on": []
+},
+{
+"t0": 23.52,
+"host": "full",
+"scene": {
+"type": "compare",
+"left": {
+"label": "Windows",
+"points": [
+"Windows overlap",
+"Hunt for apps"
+]
+},
+"right": {
+"label": "Omarchy",
+"points": [
+"Windows tile",
+"Fits the screen"
+]
+},
+"winner": "right"
+},
+"w0": 67,
+"w1": 82,
+"t1": 31.2,
+"on": []
+},
+{
+"t0": 31.2,
+"host": "none",
+"scene": {
+"type": "flow",
+"title": "One shortcut",
+"steps": [
+{
+"text": "Press a key",
+"on": "press"
+},
+{
+"text": "Open an app",
+"on": "open"
+},
+{
+"text": "Switch theme",
+"on": "themes"
+},
+{
+"text": "All change",
+"on": "change"
+}
+]
+},
+"w0": 83,
+"w1": 103,
+"t1": 37.56,
+"on": [
+31.45,
+32.1,
+33.9,
+36.34
+]
+},
+{
+"t0": 37.56,
+"host": "none",
+"scene": {
+"type": "code",
+"title": "terminal",
+"lines": [
+"$ sudo pacman -Syu",
+"Synchronizing packages...",
+"Nothing left to update."
+]
+},
+"w0": 104,
+"w1": 119,
+"t1": 44.2,
+"on": [
+37.81,
+39.687,
+41.563
+]
+},
+{
+"t0": 44.2,
+"host": "full",
+"scene": {
+"type": "icons",
+"title": "Check before you switch",
+"items": [
+{
+"glyph": "🎯",
+"label": "Opinionated",
+"on": "opinionated"
+},
+{
+"glyph": "🧩",
+"label": "Some apps",
+"on": "apps"
+},
+{
+"glyph": "🎮",
+"label": "Some games",
+"on": "games"
+}
+]
+},
+"w0": 120,
+"w1": 134,
+"t1": 49.7,
+"on": [
+46.42,
+48.22,
+48.64
+]
+},
+{
+"t0": 49.7,
+"host": "none",
+"scene": {
+"type": "chat",
+"prompt": "Should I replace Windows with Omarchy today?",
+"reply": "Try it on a spare machine first."
+},
+"w0": 135,
+"w1": 147,
+"t1": 53.28,
+"on": []
+},
+{
+"t0": 53.28,
+"host": "full",
+"scene": {
+"type": "cta",
+"question": "Would you switch from Windows?",
+"options": [
+"Yes",
+"Maybe",
+"Never"
+]
+},
+"w0": 148,
+"w1": 156,
+"t1": 57.44,
+"on": [
+53.53,
+54.5,
+55.47
+]
+}
+]
+}

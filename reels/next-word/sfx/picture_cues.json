@@ -1,0 +1,190 @@
+{
+ "fps": 30,
+ "events": [
+  {
+   "t": 2.04,
+   "kind": "pop",
+   "id": "S02 pop_1"
+  },
+  {
+   "t": 4.11,
+   "kind": "stamp",
+   "id": "S03 stamp_1"
+  },
+  {
+   "t": 8.97,
+   "kind": "tick",
+   "id": "S06 tick_1"
+  },
+  {
+   "t": 9.71,
+   "kind": "typing",
+   "id": "S07 typing"
+  },
+  {
+   "t": 11.95,
+   "kind": "whoosh",
+   "id": "S08 whoosh_1"
+  },
+  {
+   "t": 12.59,
+   "kind": "typing",
+   "id": "S09 typing"
+  },
+  {
+   "t": 14.62,
+   "kind": "pop",
+   "id": "S10 pop_1"
+  },
+  {
+   "t": 15.63,
+   "kind": "pop",
+   "id": "S10 pop_2"
+  },
+  {
+   "t": 16.09,
+   "kind": "pop",
+   "id": "S10 pop_3"
+  },
+  {
+   "t": 18.97,
+   "kind": "whoosh",
+   "id": "S11 whoosh_2"
+  },
+  {
+   "t": 21.33,
+   "kind": "roll",
+   "id": "S13 roll"
+  },
+  {
+   "t": 25.43,
+   "kind": "pop",
+   "id": "S14 pop_1"
+  },
+  {
+   "t": 27.22,
+   "kind": "pop",
+   "id": "S15 pop_2"
+  },
+  {
+   "t": 28.9,
+   "kind": "drop",
+   "id": "S16 drop"
+  },
+  {
+   "t": 31.18,
+   "kind": "spin",
+   "id": "S17 spin"
+  },
+  {
+   "t": 32.56,
+   "kind": "tick",
+   "id": "S18 tick_2"
+  },
+  {
+   "t": 33.3,
+   "kind": "click",
+   "id": "S19 click"
+  },
+  {
+   "t": 34.1,
+   "kind": "whoosh",
+   "id": "S19 whoosh_1"
+  },
+  {
+   "t": 35.38,
+   "kind": "tick",
+   "id": "S21 tick_3"
+  },
+  {
+   "t": 35.94,
+   "kind": "tick",
+   "id": "S21 tick_1"
+  },
+  {
+   "t": 37.2,
+   "kind": "roll",
+   "id": "S22 roll"
+  },
+  {
+   "t": 38.4,
+   "kind": "pop",
+   "id": "S22 pop_3"
+  },
+  {
+   "t": 40.7,
+   "kind": "whoosh",
+   "id": "S23 whoosh_2"
+  },
+  {
+   "t": 42.31,
+   "kind": "ratchet",
+   "id": "S24 ratchet_1"
+  },
+  {
+   "t": 45.04,
+   "kind": "ratchet",
+   "id": "S25 ratchet_1"
+  },
+  {
+   "t": 47.26,
+   "kind": "pop",
+   "id": "S26 pop_1"
+  },
+  {
+   "t": 48.52,
+   "kind": "pop",
+   "id": "S26 pop_2"
+  },
+  {
+   "t": 49.18,
+   "kind": "pop",
+   "id": "S26 pop_3"
+  },
+  {
+   "t": 50.63,
+   "kind": "stop_hit",
+   "id": "S27 stop_hit"
+  },
+  {
+   "t": 52.15,
+   "kind": "pop",
+   "id": "S28 pop_1"
+  },
+  {
+   "t": 54.3,
+   "kind": "whoosh",
+   "id": "S29 whoosh_1"
+  },
+  {
+   "t": 55.32,
+   "kind": "glitch",
+   "id": "S29 glitch"
+  },
+  {
+   "t": 56.08,
+   "kind": "typing",
+   "id": "S30 typing"
+  },
+  {
+   "t": 58.18,
+   "kind": "stamp",
+   "id": "S30 stamp_2"
+  },
+  {
+   "t": 59.2,
+   "kind": "whoosh",
+   "id": "S31 whoosh_2"
+  },
+  {
+   "t": 63.6,
+   "kind": "riser",
+   "id": "S33 riser"
+  },
+  {
+   "t": 63.66,
+   "kind": "end_hit",
+   "id": "S33 end_hit"
+  }
+ ]
+}

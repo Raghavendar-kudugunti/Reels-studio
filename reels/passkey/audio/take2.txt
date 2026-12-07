@@ -1,0 +1,28 @@
+[  0.00-  3.36] Every site you log into keeps a scrambled copy of your password.
+[  4.12-  6.62] One breach, and hackers start unscrambling.
+[  7.16- 10.06] Passkeys fix that, and your phone already has them.
+[ 10.66- 13.44] When you make a passkey, your phone builds two keys,
+[ 13.96- 16.06] a private key that never leaves your devices,
+[ 16.70- 18.46] and a public key it hands to the website.
+[ 19.24- 21.20] The site only stores the public key,
+[ 21.50- 24.70] so if hackers break in, they steal a lock, not a key.
+[ 25.48- 28.14] Say you log in. The site sends your phone a challenge,
+[ 28.70- 30.34] a random number used once.
+[ 31.08- 32.96] Your phone asks for your face or fingerprint.
+[ 33.70- 35.32] Your face never leaves the phone.
+[ 35.98- 38.00] Then the private key signs the challenge
+[ 38.00- 39.84] and sends back only the signature.
+[ 40.56- 42.22] The site checks it with the public key.
+[ 42.66- 43.80] Match! You're in!
+[ 44.26- 45.70] No secret cross the internet.
+[ 46.38- 48.00] But the bigger win is phishing.
+[ 48.58- 51.14] Every passkey is tied to one website's address.
+[ 51.86- 54.32] A fake site with a lookalike name asks for it.
+[ 54.70- 56.26] Your phone has nothing to give.
+[ 56.26- 58.40] No key exists for that address.
+[ 59.26- 61.22] A password works anywhere you type it.
+[ 61.64- 63.74] A passkey only works where it was made.
+[ 64.32- 65.84] Passwords aren't going away tomorrow.
+[ 66.48- 69.26] But wherever you see, use a passkey, take it.
+[ 69.72- 72.48] And if someone you know still uses one password everywhere,
+[ 73.10- 73.62] send them this.

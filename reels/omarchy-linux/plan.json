@@ -1,0 +1,214 @@
+{
+ "title": "Omarchy Linux vs Windows",
+ "slug": "omarchy-linux",
+ "voice_note": "Confident, slightly rebellious and conspiratorial. Honest about the catch, not hype.",
+ "beats": [
+  {
+   "say": "Your Windows Start menu shows ads. You never asked for that. Yet it's your computer.",
+   "keys": [
+    "ads"
+   ],
+   "host": "split",
+   "scene": {
+    "type": "hook",
+    "kicker": "START MENU",
+    "lines": [
+     "Ads in your Start menu",
+     "You never asked",
+     "Your computer"
+    ],
+    "accent": "Ads"
+   }
+  },
+  {
+   "say": "Most people think a computer has to feel cluttered. It doesn't have to.",
+   "keys": [
+    "cluttered"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "myth",
+    "wrong": "Computers are just cluttered",
+    "right": "A desktop can stay clean"
+   }
+  },
+  {
+   "say": "So what does a clean, fast desktop like Omarchy look like?",
+   "keys": [
+    "Omarchy"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "keyword",
+    "term": "Omarchy",
+    "def": "Opinionated Linux setup by DHH"
+   }
+  },
+  {
+   "say": "Omarchy is a Linux setup from David Heinemeier Hansson, built on Arch and Hyprland.",
+   "keys": [
+    "Arch",
+    "Hyprland"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "list",
+    "title": "What it is",
+    "items": [
+     {
+      "text": "A Linux setup",
+      "on": "Linux"
+     },
+     {
+      "text": "Arch underneath",
+      "on": "Arch"
+     },
+     {
+      "text": "Hyprland tiling",
+      "on": "Hyprland"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Think of a messy desk versus a desk where every tool has a slot.",
+   "keys": [
+    "slot"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "analogy",
+    "object": "🗄️",
+    "label": "A desk with slots",
+    "becomes": "🖥️",
+    "becomes_label": "Tiled windows"
+   }
+  },
+  {
+   "say": "Windows pile up on Windows. On Omarchy, they tile themselves, side by side, so nothing hides.",
+   "keys": [],
+   "host": "full",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "label": "Windows",
+     "points": [
+      "Windows overlap",
+      "Hunt for apps"
+     ]
+    },
+    "right": {
+     "label": "Omarchy",
+     "points": [
+      "Windows tile",
+      "Fits the screen"
+     ]
+    },
+    "winner": "right"
+   }
+  },
+  {
+   "say": "You press a key to open an app, and a key to switch themes. Terminal, bar and apps all change together.",
+   "keys": [
+    "themes"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "flow",
+    "title": "One shortcut",
+    "steps": [
+     {
+      "text": "Press a key",
+      "on": "press"
+     },
+     {
+      "text": "Open an app",
+      "on": "open"
+     },
+     {
+      "text": "Switch theme",
+      "on": "themes"
+     },
+     {
+      "text": "All change",
+      "on": "change"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Updates roll in continuously, so your system stays current, and every setting stays yours to change.",
+   "keys": [
+    "continuously",
+    "yours"
+   ],
+   "host": "none",
+   "scene": {
+    "type": "code",
+    "title": "terminal",
+    "lines": [
+     "$ sudo pacman -Syu",
+     "Synchronizing packages...",
+     "Nothing left to update."
+    ]
+   }
+  },
+  {
+   "say": "But here's the catch. Omarchy is opinionated, and some Windows-only apps and games won't run.",
+   "keys": [
+    "catch",
+    "opinionated"
+   ],
+   "host": "full",
+   "scene": {
+    "type": "icons",
+    "title": "Check before you switch",
+    "items": [
+     {
+      "glyph": "🎯",
+      "label": "Opinionated",
+      "on": "opinionated"
+     },
+     {
+      "glyph": "🧩",
+      "label": "Some apps",
+      "on": "apps"
+     },
+     {
+      "glyph": "🎮",
+      "label": "Some games",
+      "on": "games"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Try it on a spare machine, or a second drive, before you commit.",
+   "keys": [],
+   "host": "none",
+   "scene": {
+    "type": "chat",
+    "prompt": "Should I replace Windows with Omarchy today?",
+    "reply": "Try it on a spare machine first."
+   }
+  },
+  {
+   "say": "Would you switch from Windows to something this opinionated?",
+   "keys": [
+    "switch",
+    "opinionated"
+   ],
+   "host": "full",
+   "scene": {
+    "type": "cta",
+    "question": "Would you switch from Windows?",
+    "options": [
+     "Yes",
+     "Maybe",
+     "Never"
+    ]
+   }
+  }
+ ],
+ "mode": "character"
+}

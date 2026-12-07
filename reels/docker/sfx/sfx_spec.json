@@ -1,0 +1,65 @@
+{
+ "sounds": [
+  {
+   "name": "pop",
+   "want": "a short low soft thump when a card appears",
+   "sound": "thump/door",
+   "n": 3
+  },
+  {
+   "name": "tick",
+   "want": "a bright dry tick when a word is highlighted",
+   "sound": "tick/key",
+   "n": 2
+  },
+  {
+   "name": "type_short",
+   "want": "typing on a mechanical keyboard",
+   "sound": "type/mechanical",
+   "events": 6,
+   "dur": 0.8
+  },
+  {
+   "name": "type_long",
+   "want": "typing on a mechanical keyboard",
+   "sound": "type/light",
+   "events": 12,
+   "dur": 1.5
+  },
+  {
+   "name": "press",
+   "want": "a heavy rubber stamp pressed down on paper",
+   "sound": "stamp/press"
+  },
+  {
+   "name": "latch",
+   "want": "a clean click",
+   "sound": "click/soft"
+  },
+  {
+   "name": "swish",
+   "want": "a soft broom-stroke whoosh for a move across the screen",
+   "sound": "whoosh/sweep"
+  },
+  {
+   "name": "slide",
+   "want": "a card sliding in on paper",
+   "sound": "slide/paper"
+  },
+  {
+   "name": "hit",
+   "want": "a heavy low hit when everything settles",
+   "sound": "hit/drop"
+  },
+  {
+   "name": "good",
+   "want": "a success sound",
+   "sound": "success/shutter"
+  },
+  {
+   "name": "bad",
+   "want": "an error sound",
+   "sound": "error/knock"
+  }
+ ]
+}

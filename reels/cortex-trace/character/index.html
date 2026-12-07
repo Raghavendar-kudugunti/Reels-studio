@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trace Character Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a character-design review sheet for a client mascot, six options side by side
+   IDEA a toy designer's turnaround sheet: each robot drawn large, its face states as swatches beneath
+   PICTURE six versions of Trace (robot, monitor face); click a state and the big drawing changes face
+   COLOUR studio night #08090C, ink #F2F2F4, Cortex purple #A98BFF; face states: idle purple, running blue, fail red, pass green
+   TYPE Inter Tight for text, JetBrains Mono only on the robots' screens
+   LAYOUT laptop: 3 cards a row, recommendation band below; phone: one card a row */
+:root{color-scheme:dark;--bg:#08090C;--card:#111318;--line:#23262E;--ink:#F2F2F4;--dim:#9195A0;--brand:#A98BFF;--run:#5B8CFF;--bad:#FF5A5A;--ok:#3DDC84}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+.sub{color:var(--dim);margin:0;max-width:72ch}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:14px;color:var(--dim)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column}
+.stage{background:radial-gradient(circle at 50% 42%,#1A1D26,#0C0D11 70%);border-radius:12px;aspect-ratio:300/360}
+.stage svg{display:block;width:100%;height:100%}
+.states{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.states button{background:#0C0D11;border:1px solid var(--line);border-radius:10px;padding:4px 4px 6px;color:var(--dim);font:600 12px "Inter Tight",sans-serif;cursor:pointer;min-height:44px}
+.states button svg{display:block;width:100%;aspect-ratio:4/3}
+.states button[aria-pressed=true]{border-color:var(--brand);color:var(--ink)}
+.states button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.card h2{font-size:22px;margin:2px 0 2px;letter-spacing:-.01em}
+.idea{color:var(--dim);margin:0 0 10px}
+dl{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:6px 10px;margin:0;font-size:15px}
+dt{color:var(--dim)}dd{margin:0}
+.pick{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:#0B0912;background:var(--brand);border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:3px}
+.rec{background:#141022;border:1px solid #2E2550;border-radius:18px;padding:20px 22px}
+.rec h2{margin:0 0 6px;font-size:24px}
+.rec p{margin:6px 0;max-width:80ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band wrap" style="padding-bottom:6px">
+<h1>Trace, six ways</h1>
+<p class="sub">Character options for Cortex Labs' mascot: a robot with a monitor face, for reels about AI agent monitoring and evals. Each face shows the four states an eval run has. Click a state to change the big drawing.</p>
+<div class="legend"><span><i style="background:var(--brand)"></i>Idle (Cortex purple)</span><span><i style="background:var(--run)"></i>Running</span><span><i style="background:var(--bad)"></i>Fail</span><span><i style="background:var(--ok)"></i>Pass</span></div>
+</header>
+<main class="band wrap" style="padding-top:18px">
+<div class="grid" id="grid"></div>
+</main>
+<section class="band wrap" style="padding-top:0">
+<div class="rec">
+<h2>My pick: 3, Terminal Face (runner-up: 4, Dashboard Face)</h2>
+<p>The brief's twist is real code typing on screen in sync with the voice. With a terminal for a face, Trace types that code on its own face, so the character and the twist are one idea. It also matches the typing-caret captions we already use.</p>
+<p>Dashboard Face is the strongest "monitoring" read, with gauge eyes and a sparkline mouth, but its expressions depend on reading a chart, which is slower at phone size. Floating Monitor is the cheapest to animate (no legs, no walk cycle) and could be the motion-mode cameo.</p>
+<p>All six are drawn from simple shapes so every part can be moved in code, and none is modelled on an existing character.</p>
+</div>
+</section>
+<script>
+{
+const C={idle:"#A98BFF",run:"#5B8CFF",fail:"#FF5A5A",pass:"#3DDC84"};
+const STATES=[["idle","Idle"],["run","Running"],["fail","Fail"],["pass","Pass"]];
+const SHELL="#DADDE4",SHADE="#AEB3BD",DARK="#2A2D35",SCREEN="#0B0C10",TRIM="#8B6CF6";
+let uid=0;
+
+// ---------- faces: (style, state, box) -> svg ----------
+function glow(id,c){return `<filter id="${id}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`}
+function softFace(s,b,c){ // rounded eyes + mouth
+ const cx=b.x+b.w/2,cy=b.y+b.h/2,ew=b.w*.12,eh=b.h*.26,dx=b.w*.2,ey=cy-b.h*.08;
+ if(s==="idle")return `<rect x="${cx-dx-ew/2}" y="${ey-eh/2}" width="${ew}" height="${eh}" rx="${ew/2}" fill="${c}"/><rect x="${cx+dx-ew/2}" y="${ey-eh/2}" width="${ew}" height="${eh}" rx="${ew/2}" fill="${c}"/><path d="M${cx-b.w*.12} ${cy+b.h*.2} Q${cx} ${cy+b.h*.28} ${cx+b.w*.12} ${cy+b.h*.2}" stroke="${c}" stroke-width="${b.w*.035}" fill="none" stroke-linecap="round"/>`;
+ if(s==="run")return `<rect x="${cx-dx-ew/2+ew*.4}" y="${ey-eh/2-b.h*.05}" width="${ew}" height="${eh*.8}" rx="${ew/2}" fill="${c}"/><rect x="${cx+dx-ew/2+ew*.4}" y="${ey-eh/2-b.h*.05}" width="${ew}" height="${eh*.8}" rx="${ew/2}" fill="${c}"/>`+[0,1,2].map(i=>`<circle cx="${cx-b.w*.1+i*b.w*.1}" cy="${cy+b.h*.24}" r="${b.w*.03}" fill="${c}" opacity="${.35+i*.3}"/>`).join("");
+ if(s==="fail")return [cx-dx,cx+dx].map(x=>`<path d="M${x-ew*.7} ${ey-eh*.35} L${x+ew*.7} ${ey+eh*.35} M${x+ew*.7} ${ey-eh*.35} L${x-ew*.7} ${ey+eh*.35}" stroke="${c}" stroke-width="${b.w*.045}" stroke-linecap="round"/>`).join("")+`<path d="M${cx-b.w*.13} ${cy+b.h*.25} q${b.w*.065} ${-b.h*.08} ${b.w*.13} 0 t${b.w*.13} 0" stroke="${c}" stroke-width="${b.w*.035}" fill="none" stroke-linecap="round" transform="translate(${-b.w*.065} 0)"/>`;
+ return [cx-dx,cx+dx].map(x=>`<path d="M${x-ew*.9} ${ey+eh*.15} Q${x} ${ey-eh*.55} ${x+ew*.9} ${ey+eh*.15}" stroke="${c}" stroke-width="${b.w*.045}" fill="none" stroke-linecap="round"/>`).join("")+`<path d="M${cx-b.w*.17} ${cy+b.h*.14} Q${cx} ${cy+b.h*.36} ${cx+b.w*.17} ${cy+b.h*.14} Z" fill="${c}"/>`;
+}
+function pixelFace(s,b,c){ // blocky 8-bit eyes and mouth from a grid
+ const u=b.w/16,ox=b.x+(b.w-16*u)/2,oy=b.y+(b.h-12*u)/2;
+ const P={idle:["................","................","...##......##...","...##......##...","...##......##...","................","................",".....#....#.....","......####......","................","................","................"],
+ run:["................","....##......##..","....##......##..","................","................","................","................","...............","....#..#..#.....","................","................","................"],
+ fail:["................","..#..#....#..#..","...##......##...","...##......##...","..#..#....#..#..","................","................",".....######.....","....#......#....","................","................","................"],
+ pass:["................","...##......##...","..#..#....#..#..","................","................","................","....########....","....#......#....",".....######.....","................","................","................"]}[s];
+ let o="";P.forEach((row,r)=>[...row].forEach((ch,k)=>{if(ch==="#")o+=`<rect x="${ox+k*u}" y="${oy+r*u}" width="${u*.92}" height="${u*.92}" fill="${c}"/>`}));
+ if(s==="run")o=o.replace(/<rect([^>]*?)y="([\d.]+)"([^>]*)\/>/g,(m,a,y,z)=>Number(y)>oy+7*u?`<rect${a}y="${y}"${z} opacity=".6"/>`:m);
+ return o;
+}
+function termFace(s,b,c){ // terminal window: title bar, block eyes, prompt mouth
+ const bar=b.h*.16;let o=`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${bar}" fill="#1A1C22"/>`+[0,1,2].map(i=>`<circle cx="${b.x+b.w*.09+i*b.w*.07}" cy="${b.y+bar/2}" r="${bar*.18}" fill="${["#FF5A5A","#F5C451","#3DDC84"][i]}" opacity=".85"/>`).join("");
+ const fx={x:b.x,y:b.y+bar,w:b.w,h:b.h-bar};const cx=fx.x+fx.w/2,ey=fx.y+fx.h*.34,ew=fx.w*.13,eh=fx.h*.24,dx=fx.w*.19;
+ const fs=fx.h*.19,my=fx.y+fx.h*.82,mono=`font-family="JetBrains Mono,monospace" font-weight="700" font-size="${fs}" fill="${c}"`;
+ if(s==="idle")o+=`<rect x="${cx-dx-ew/2}" y="${ey-eh/2}" width="${ew}" height="${eh}" fill="${c}"/><rect x="${cx+dx-ew/2}" y="${ey-eh/2}" width="${ew}" height="${eh}" fill="${c}"/><text x="${fx.x+fx.w*.18}" y="${my}" ${mono}>&gt; _</text>`;
+ if(s==="run")o+=`<rect x="${cx-dx-ew/2}" y="${ey-eh*.1}" width="${ew}" height="${eh*.4}" fill="${c}"/><rect x="${cx+dx-ew/2}" y="${ey-eh*.1}" width="${ew}" height="${eh*.4}" fill="${c}"/><text x="${fx.x+fx.w*.18}" y="${my}" ${mono}>&gt; run…</text>`;
+ if(s==="fail")o+=[cx-dx,cx+dx].map(x=>`<path d="M${x-ew*.6} ${ey-eh*.4} L${x+ew*.6} ${ey+eh*.4} M${x+ew*.6} ${ey-eh*.4} L${x-ew*.6} ${ey+eh*.4}" stroke="${c}" stroke-width="${fx.w*.05}"/>`).join("")+`<text x="${fx.x+fx.w*.18}" y="${my}" ${mono}>&gt; FAIL</text>`;
+ if(s==="pass")o+=[cx-dx,cx+dx].map(x=>`<path d="M${x-ew*.75} ${ey+eh*.2} L${x} ${ey-eh*.35} L${x+ew*.75} ${ey+eh*.2}" stroke="${c}" stroke-width="${fx.w*.05}" fill="none"/>`).join("")+`<text x="${fx.x+fx.w*.18}" y="${my}" ${mono}>&gt; PASS ✓</text>`;
+ return o;
+}
+function gaugeFace(s,b,c){ // gauge eyes + sparkline mouth
+ const cx=b.x+b.w/2,ey=b.y+b.h*.38,r=b.h*.17,dx=b.w*.22;
+ const val={idle:.5,run:.75,fail:.08,pass:.95}[s];
+ const eye=x=>{const a0=Math.PI*.8,a1=Math.PI*2.2,a=a0+(a1-a0)*val,arc=(t0,t1)=>`M${x+r*Math.cos(t0)} ${ey+r*Math.sin(t0)} A${r} ${r} 0 ${t1-t0>Math.PI?1:0} 1 ${x+r*Math.cos(t1)} ${ey+r*Math.sin(t1)}`;
+  return `<path d="${arc(a0,a1)}" stroke="${c}" stroke-opacity=".25" stroke-width="${r*.28}" fill="none" stroke-linecap="round"/><path d="${arc(a0,a)}" stroke="${c}" stroke-width="${r*.28}" fill="none" stroke-linecap="round"/><circle cx="${x}" cy="${ey}" r="${r*.18}" fill="${c}"/>`};
+ const pts={idle:[.5,.48,.52,.5,.49,.51,.5],run:[.5,.6,.4,.62,.38,.6,.45],fail:[.3,.32,.3,.35,.9,.95,.92],pass:[.85,.75,.68,.55,.42,.3,.18]}[s];
+ const mx=b.x+b.w*.2,mw=b.w*.6,my=b.y+b.h*.64,mh=b.h*.24;
+ const line=pts.map((p,i)=>`${i?"L":"M"}${mx+i*mw/(pts.length-1)} ${my+p*mh}`).join(" ");
+ return eye(cx-dx)+eye(cx+dx)+`<path d="${line}" stroke="${c}" stroke-width="${b.w*.03}" fill="none" stroke-linejoin="round" stroke-linecap="round" ${s==="run"?`stroke-dasharray="${b.w*.04} ${b.w*.03}"`:""}/>`;
+}
+function visorFace(s,b,c){ // eyes only, in a wide visor
+ const cx=b.x+b.w/2,cy=b.y+b.h/2,dx=b.w*.2,ew=b.w*.16,eh=b.h*.42;
+ if(s==="idle")return [cx-dx,cx+dx].map(x=>`<rect x="${x-ew/2}" y="${cy-eh/2}" width="${ew}" height="${eh}" rx="${eh/2}" fill="${c}"/>`).join("");
+ if(s==="run")return `<rect x="${cx-dx-ew/2}" y="${cy-eh*.15}" width="${ew}" height="${eh*.3}" rx="${eh*.15}" fill="${c}"/><rect x="${cx+dx-ew/2}" y="${cy-eh/2}" width="${ew}" height="${eh}" rx="${eh/2}" fill="${c}"/>`;
+ if(s==="fail")return `<path d="M${cx-dx-ew/2} ${cy-eh*.25} L${cx-dx+ew/2} ${cy+eh*.1}" stroke="${c}" stroke-width="${eh*.32}" stroke-linecap="round"/><path d="M${cx+dx+ew/2} ${cy-eh*.25} L${cx+dx-ew/2} ${cy+eh*.1}" stroke="${c}" stroke-width="${eh*.32}" stroke-linecap="round"/>`;
+ return [cx-dx,cx+dx].map(x=>`<path d="M${x-ew*.6} ${cy+eh*.2} Q${x} ${cy-eh*.45} ${x+ew*.6} ${cy+eh*.2}" stroke="${c}" stroke-width="${eh*.3}" fill="none" stroke-linecap="round"/>`).join("");
+}
+
+// ---------- bodies ----------
+const shadow=(rx=78,y=346)=>`<ellipse cx="150" cy="${y}" rx="${rx}" ry="10" fill="#000" opacity=".45"/>`;
+const leg=(x)=>`<rect x="${x}" y="292" width="20" height="44" rx="9" fill="${SHADE}"/><rect x="${x-8}" y="328" width="36" height="14" rx="7" fill="${DARK}"/>`;
+const arm=(x0,y0,x1,y1)=>`<path d="M${x0} ${y0} Q${(x0+x1)/2+(x1<150?-8:8)} ${(y0+y1)/2} ${x1} ${y1}" stroke="${SHADE}" stroke-width="13" fill="none" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="10" fill="${DARK}"/>`;
+function screen(id,b,inner,c){return `<defs>${glow(id,c)}</defs><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${b.r||10}" fill="${SCREEN}"/><g clip-path="url(#cl${id})"><clipPath id="cl${id}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${b.r||10}"/></clipPath><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="${c}" opacity=".06"/><g filter="url(#${id})">${inner}</g></g>`}
+
+const V=[
+{n:"CRT Classic",idea:"A chunky tube monitor for a head, with 8-bit pixel eyes. Warm and nostalgic.",
+ fit:"Instantly reads as \"a monitor\"; pixel faces stay clear at phone size.",
+ move:"Head tilts and bobs; pixel faces swap in single frames like a game sprite.",
+ risk:"Retro-computer mascots are common; it says \"old tech\" for a modern eval tool.",
+ face:pixelFace,box:{x:86,y:74,w:128,h:100,r:16},
+ body:(f)=>shadow()+leg(118)+leg(162)+arm(98,232,66,288)+arm(202,232,234,288)+`<rect x="95" y="212" width="110" height="92" rx="20" fill="${SHELL}"/><rect x="95" y="212" width="110" height="18" rx="9" fill="${SHADE}" opacity=".5"/><rect x="128" y="252" width="44" height="8" rx="4" fill="${TRIM}"/><rect x="138" y="196" width="24" height="20" fill="${SHADE}"/><path d="M78 72 L222 72 L232 196 L68 196 Z" fill="${SHADE}"/><rect x="68" y="56" width="164" height="140" rx="26" fill="${SHELL}"/><circle cx="214" cy="184" r="4" fill="${TRIM}"/>`+f},
+{n:"Flat-Panel Stand",idea:"A slim widescreen on a monitor stand; the stand is its neck, a small pill body hops along.",
+ fit:"Modern and clean; the wide screen leaves room for code beside the face.",
+ move:"Swivels on its neck (screen turns to show code); hops instead of walking.",
+ risk:"Thin and wide: small next to captions in a 9:16 frame unless framed close.",
+ face:softFace,box:{x:62,y:80,w:176,h:104,r:6},
+ body:(f)=>shadow(60)+`<ellipse cx="150" cy="334" rx="46" ry="10" fill="${DARK}"/><rect x="112" y="246" width="76" height="80" rx="34" fill="${SHELL}"/><circle cx="150" cy="286" r="9" fill="${TRIM}"/>`+arm(116,268,86,300)+arm(184,268,214,300)+`<rect x="144" y="188" width="12" height="62" rx="4" fill="${SHADE}"/><rect x="54" y="72" width="192" height="120" rx="12" fill="${DARK}"/><rect x="54" y="186" width="192" height="6" rx="3" fill="${TRIM}" opacity=".8"/>`+f},
+{n:"Terminal Face",idea:"Its face is a terminal window. It talks in prompts and types code on its own face.",
+ fit:"The brief's twist (code typing in sync) happens on the character itself; matches our caret captions.",
+ move:"Lines of code scroll up its face as the voice reads them; the caret blinks between lines.",
+ risk:"Text on the face must stay large (3–4 words max) to read on a phone.",
+ face:termFace,box:{x:84,y:66,w:132,h:118,r:12},pick:true,
+ body:(f)=>shadow()+leg(122)+leg(158)+arm(104,236,72,290)+arm(196,236,228,290)+`<rect x="102" y="210" width="96" height="98" rx="44" fill="${SHELL}"/><rect x="132" y="240" width="36" height="6" rx="3" fill="${TRIM}"/><rect x="132" y="252" width="22" height="6" rx="3" fill="${TRIM}" opacity=".6"/><rect x="141" y="194" width="18" height="20" fill="${SHADE}"/><rect x="72" y="54" width="156" height="142" rx="30" fill="${SHELL}"/><rect x="72" y="54" width="156" height="20" rx="10" fill="${SHADE}" opacity=".35"/>`+f},
+{n:"Dashboard Face",idea:"Gauge eyes and a sparkline mouth: its mood is literally a metric.",
+ fit:"Says \"monitoring\" before a word is spoken; pass and fail are chart shapes.",
+ move:"Needles swing and the line redraws on each beat; chest LEDs show run status.",
+ risk:"Expressions are read like a chart, a beat slower than a classic face.",
+ face:gaugeFace,box:{x:72,y:72,w:156,h:112,r:14},
+ body:(f)=>shadow()+leg(118)+leg(162)+arm(94,238,62,292)+arm(206,238,238,292)+`<rect x="90" y="212" width="120" height="88" rx="12" fill="${SHELL}"/>`+[0,1,2].map(i=>`<circle cx="${112+i*16}" cy="232" r="4.5" fill="${["#3DDC84","#F5C451","#A98BFF"][i]}"/>`).join("")+[0,1,2,3].map(i=>`<rect x="160" y="${228+i*9}" width="34" height="4" rx="2" fill="${SHADE}"/>`).join("")+`<rect x="104" y="270" width="92" height="12" rx="6" fill="${TRIM}" opacity=".8"/><rect x="140" y="194" width="20" height="20" fill="${SHADE}"/><rect x="60" y="60" width="180" height="136" rx="24" fill="${SHELL}"/>`+f},
+{n:"Floating Monitor",idea:"No body at all: a hovering monitor with two floating mitten hands.",
+ fit:"The fastest to animate and rig; points at code and charts with its hands.",
+ move:"Gentle hover only when it lands from a move; hands gesture on key words.",
+ risk:"Least \"robot\"; floating hands need care so they read as hands, not blobs.",
+ face:softFace,box:{x:82,y:96,w:136,h:104,r:16},
+ body:(f)=>shadow(46,340)+`<ellipse cx="150" cy="300" rx="34" ry="6" fill="${TRIM}" opacity=".35"/><rect x="138" y="218" width="24" height="22" rx="6" fill="${SHADE}"/><rect x="66" y="80" width="168" height="140" rx="28" fill="${SHELL}"/><rect x="66" y="208" width="168" height="10" rx="5" fill="${SHADE}" opacity=".6"/>`+[[40,196,-1],[260,196,1]].map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k} 1)"><rect x="-14" y="-16" width="28" height="32" rx="13" fill="${SHELL}"/><rect x="8" y="-20" width="10" height="16" rx="5" fill="${SHELL}"/><rect x="-14" y="8" width="28" height="6" rx="3" fill="${TRIM}" opacity=".7"/></g>`).join("")+f},
+{n:"Visor + Trace Chest",idea:"A round helmet with a wide visor for eyes; its chest screen shows a live trace waterfall.",
+ fit:"Its name made visible: the chest shows agent traces (spans) as Cortex would.",
+ move:"Chest spans grow as the agent \"runs\"; a failing span turns red and Trace reacts.",
+ risk:"Two screens compete for attention; the chest must stay simple.",
+ face:visorFace,box:{x:92,y:94,w:116,h:58,r:29},
+ body:(f)=>{let spans=[[0,.9,"#A98BFF"],[.1,.5,"#5B8CFF"],[.2,.35,"#5B8CFF"],[.55,.3,"#3DDC84"],[.6,.25,"#FF5A5A"]].map(([x,w,c],i)=>`<rect x="${110+x*76}" y="${232+i*9}" width="${w*76}" height="6" rx="3" fill="${c}"/>`).join("");
+  return shadow()+leg(122)+leg(158)+arm(96,236,64,288)+arm(204,236,236,288)+`<rect x="90" y="206" width="120" height="102" rx="26" fill="${SHELL}"/><rect x="104" y="222" width="92" height="58" rx="10" fill="${SCREEN}"/>`+spans+`<rect x="140" y="186" width="20" height="24" fill="${SHADE}"/><rect x="78" y="52" width="144" height="140" rx="62" fill="${SHELL}"/><rect x="78" y="52" width="144" height="40" rx="20" fill="${SHADE}" opacity=".3"/>`+f}}
+];
+
+function draw(v,state){
+ const id="g"+(uid++);const c=C[state];
+ const f=screen(id,v.box,v.face(state,v.box,c),c);
+ return `<svg viewBox="0 0 300 360" role="img" aria-label="${v.n}, ${state}">${v.body(f)}</svg>`;
+}
+function faceOnly(v,state){
+ const id="g"+(uid++);const c=C[state];const b=v.box,p=8;
+ return `<svg viewBox="${b.x-p} ${b.y-p} ${b.w+2*p} ${b.h+2*p}" aria-hidden="true"><rect x="${b.x-p}" y="${b.y-p}" width="${b.w+2*p}" height="${b.h+2*p}" rx="10" fill="${SHELL}"/>${screen(id,b,v.face(state,b,c),c)}</svg>`;
+}
+const grid=document.getElementById("grid");
+grid.innerHTML=V.map((v,i)=>`<article class="card${v.pick?" pick":""}" data-i="${i}">
+ <div class="stage" id="st${i}">${draw(v,"idle")}</div>
+ <div class="states" role="group" aria-label="Face state">${STATES.map(([s,l])=>`<button type="button" data-s="${s}" aria-pressed="${s==="idle"}">${faceOnly(v,s)}${l}</button>`).join("")}</div>
+ <h2>${i+1} · ${v.n}${v.pick?'<span class="tag">pick</span>':""}</h2>
+ <p class="idea">${v.idea}</p>
+ <dl><dt>Why it fits</dt><dd>${v.fit}</dd><dt>In motion</dt><dd>${v.move}</dd><dt>Watch out</dt><dd>${v.risk}</dd></dl>
+</article>`).join("");
+grid.addEventListener("click",e=>{const btn=e.target.closest("button[data-s]");if(!btn)return;const card=btn.closest(".card");const i=+card.dataset.i;
+ card.querySelectorAll("button[data-s]").forEach(b=>b.setAttribute("aria-pressed",b===btn));
+ document.getElementById("st"+i).innerHTML=draw(V[i],btn.dataset.s)});
+}
+</script>
+</body>
+</html>

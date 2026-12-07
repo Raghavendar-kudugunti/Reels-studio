@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>reels studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2A2440;--soft:#6E6787;--lav:#C9B8FF;--peach:#FFD6C2;--sky:#BFE2FF;--glass:rgba(255,255,255,.42);--edge:rgba(255,255,255,.75);--shadow:rgba(95,70,170,.22)}
+*{box-sizing:border-box}
+html{background:#F3EEFB}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;
+  background:
+    radial-gradient(42vw 42vw at 8% 6%,rgba(201,184,255,.85),transparent 70%),
+    radial-gradient(38vw 38vw at 92% 14%,rgba(255,214,194,.9),transparent 70%),
+    radial-gradient(46vw 46vw at 70% 78%,rgba(191,226,255,.85),transparent 70%),
+    radial-gradient(36vw 36vw at 12% 88%,rgba(255,224,240,.8),transparent 70%),#F3EEFB;background-attachment:fixed}
+header{max-width:1240px;margin:0 auto;padding:64px 36px 10px}
+.brand{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(14px);font-weight:600;font-size:14px;color:var(--soft)}
+h1{margin:18px 0 6px;font:400 clamp(56px,8vw,96px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}
+.sum{margin:0;max-width:60ch;color:var(--soft);font-size:18px}
+code{font:600 .9em "Plus Jakarta Sans",sans-serif;background:rgba(255,255,255,.6);padding:2px 7px;border-radius:7px}
+main{max-width:1240px;margin:0 auto;padding:30px 36px 90px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:44px 32px}
+.reel{position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.reel:hover,.reel:focus-within{transform:translateY(-6px)}
+@media (prefers-reduced-motion:reduce){.reel{transition:none}.reel:hover,.reel:focus-within{transform:none}}
+.phone{padding:9px;border-radius:34px;background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,.35));border:1px solid var(--edge);
+  backdrop-filter:blur(16px);box-shadow:0 24px 44px -22px var(--shadow),0 2px 6px rgba(95,70,170,.08)}
+.phone video{display:block;width:100%;aspect-ratio:9/16;border-radius:26px;background:#1D1830}
+.cap{padding:14px 8px 0}
+.cap h2{margin:0;font-weight:700;font-size:17px;line-height:1.3}
+.chips{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--soft);background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(10px)}
+footer{max-width:1240px;margin:0 auto;padding:0 36px 48px;color:var(--soft);font-size:14px}
+:focus-visible{outline:3px solid #8C6CF5;outline-offset:3px}
+@media (max-width:640px){header{padding:36px 20px 0}main{padding:26px 20px 60px;gap:36px 18px;grid-template-columns:repeat(2,1fr)}.cap h2{font-size:15px}footer{padding:0 20px 40px}}
+@media (max-width:380px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header><span class="brand">reels studio</span><h1>Your reels</h1><p class="sum">10 reels so far. 6 made by the generator, in about 13 minutes and 11 cents each.</p></header>
+<style>
+#studio{max-width:1240px;margin:28px auto 0;padding:0 36px}
+.sheet{max-width:900px;padding:28px 30px 26px;border-radius:30px;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(22px) saturate(1.2);
+  box-shadow:0 30px 60px -36px var(--shadow)}
+.sheet h3{margin:0;font:400 38px/1.1 "Instrument Serif",Georgia,serif}
+.sheet .lede{margin:6px 0 18px;color:var(--soft);max-width:62ch}
+#prompt{width:100%;min-height:112px;resize:vertical;border:1px solid var(--edge);border-radius:20px;background:rgba(255,255,255,.62);color:var(--ink);
+  font:400 17px/1.55 "Plus Jakarta Sans",sans-serif;padding:16px 18px}
+#prompt::placeholder{color:#9B94B2}
+#prompt:focus{outline:none;border-color:#B7A3FF;box-shadow:0 0 0 4px rgba(183,163,255,.35)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.seg{display:inline-flex;padding:4px;border-radius:99px;background:rgba(255,255,255,.5);border:1px solid var(--edge)}
+.seg button{border:0;background:transparent;color:var(--soft);font:600 14px "Plus Jakarta Sans",sans-serif;padding:9px 16px;border-radius:99px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 4px 12px -6px var(--shadow)}
+.go{border:0;border-radius:99px;padding:12px 26px;cursor:pointer;color:#fff;font:700 15px "Plus Jakarta Sans",sans-serif;
+  background:linear-gradient(135deg,#7B5CF0,#B57BE8 55%,#F3A38C);box-shadow:0 12px 24px -12px rgba(123,92,240,.7)}
+.go:hover{filter:brightness(1.05)}.go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;filter:grayscale(.3)}
+.ghost{border:1px solid var(--edge);background:rgba(255,255,255,.55);color:var(--ink);font:600 13px "Plus Jakarta Sans",sans-serif;padding:7px 14px;border-radius:99px;cursor:pointer}
+.hint{color:var(--soft);font-size:14px}
+.warn{margin-top:14px;padding:12px 16px;border-radius:16px;background:rgba(255,236,226,.7);border:1px solid #FFD3C0;color:#8A3B22;font-size:14px;max-width:70ch}
+.err{margin-top:12px;padding:12px 16px;border-radius:16px;background:rgba(255,226,232,.75);color:#8A2238;white-space:pre-wrap;font-size:14px}
+#prog{display:none;margin-top:20px}
+#stages{display:flex;flex-wrap:wrap;gap:8px}
+#stages .st{display:inline-flex;align-items:center;gap:8px;padding:7px 13px 7px 9px;border-radius:99px;font:600 13px "Plus Jakarta Sans",sans-serif;color:#9B94B2;
+  background:rgba(255,255,255,.4);border:1px solid var(--edge)}
+#stages .st b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;background:rgba(255,255,255,.8);color:#9B94B2}
+#stages .st.done{color:var(--ink)}#stages .st.done b{background:#B7A3FF;color:#fff}
+#stages .st.now{color:var(--ink);background:#fff;box-shadow:0 0 0 4px rgba(183,163,255,.35)}
+#stages .st.now b{background:linear-gradient(135deg,#7B5CF0,#F3A38C);color:#fff}
+@media (prefers-reduced-motion:no-preference){#stages .st.now{animation:breathe 1.8s ease-in-out infinite}}
+@keyframes breathe{50%{box-shadow:0 0 0 7px rgba(183,163,255,.18)}}
+.meta{margin-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#status{font-weight:600}#clock{font-variant-numeric:tabular-nums;color:var(--soft)}
+#prog details{margin-top:10px}#prog summary{cursor:pointer;color:var(--soft);font-size:14px}
+#prog pre{max-height:220px;overflow:auto;background:rgba(42,36,64,.88);color:#E6E0F7;padding:14px;border-radius:16px;font:12px/1.45 Consolas,monospace;white-space:pre-wrap}
+article.fresh .phone{box-shadow:0 0 0 3px #B7A3FF,0 24px 44px -22px var(--shadow)}
+.del{position:absolute;top:12px;right:12px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid var(--edge);cursor:pointer;
+  background:rgba(255,255,255,.7);backdrop-filter:blur(10px);color:#8A2238;font:600 18px/1 "Plus Jakarta Sans",sans-serif;opacity:0;transition:opacity .2s}
+.reel:hover .del,.reel:focus-within .del,.del:focus-visible{opacity:1}
+@media (hover:none){.del{opacity:1}}
+@media (max-width:640px){#studio{padding:0 20px}.sheet{padding:22px 18px;border-radius:24px}}
+</style>
+<section id="studio" aria-labelledby="next-reel"><div class="sheet">
+  <h3 id="next-reel">Make a new reel</h3>
+  <p class="lede">Describe the story you want explained. The generator researches it, screenshots the real sources and edits a vertical reel.</p>
+  <textarea id="prompt" maxlength="4000" aria-label="What should the reel explain?" placeholder="Explain why your phone battery drains faster in the cold. Short, friendly, end with a question for the comments."></textarea>
+  <div class="row">
+    <div class="seg" role="group" aria-label="Kind of reel"><button type="button" data-mode="character" aria-pressed="true">With presenter</button><button type="button" data-mode="motion" aria-pressed="false">Graphics only</button><button type="button" data-mode="clean" aria-pressed="false">Clean</button></div>
+    <button class="go" id="go" disabled>Generate reel</button>
+    <span class="hint" id="est">About 15 minutes with the presenter, 6 for graphics only or clean. Around 15 cents of voice.</span>
+  </div>
+  <div class="warn" id="warn" hidden></div>
+  <div id="prog" aria-live="polite">
+    <div id="stages"></div>
+    <div class="meta"><span id="status">Starting</span><span id="clock">0:00</span><button class="ghost" id="cancel">Stop this reel</button></div>
+    <div class="err" id="err" hidden></div>
+    <details><summary>Show the log</summary><pre id="log"></pre></details>
+  </div>
+</div></section>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let mode = "character", job = null, next = 0, t0 = 0, timer = null, server = false;
+  const NAMES = {plan:"research", evidence:"sources", evidence_fix:"source check", voice:"voice", tighten:"pacing", transcribe:"timing", align:"lining up", presenter:"presenter", page:"page", sound:"sound", render:"render", check:"check"};
+  document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { mode = b.dataset.mode; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+  const warn = (msg) => { $("warn").hidden = !msg; $("warn").innerHTML = msg || ""; };
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  function busyUI(on) { $("go").disabled = on || !server; $("prompt").disabled = on; $("prog").style.display = on || job ? "block" : "none"; $("cancel").hidden = !on; }
+  async function status() {
+    try { const s = await (await fetch("/api/status", {cache: "no-store"})).json(); server = true;
+      const w = [];
+      if (!s.script_writer) w.push("The script writer isn't set up: run <code>claude</code> in a terminal and type <code>/login</code>, or add <code>ANTHROPIC_API_KEY=…</code> to <code>.env</code>. Generate will stop at “writing script” until then.");
+      if (!s.elevenlabs) w.push("No ElevenLabs key in <code>.env</code>: the free local voice (Kokoro) will be used.");
+      warn(w.join("<br>")); $("go").disabled = !!s.running;
+      if (s.running && !job) follow(s.running);
+      addDeleteButtons();
+    } catch (e) { server = false; $("go").disabled = true;
+      warn("Generating needs the studio server. In the project folder run <code>python serve.py</code>, then open <code>http://127.0.0.1:8767</code>."); }
+  }
+  function drawStages(j) {
+    const list = j.stages.filter(s => s !== "presenter" || j.mode === "character"), i = list.indexOf(j.stage === "evidence_fix" ? "evidence" : j.stage);
+    $("stages").innerHTML = list.map((s, k) => `<span class="st ${j.state === "done" || k < i ? "done" : k === i && j.state === "running" ? "now" : ""}"><b>${k + 1}</b>${NAMES[s] || s}</span>`).join("");
+  }
+  function addDeleteButtons() {  // only when the server is running: it moves the files to trash/, nothing is erased
+    if (!server) return;
+    document.querySelectorAll("main article").forEach(a => {
+      if (a.querySelector(".del")) return;
+      const v = a.querySelector("video"), rel = v.getAttribute("src").split("#")[0].replace(/^(\.\.\/)+/, ""), name = a.querySelector("h2").textContent;
+      const b = document.createElement("button"); b.className = "del"; b.textContent = "×"; b.title = "Move this reel to the trash folder"; b.setAttribute("aria-label", "Remove " + name);
+      b.onclick = async () => {
+        if (!confirm(`Delete ${name}?
+
+It moves to the trash folder (trash/), so you can restore it by moving it back.`)) return;
+        b.disabled = true;
+        const r = await fetch("/api/delete", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({video: rel})});
+        const d = await r.json(); if (!r.ok) { alert(d.error || "Could not delete."); b.disabled = false; return; }
+        await refreshGallery();
+      };
+      a.appendChild(b);
+    });
+  }
+  async function refreshGallery(video) {
+    const html = await (await fetch("/gallery/index.html", {cache: "no-store"})).text(), doc = new DOMParser().parseFromString(html, "text/html");
+    document.querySelector("main").innerHTML = doc.querySelector("main").innerHTML; document.querySelector(".sum").innerHTML = doc.querySelector(".sum").innerHTML;
+    addDeleteButtons();
+    const v = [...document.querySelectorAll("main video")].find(x => video && x.getAttribute("src").includes(video.split("/").pop()));
+    if (v) { const a = v.closest("article"); a.classList.add("fresh"); a.scrollIntoView({behavior: "smooth", block: "center"}); }
+  }
+  async function poll() {
+    if (!job) return;
+    const j = await (await fetch(`/api/jobs/${job}?since=${next}`, {cache: "no-store"})).json();
+    next = j.next; if (j.lines.length) { $("log").textContent += j.lines.join("\n") + "\n"; $("log").scrollTop = 1e9; }
+    if (!t0) t0 = j.started * 1000;
+    drawStages(j);
+    if (j.state === "running") { $("status").textContent = j.stage ? NAMES[j.stage] || j.stage : "starting"; return setTimeout(poll, 1500); }
+    clearInterval(timer); busyUI(false); localStorage.removeItem("reelJob");
+    if (j.state === "done") { $("status").textContent = "Done. Your new reel is first in the list, outlined."; await refreshGallery(j.video); }
+    else if (j.state === "cancelled") $("status").textContent = "Cancelled";
+    else { $("status").textContent = "Stopped"; $("err").hidden = false; $("err").textContent = j.error || "generate.sh failed: open the log"; }
+    status();
+  }
+  function follow(id) {
+    job = id; next = 0; t0 = 0; $("log").textContent = ""; $("err").hidden = true; localStorage.setItem("reelJob", id); busyUI(true);
+    clearInterval(timer); timer = setInterval(() => { if (t0) $("clock").textContent = fmt((Date.now() - t0) / 1000); }, 500); poll();
+  }
+  $("go").onclick = async () => {
+    const prompt = $("prompt").value.trim(); if (prompt.length < 3) { $("prompt").focus(); return; }
+    const r = await fetch("/api/generate", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({prompt, mode})});
+    const d = await r.json(); if (!r.ok) { warn(d.error); return; } follow(d.job);
+  };
+  $("cancel").onclick = async () => { if (job && confirm("Stop making this reel?")) await fetch(`/api/jobs/${job}/cancel`, {method: "POST", headers: {"Content-Type": "application/json"}, body: "{}"}); };
+  status();
+})();
+</script>
+<main><article class="reel"><div class="phone"><video src="../reels/ai-encryption-cracks/renders/ai-encryption-cracks_v02.mp4#t=2" controls preload="metadata" playsinline></video></div><div class="cap"><h2>AI Found Cracks in Internet Encryption</h2><ul class="chips"><li>48 s</li><li>graphics</li><li>made in 15 min 00 s</li><li>$0.14</li></ul></div></article><article class="reel"><div class="phone"><video src="../reels/git-word-diff/renders/git-word-diff_v01.mp4#t=2" controls preload="metadata" playsinline></video></div><div class="cap"><h2>One word changed. Who lost the report?</h2><ul class="chips"><li>25 s</li><li>clean</li><li>made in 5 min 00 s</li><li>$0.05</li></ul></div></article><article class="reel"><div class="phone"><video src="../reels/ai-crypto-2027/renders/ai-crypto-2027_v01.mp4#t=2" controls preload="metadata" playsinline></video></div><div class="cap"><h2>AI found cracks in internet encryption</h2><ul class="chips"><li>64 s</li><li>presenter</li><li>made in 21 min 00 s</li><li>$0.18</li></ul></div></article><article class="reel"><div class="phone"><video src="../reels/omarchy-linux/renders/omarchy-linux_v01.mp4#t=2" controls preload="metadata" playsinline></video></div><div class="cap"><h2>Omarchy Linux vs Windows</h2><ul class="chips"><li>57 s</li><li>presenter</li><li>made in 20 min 31 s</li><li>$0.15</li></ul></div></article><article class="reel"><div class="phone"><video src="../reels/qr-code-repair/renders/qr-code-repair_v02.mp4#t=2" controls preload="metadata" playsinline></video></div><div class="cap"><h2>Why a torn QR code still scans</h2><ul class="chips"><li>42 s</li><li>graphics</li><li>made in 2 min 10 s</li><li>$0.13</li></ul></div></article><article class="reel"><div class="phone"><video src="../reels/2fa-codes-offline/renders/2fa-codes-offline_v01.mp4#t=2" controls preload="metadata" playsinline></video></div><div class="cap"><h2>How 2FA codes work with no internet</h2><ul class="chips"><li>43 s</li><li>presenter</li><li>made in 12 min 58 s</li><li>$0.00</li></ul></div></article><article class="reel"><div class="phone"><video src="../reels/mcp-connectors/renders/mcp-connectors_heygen_first28_v01.mp4#t=2" controls preload="metadata" playsinline></video></div><div class="cap"><h2>Mcp connectors</h2><ul class="chips"><li>28 s</li><li>hand-made</li></ul></div></article><article class="reel"><div class="phone"><video src="../reels/mcp-connectors/renders/mcp-connectors_preview_v02.mp4#t=2" controls preload="metadata" playsinline></video></div><div class="cap"><h2>Mcp connectors</h2><ul class="chips"><li>62 s</li><li>hand-made</li></ul></div></article><article class="reel"><div class="phone"><video src="../reels/docker/renders/docker_v03.mp4#t=2" controls preload="metadata" playsinline></video></div><div class="cap"><h2>Docker</h2><ul class="chips"><li>60 s</li><li>hand-made</li></ul></div></article><article class="reel"><div class="phone"><video src="../reels/next-word/renders/next_word_storyboard_v02.mp4#t=2" controls preload="metadata" playsinline></video></div><div class="cap"><h2>Next word</h2><ul class="chips"><li>64 s</li><li>hand-made</li></ul></div></article></main>
+<footer>Updated 07 Dec 2026, 18:37. To make reels from this page, open it with <code>python serve.py</code>.</footer></body></html>

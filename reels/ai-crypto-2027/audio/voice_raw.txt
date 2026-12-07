@@ -1,0 +1,30 @@
+[  0.00-  1.34] Open this page on your phone.
+[  2.14-  3.08] It tells you one thing.
+[  3.88-  6.28] Is your connection post-quantum secure?
+[  7.28-  9.22] Until this week, almost nobody cared.
+[ 10.04- 11.14] Then AI changed that.
+[ 11.96- 14.48] Anthropic and OpenAI were testing AI models
+[ 14.48- 15.68] they haven't released yet.
+[ 16.60- 19.52] Separately, both found weaknesses in some of the math
+[ 19.52- 21.00] that protects the internet.
+[ 21.90- 22.76] Not a bug in an app.
+[ 23.72- 24.94] A weakness in the math itself.
+[ 25.78- 26.86] And it had always been there.
+[ 27.86- 28.90] They told the US government.
+[ 29.94- 33.22] On December 2nd, the NSA and CISA said these discoveries
+[ 33.22- 35.58] impact the security of some cryptography,
+[ 36.42- 37.20] currently in use.
+[ 38.16- 41.10] That same day, nine companies, including Apple,
+[ 41.44- 44.46] Google, Amazon and Meta, backed a faster switch.
+[ 45.56- 47.42] Then CloudFlare's CEO posted this.
+[ 48.08- 51.46] Their deadline was 2029, now it's 2027.
+[ 51.92- 52.42] Why the rush?
+[ 52.94- 55.04] Someone can record your encrypted traffic today
+[ 55.04- 56.70] and keep it until they can break it.
+[ 57.70- 58.00] The replies?
+[ 59.28- 61.22] You're creating panic to sell your product.
+[ 62.10- 63.14] But read the fine print.
+[ 64.00- 67.02] It's not an immediate threat and the fix already exists.
+[ 68.16- 71.62] 73% of human traffic to CloudFlare already uses it.
+[ 72.50- 73.38] So open that page.
+[ 74.16- 74.92] Does yours say secure?

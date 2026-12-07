@@ -1,0 +1,207 @@
+{
+ "S1": {
+  "id": "S1",
+  "url": "https://www.aboutamazon.com/amazon-ergo",
+  "host": "aboutamazon.com",
+  "date": "Dec 1, 2026",
+  "ok": true,
+  "file": "S1.png",
+  "w": 966,
+  "h": 225,
+  "title": "Introducing Amazon Ergo: A fast, cost-effective open-weights model",
+  "rects": [
+   [
+    25,
+    33,
+    941,
+    88
+   ],
+   [
+    25,
+    123,
+    787,
+    178
+   ]
+  ],
+  "hl": {
+   "an agentic reasoning model built for real-world work": [
+    [
+     749,
+     33,
+     941,
+     88
+    ],
+    [
+     25,
+     123,
+     779,
+     178
+    ]
+   ]
+  }
+ },
+ "S2": {
+  "id": "S2",
+  "url": "https://www.aboutamazon.com/amazon-ergo",
+  "host": "aboutamazon.com",
+  "date": "Dec 1, 2026",
+  "ok": true,
+  "file": "S2.png",
+  "w": 980,
+  "h": 318,
+  "title": "Introducing Amazon Ergo: A fast, cost-effective open-weights model",
+  "rects": [
+   [
+    25,
+    33,
+    825,
+    88
+   ],
+   [
+    25,
+    123,
+    955,
+    178
+   ],
+   [
+    25,
+    213,
+    669,
+    268
+   ]
+  ],
+  "hl": {
+   "Ergo performs strongly on common agentic benchmarks": [
+    [
+     25,
+     33,
+     825,
+     88
+    ],
+    [
+     25,
+     123,
+     256,
+     178
+    ]
+   ]
+  }
+ },
+ "S3": {
+  "id": "S3",
+  "url": "https://huggingface.co/Amazon-FMR/Ergo",
+  "host": "huggingface.co",
+  "date": "Dec 1, 2026",
+  "ok": true,
+  "file": "S3.png",
+  "w": 946,
+  "h": 273,
+  "title": "Amazon-FMR/Ergo · Hugging Face",
+  "rects": [
+   [
+    522,
+    45,
+    853,
+    100
+   ],
+   [
+    25,
+    119,
+    917,
+    174
+   ],
+   [
+    25,
+    192,
+    910,
+    247
+   ]
+  ],
+  "hl": {
+   "1M-token context window": [
+    [
+     452,
+     192,
+     900,
+     247
+    ]
+   ]
+  }
+ },
+ "S4": {
+  "id": "S4",
+  "url": "https://huggingface.co/Amazon-FMR/Ergo",
+  "host": "huggingface.co",
+  "date": "Dec 1, 2026",
+  "ok": true,
+  "file": "S4.png",
+  "w": 868,
+  "h": 198,
+  "title": "Amazon-FMR/Ergo · Hugging Face",
+  "rects": [
+   [
+    101,
+    44,
+    821,
+    99
+   ],
+   [
+    25,
+    117,
+    670,
+    172
+   ]
+  ],
+  "hl": {
+   "65.4% on FMR-Bench AI SWE": [
+    [
+     101,
+     44,
+     596,
+     99
+    ]
+   ]
+  }
+ },
+ "S5": {
+  "id": "S5",
+  "url": "https://huggingface.co/Amazon-FMR/Ergo",
+  "host": "huggingface.co",
+  "date": "Dec 1, 2026",
+  "ok": true,
+  "file": "S5.png",
+  "w": 868,
+  "h": 177,
+  "title": "Amazon-FMR/Ergo · Hugging Face",
+  "rects": [
+   [
+    25,
+    23,
+    799,
+    78
+   ],
+   [
+    25,
+    96,
+    721,
+    151
+   ]
+  ],
+  "hl": {
+   "cannot read images, screenshots, or diagrams": [
+    [
+     445,
+     23,
+     799,
+     78
+    ],
+    [
+     25,
+     96,
+     462,
+     151
+    ]
+   ]
+  }
+ }
+}

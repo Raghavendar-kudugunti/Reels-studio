@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>git word-diff</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#000}#frame{width:1080px;height:1920px;overflow:hidden}#frame svg{width:100%;height:100%;display:block}</style></head>
+<body><div id="frame"><svg id="sv" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<script>
+{
+/*DATA*/
+// Clean (Pinterest-reference) look, no characters: one terminal card holds the supplied, git-verified text throughout.
+// Every move lands on a spoken word (storyboard.md): puzzle hold -> underlines -> dim the repeated text -> command types
+// -> the two lines merge into git diff --word-diff output -> colour + brackets -> end on the command.
+const W = TL.words, END = TL.end, FPS = 30;
+const UI = "Inter Tight, Segoe UI, sans-serif", MONO = "JetBrains Mono, Consolas, monospace";
+const C = { bg: "#F1F1EE", grid: "#E2E2DE", ink: "#141518", soft: "#7D7F85", card: "#FFFFFF", line: "#E6E6E2", accent: "#E8613C", red: "#D9352B", green: "#1F9D55", redBand: "#FDECEA", greenBand: "#E7F6EC" };
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), eo = u => 1 - Math.pow(1 - cl(u), 3), eio = u => (u = cl(u), u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+const f2 = n => (+n).toFixed(2), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nrm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
+const at = (word, k = 0) => { const ws = W.filter(w => nrm(w.w) === nrm(word)); return (ws[k] || ws[ws.length - 1] || { s: 0 }).s; };
+const after = (word, k = 0) => { const ws = W.filter(w => nrm(w.w) === nrm(word)); return (ws[k] || ws[ws.length - 1] || { e: 0 }).e; };
+const T = (x, y, s, o = {}) => `<text x="${f2(x)}" y="${f2(y)}" ${o.a ? `text-anchor="${o.a}"` : ""} font-family="${o.f || UI}" font-weight="${o.w || 800}" font-size="${o.fs || 40}" fill="${o.c || C.ink}" opacity="${f2(o.o ?? 1)}" xml:space="preserve">${esc(s)}</text>`;
+const R = (x, y, w, h, o = {}) => `<rect x="${f2(x)}" y="${f2(y)}" width="${f2(Math.max(0, w))}" height="${f2(Math.max(0, h))}" rx="${o.rx ?? 0}" fill="${o.fill || "none"}" ${o.st ? `stroke="${o.st}" stroke-width="${o.sw || 2}"` : ""} opacity="${f2(o.o ?? 1)}" ${o.x || ""}/>`;
+const MC = document.createElement("canvas").getContext("2d");
+const tw = (s, fs, wt = 800, fam = '"Inter Tight"') => { MC.font = `${wt} ${fs}px ${fam}`; return MC.measureText(s).width; };
+
+// ---- key times, all from the voice ----
+const K = {};
+function times() {
+  K.question = after("report?");                         // the puzzle hold starts after the question
+  K.reveal = at("inactive");
+  K.all = at("all"); K.active = at("active", 0);
+  K.whole = at("whole"); K.twice = after("twice.");
+  K.next = at("next"); K.flag = after("flag.");
+  K.collapse = at("collapse");
+  K.read = at("read"); K.once = after("once");
+  K.who = at("who", 1);
+  K.lastWord = W[W.length - 1].e;
+}
+
+// ---- the terminal text (git 2.49, verified) ----
+const FS = 31, PRE = "Send the report to ", OLD = "all", NEW = "active", SUF = " users on Friday.";
+let CW = 18.6;  // monospace advance, measured once fonts are ready
+const CX = 47;  // text left edge (card padding)
+// one run of monospace text, char by char at column positions
+const run = (s, col, y, o = {}) => T(CX + col * CW, y, s, { f: MONO, w: o.w || 500, fs: FS, c: o.c || C.ink, o: o.o ?? 1 });
+
+function card(t) {
+  const y0 = 560, h = 420, x0 = 20, w = 1040;
+  const breathe = t > K.question && t < K.reveal ? 1 + .006 * Math.sin(cl((t - K.question) / (K.reveal - K.question)) * Math.PI) : 1;
+  let g = `<g transform="translate(540 ${y0 + h / 2}) scale(${f2(breathe)}) translate(-540 ${-(y0 + h / 2)})">`;
+  g += R(x0, y0, w, h, { fill: C.card, rx: 28, x: `filter="url(#lift)"` }) + R(x0, y0, w, 66, { fill: "#F7F7F5", rx: 28 }) + R(x0, y0 + 40, w, 26, { fill: "#F7F7F5" }) +
+    [0, 1, 2].map(i => `<circle cx="${62 + i * 30}" cy="${y0 + 33}" r="9" fill="#D9D9D4"/>`).join("") + T(540, y0 + 43, "notes.txt", { a: "middle", f: MONO, w: 500, fs: 24, c: "#A3A5AA" });
+  // puzzle timer: one orange turn during the silent hold
+  if (t > K.question - .1 && t < K.reveal + .4) {
+    const u = cl((t - K.question) / (K.reveal - K.question)), fade = 1 - cl((t - K.reveal) / .4), L = 2 * Math.PI * 20;
+    g += `<g opacity="${f2(fade)}"><circle cx="1010" cy="${y0 + 33}" r="20" fill="none" stroke="#EEE" stroke-width="5"/>` +
+      `<circle cx="1010" cy="${y0 + 33}" r="20" fill="none" stroke="${C.accent}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${f2(L * u)} ${f2(L)}" transform="rotate(-90 1010 ${y0 + 33})"/></g>`;
+  }
+  const yCmd = y0 + 135, y1 = y0 + 230, y2 = y0 + 300, ym = (y1 + y2) / 2;
+  const m = eio((t - K.collapse) / .6);          // 0 = two diff lines, 1 = one word-diff line
+  // the prompt line above: "$ git diff" becomes "$ git diff --word-diff" when the lines merge
+  g += run("$ git diff", 0, yCmd, { c: C.soft }) + (m > 0 ? run(" --word-diff", 10, yCmd, { c: C.soft, o: m }) : "");
+  // tinted bands behind the two diff lines (fade out as they merge)
+  g += R(x0 + 10, y1 - 37, w - 20, 50, { fill: C.redBand, rx: 8, o: 1 - m }) + R(x0 + 10, y2 - 37, w - 20, 50, { fill: C.greenBand, rx: 8, o: 1 - m });
+  // dim the text both lines share while "the whole sentence twice" is said
+  const dim = t > K.whole && t < K.twice + 1.2 ? 1 - .65 * Math.sin(cl((t - K.whole) / (K.twice + 1.2 - K.whole)) * Math.PI) : 1;
+  const ya = y1 + (ym - y1) * m, yb = y2 + (ym - y2) * m;   // both lines slide to the middle
+  // columns: diff lines have the sign in col 0; the merged line has no sign
+  const sh = 1 - m;                                          // shift of one column for the sign
+  const cOld = PRE.length, cNewMerged = PRE.length + OLD.length + 4, sufMerged = PRE.length + OLD.length + 4 + NEW.length + 4;
+  // line 1: -Send the report to all users on Friday.
+  g += run("-", 0, ya, { c: C.red, o: 1 - m }) + run(PRE, sh, ya, { o: dim }) +
+    run(OLD, sh + cOld + 2 * m, ya, { c: m > .5 ? C.red : C.ink, w: m > .5 ? 700 : 500 }) +
+    run(SUF, sh + cOld + OLD.length + (sufMerged - cOld - OLD.length) * m, ya, { o: dim });
+  // line 2: +Send the report to active users on Friday.
+  g += run("+", 0, yb, { c: C.green, o: 1 - m }) + run(PRE, sh, yb, { o: dim * (1 - m) }) +
+    run(NEW, sh + cOld + (cNewMerged + 2 - cOld) * m, yb, { c: m > .5 ? C.green : C.ink, w: m > .5 ? 700 : 500 }) +
+    run(SUF, sh + cOld + NEW.length + (sufMerged - cOld - NEW.length) * m, yb, { o: dim * (1 - m) });
+  // word-diff brackets appear around the two words as the lines merge: [-all-]{+active+}
+  if (m > 0) g += run("[-", cOld, ym, { c: C.red, o: m, w: 700 }) + run("-]", cOld + 2 + OLD.length, ym, { c: C.red, o: m, w: 700 }) +
+    run("{+", cOld + OLD.length + 4, ym, { c: C.green, o: m, w: 700 }) + run("+}", cNewMerged + 2 + NEW.length, ym, { c: C.green, o: m, w: 700 });
+  // underlines on "All" and "active" (before the merge)
+  const ul = (col, len, y, t0, col2) => { const u = eo((t - t0) / .25); return u > 0 ? R(CX + col * CW, y + 10, len * CW * u, 6, { fill: col2, rx: 3, o: 1 - m }) : ""; };
+  g += ul(1 + cOld, OLD.length, y1, K.all, C.red) + ul(1 + cOld, NEW.length, y2, K.active, C.green);
+  // takeaway: one highlight sweep across the merged line on "read the sentence once", then a tick under {+active+}
+  if (t > K.read) { const u = eio((t - K.read) / Math.max(.4, K.once - K.read)), wl = (sufMerged + SUF.length) * CW;
+    g += R(CX - 6, ym - 34, (wl + 12) * u, 46, { fill: "#FFE7DD", rx: 6, x: `style="mix-blend-mode:multiply"`, o: .9 }); }
+  if (t > K.who) { const u = eo((t - K.who) / .3), cx = CX + (cNewMerged + 2 + NEW.length / 2) * CW;
+    g += `<g opacity="${f2(u)}"><circle cx="${f2(cx)}" cy="${f2(ym + 52)}" r="20" fill="${C.green}"/><path d="M${f2(cx - 9)} ${f2(ym + 52)} l6 7 l12 -14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`; }
+  return g + `</g>`;
+}
+
+// the command pill: types on "Next time, run git diff with the word-diff flag", ends large in the middle
+function command(t) {
+  const cmd = "git diff --word-diff", n = Math.floor(cl((t - K.next - .2) / Math.max(.5, K.flag - K.next - .3)) * cmd.length);
+  if (t < K.next) return "";
+  const end = eio((t - K.lastWord - .1) / .6), fs = 44 + 20 * end, w = cmd.length * fs * .6 + 80, h = fs + 46;
+  const cy = 1150 + (960 - 1150) * end;
+  const shown = cmd.slice(0, n), caretOn = n < cmd.length || Math.floor(t * 2.2) % 2 === 0;
+  return R(540 - w / 2, cy - h / 2, w, h, { fill: "#111214", rx: h / 2, x: `filter="url(#lift)"` }) +
+    T(540 - w / 2 + 40, cy + fs * .36, shown, { f: MONO, w: 700, fs, c: "#FFFFFF" }) +
+    (caretOn ? R(540 - w / 2 + 40 + shown.length * fs * .6 + 4, cy - fs * .45, fs * .1, fs * .9, { fill: C.accent }) : "");
+}
+
+// captions: dark words, the key word in a black pill
+const PH = []; { let cur = []; W.forEach((w, i) => { cur.push(i); if (/[.,!?:;]['"]?$/.test(w.w) || cur.length >= 4 || (W[i + 1] && W[i + 1].b !== w.b)) { PH.push(cur); cur = []; } }); if (cur.length) PH.push(cur); }
+function captions(t, y) {
+  const k = PH.findIndex((p, j) => t >= W[p[0]].s - .05 && t < (PH[j + 1] ? W[PH[j + 1][0]].s - .05 : END)); if (k < 0) return "";
+  const p = PH[k], txt = p.map(i => W[i].w), sp = 18; let fs = 64;
+  const pad = j => W[p[j]].k ? 22 : 0;
+  while (txt.reduce((a, q, j) => a + tw(q, fs) + 2 * pad(j), 0) + sp * (txt.length - 1) > 960 && fs > 40) fs -= 2;
+  const wd = txt.map(q => tw(q, fs)); let x = 540 - (wd.reduce((a, c, j) => a + c + 2 * pad(j), 0) + sp * (txt.length - 1)) / 2, o = "";
+  p.forEach((i, j) => { const w = W[i]; x += pad(j); if (t >= w.s - .03) { const u = eo((t - w.s) / .16);
+      if (w.k) o += R(x - 18, y - fs * .84, wd[j] + 36, fs * 1.16, { fill: "#111214", rx: fs * .58, o: u }) + T(x, y + (1 - u) * 6, txt[j], { fs, c: "#FFFFFF", o: u });
+      else o += T(x, y + (1 - u) * 8, txt[j], { fs, c: C.ink, o: .3 + .7 * u }); }
+    x += wd[j] + pad(j) + sp; });
+  return o;
+}
+
+const DEFS = `<defs><pattern id="lines" width="96" height="96" patternUnits="userSpaceOnUse"><path d="M96 0H0V96" fill="none" stroke="${C.grid}" stroke-width="2"/></pattern>
+<radialGradient id="lit" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#FFF" stop-opacity=".95"/><stop offset=".6" stop-color="#FFF" stop-opacity=".25"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></radialGradient>
+<linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF"/><stop offset=".45" stop-color="#B9BBC0"/><stop offset=".7" stop-color="#E9EAEC"/><stop offset="1" stop-color="#8E9096"/></linearGradient>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="lift" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#000" flood-opacity=".13"/></filter></defs>`;
+
+function draw(t) {
+  // the whole card group fades out a little at the very end so the command is the last thing
+  const endFade = 1 - .55 * eio((t - K.lastWord - .1) / .6), endLift = -120 * eio((t - K.lastWord - .1) / .6);
+  return DEFS + R(0, 0, 1080, 1920, { fill: C.bg }) + R(0, 0, 1080, 1920, { fill: "url(#lines)" }) + R(0, 0, 1080, 1920, { fill: "url(#lit)" }) +
+    `<g filter="url(#soft)" opacity=".8"><circle cx="${f2(70 + Math.sin(t / 3) * 12)}" cy="1860" r="190" fill="none" stroke="url(#chrome)" stroke-width="56"/></g>` +
+    `<g opacity="${f2(endFade)}" transform="translate(0 ${f2(endLift)})">${card(t)}</g>` + command(t) + captions(t, 1660);
+}
+
+const sv = document.getElementById("sv");
+async function seek(t) { t = Math.max(0, Math.min(END - 1e-3, t)); sv.innerHTML = draw(t); }
+window.DUR = END; window.FPS = FPS; window.seek = seek;
+// load the exact faces before measuring: fonts.ready alone resolved before JetBrains Mono was used, so columns were
+// measured on a fallback face and the words overlapped
+window.READY = Promise.all(['500 31px "JetBrains Mono"', '700 31px "JetBrains Mono"', '700 64px "JetBrains Mono"', '800 64px "Inter Tight"', '500 64px "Inter Tight"'].map(f => document.fonts.load(f)))
+  .then(() => document.fonts.ready).then(() => { CW = tw("0000000000", FS, 500, '"JetBrains Mono"') / 10; times(); return seek(0); });
+}
+</script></body></html>

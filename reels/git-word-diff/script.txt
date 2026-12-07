@@ -1,0 +1,1 @@
+One word changed here. Who stopped getting the Friday report? Inactive users. 'All' became 'active.' Easy to miss when Git shows the whole sentence twice. Next time, run git diff with the word-diff flag. Watch those two lines collapse into one. Now you can read the sentence once and see exactly who gets the report.

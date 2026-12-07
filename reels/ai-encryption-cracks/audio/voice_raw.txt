@@ -1,0 +1,14 @@
+[  0.00-  3.56] AI just found real weaknesses in the math that protects much of the internet.
+[  4.18-  7.86] Researchers at OpenAI and Anthropic were testing their unreleased models.
+[  8.46- 11.02] Separately, both teams discovered the same thing,
+[ 11.26- 16.52] long-standing mathematical flaws in some classical cryptography we still use every day for banking,
+[ 16.86- 17.70] messaging, and websites.
+[ 18.52- 20.08] Important, these are not new hacks.
+[ 20.66- 23.48] The weaknesses have always existed in the underlying math.
+[ 23.98- 27.24] They do not affect the newer post-quantum standards from NIST.
+[ 27.24- 30.88] And the companies say there is no immediate threat to the public.
+[ 31.46- 34.34] They reported the findings privately to the U.S. government.
+[ 34.96- 38.52] Now, both labs are speeding up their own switch to post-quantum cryptography,
+[ 38.52- 40.74] targeting the first half of 2027.
+[ 41.30- 42.82] The internet's locks are still holding.
+[ 43.42- 48.60] But AI is starting to stress-test the math behind them faster than humans alone ever could.

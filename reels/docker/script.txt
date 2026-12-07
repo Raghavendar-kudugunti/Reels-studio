@@ -1,0 +1,8 @@
+"It works on my machine." Every developer has said it. Docker is how you stop saying it.
+Your app never runs alone. It needs a language version, libraries and settings. Your laptop has one set. The server has another. So it breaks.
+Docker packs them together. First you write a recipe, called a Dockerfile. Start from Python. Copy in my code. Install what it needs. Then run it.
+docker build bakes that recipe into an image: a sealed, read-only snapshot of your app and everything it needs.
+docker run starts that image as a container. Start ten, and all ten are identical.
+But here's the part people miss. A container is not a tiny computer. A virtual machine carries a whole operating system. Containers share the host's kernel and bring only the app and its stuff. That's why they start in seconds, and one machine can run many.
+Same image on your laptop, on the server, on your teammate's machine. Same result.
+So next time it works on your machine, ship the image.

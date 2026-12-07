@@ -1,0 +1,45 @@
+{
+ "topic": "Why a torn QR code still scans",
+ "mode": "motion",
+ "voice": "elevenlabs:bPMKpgEe88vKSwusXTMU",
+ "voice_chars": 759,
+ "video": "qr-code-repair/renders/qr-code-repair_v02.mp4",
+ "duration_s": 42.4,
+ "wall_time_s": 130,
+ "stage_s": {
+  "voice": 14.8,
+  "plan": 0.4,
+  "check": 8.4,
+  "align": 0.7,
+  "sound": 3.6,
+  "page": 0.5,
+  "render": 91.5,
+  "transcribe": 6.5
+ },
+ "cost_usd": {
+  "script": 0.0,
+  "voice": 0.127,
+  "presenter": 0,
+  "render": 0,
+  "total": 0.127
+ },
+ "script_backend": "hand-written",
+ "align": {
+  "words": 143,
+  "matched": 136,
+  "end": 42.4,
+  "wpm": 207
+ },
+ "presenter": {},
+ "sound": {
+  "cues": 34,
+  "lufs": -14.4,
+  "sfx_under_voice_median_db": 16.7,
+  "sfx_under_voice_min_db": 10.9
+ },
+ "check": {
+  "script_words": 143,
+  "heard_ratio": 0.997,
+  "missing": []
+ }
+}

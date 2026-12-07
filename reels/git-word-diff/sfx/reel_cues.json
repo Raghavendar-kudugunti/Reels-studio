@@ -1,0 +1,37 @@
+[
+ {
+  "t": 6.53,
+  "sound": "tick_1",
+  "under_voice_db": 16.5
+ },
+ {
+  "t": 8.03,
+  "sound": "tick_2",
+  "under_voice_db": 15.8
+ },
+ {
+  "t": 12.8,
+  "sound": "type_long",
+  "under_voice_db": 22.5
+ },
+ {
+  "t": 17.59,
+  "sound": "slide",
+  "under_voice_db": 14.5
+ },
+ {
+  "t": 18.19,
+  "sound": "latch",
+  "under_voice_db": 12.5
+ },
+ {
+  "t": 22.42,
+  "sound": "good",
+  "under_voice_db": 14.5
+ },
+ {
+  "t": 24.19,
+  "sound": "pop_2",
+  "under_voice_db": 15.5
+ }
+]
