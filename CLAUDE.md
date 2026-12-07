@@ -14,6 +14,8 @@ Read the pointer's file when its step starts, not before.
 6. **Picture**: HyperFrames (`vendor/hyperframes/skills/hyperframes/SKILL.md`, motion law in `.../motion-doctrine/SKILL.md`), the `explainroo` skill for its own looks, or **Blender via its MCP** for the dark 3D studio look (worked example `reels/passkey/blender/`); an AI-generated presenter as animated stills plus screen-recording slots: `reels/mcp-connectors/page/`. Animatic-only: `tools/render_reel.mjs`. Done when the render is checked frame by frame (contact sheet, caption band every 0.5 s, no overlaps).
 7. **Deliver**: MP4 to `reels/<name>/renders/<name>_vNN.mp4` (never overwrite; bump the version), send it with SendUserFile.
 
+**Publishing:** GitHub gets only `./publish.sh` (cleaned copy); never `git push` main. Videos go to Google Drive, linked from `VIDEOS.md`.
+
 **Fast path:** `./generate.sh "topic" --mode character|motion` runs steps 2–7 unattended (no approval stop); see `README.md` and `pipeline/`.
 
 All commands, install state and the lessons behind each rule: `docs/08_skills_and_tools.md`. Read it before the first tool call of a step you have not done in this session.

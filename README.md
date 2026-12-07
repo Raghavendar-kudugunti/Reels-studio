@@ -96,3 +96,16 @@ Per video, expect:
   only breathes and sways (added in the page). For a more lifelike presenter, a paid avatar API (HeyGen, Hedra, OmniHuman) can replace stage 4.
 - Sound is checked by measurement (loudness, effects' level under the voice, transcript of the finished file), not by listening.
 - Facts in the script come from the model; read `script.txt` before you post.
+
+## Publishing to GitHub
+
+```bash
+./publish.sh --dry-run   # build and scan the public copy, show what would change, push nothing
+./publish.sh             # publish it as origin/main
+```
+
+The GitHub repository is a **cleaned copy** of the local `main`: no videos (they are in Google Drive, see `VIDEOS.md`),
+no third-party screenshots or photos (each emptied `visuals/` folder gets a `NOTE.md`), no local user paths, and a
+GitHub no-reply author. `publish.sh` scans the copy for keys and personal data and refuses to push if it finds any.
+A git hook (`.git/hooks/pre-push`, local only) refuses to push anything except the `public` branch, so a plain
+`git push` can never upload the private history.
